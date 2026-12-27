@@ -553,8 +553,8 @@ export const SERVICES = [
     shortDesc: 'Tailor-made VR, AR & MR training',
     title: 'Custom XR & VR Development',
     tagline: 'Recreate complex real-world operations in zero-risk immersive 3D.',
-    image: './assets/ekson/services/highrisk-vr.jpg',
-    secondaryImage: './assets/ekson/services/complex-lab.jpg',
+    image: './assets/ekson/services/hero-hv-tower-vr.jpg',
+    secondaryImage: './assets/ekson/services/danger-underwater-welding.jpg',
     tags: 'Safety Training · Technical Skills · Custom Scenarios',
     overview:
       'EKSON Technology builds bespoke Virtual Reality (VR), Augmented Reality (AR), and Mixed Reality (MR) training simulations tailored to your facility, exact equipment models, and standard operating procedures. Trainees practice high-risk workflows safely, repeatedly, and measurably before touching live machinery.',
@@ -595,7 +595,7 @@ export const SERVICES = [
     secondaryImage: './assets/ekson/simulators/3dof-studio.jpg',
     tags: 'Physical Controls · Motion Feedback · Telemetry Sync',
     overview:
-      'EKSON designs and delivers high-durability 2DOF, 3DOF, and Multi-Seater electro-mechanical motion simulators synchronized frame-by-frame with VR and wide-FOV telemetry displays—supporting driving, aviation, heavy equipment operation, and wheelchair-accessible inclusive experiences.',
+      'EKSON designs and delivers high-durability 2DOF, 3DOF, and Multi-Seater electro-mechanical motion simulators synchronized frame-by-frame with VR and wide-FOV telemetry displays—supporting driving, aviation, heavy equipment operation, and adaptive inclusive training.',
     capabilities: [
       {
         title: 'Electro-Mechanical Reliability',
@@ -620,7 +620,7 @@ export const SERVICES = [
       { step: '03', title: 'On-Site Commissioning', desc: 'Full delivery, calibration, safety interlock verification, and operator training.' },
       { step: '04', title: 'Diagnostics & Support', desc: 'Built-in error detection with auto-recovery and ongoing preventive service.' }
     ],
-    relatedIndustries: ['oil-gas', 'construction', 'accessibility']
+    relatedIndustries: ['oil-gas', 'construction', 'education']
   },
   {
     slug: 'training-platform',
@@ -662,21 +662,72 @@ export const SERVICES = [
   }
 ];
 
+export const EXTREME_RISK_SCENARIOS = [
+  {
+    id: 'hv-tower-vr',
+    idx: '01',
+    riskLevel: 'Extreme · 400kV / Altitude',
+    title: 'High-Voltage Transmission Tower Maintenance',
+    summary:
+      'Technicians climb lattice towers and service ceramic insulators and live conductor clamps in VR—rehearsing arc-flash clearance, grounding, and fall-arrest discipline before leaving the ground.',
+    skills: ['Live-line isolation', 'Insulator replacement', 'Fall-arrest checks'],
+    image: './assets/ekson/services/hero-hv-tower-vr.jpg',
+    alt: 'Power-line engineer repairing a high-voltage transmission tower insulator while wearing a VR headset',
+    industrySlug: 'oil-gas'
+  },
+  {
+    id: 'underwater-welding',
+    idx: '02',
+    riskLevel: 'Extreme · Subsea / Pressure',
+    title: 'Subsea & Underwater Offshore Welding',
+    summary:
+      'Commercial divers practice wet-arc welding on corroded offshore jacket pilings in low visibility and strong currents—mastering umbilical safety and emergency ascent with zero subsea risk.',
+    skills: ['Low-visibility arc control', 'Umbilical management', 'Decompression & ascent'],
+    image: './assets/ekson/services/danger-underwater-welding.jpg',
+    alt: 'Subsea commercial diver performing underwater arc welding on an offshore steel pipeline leg',
+    industrySlug: 'oil-gas'
+  },
+  {
+    id: 'fire-blocked-exit',
+    idx: '03',
+    riskLevel: 'Critical · Fire & Smoke',
+    title: 'Plant Fire & Blocked-Exit Evacuation',
+    summary:
+      'When flames and fallen ductwork block the primary exit, trainees practice staying calm under smoke stress: activating alarms, donning SCBA gear, and choosing pressurized alternate escape routes.',
+    skills: ['Alternate route decisions', 'SCBA & smoke response', 'Alarm & radio escalation'],
+    image: './assets/ekson/services/danger-fire-blocked-exit.jpg',
+    alt: 'Industrial technician assessing an alternate escape door while fire and debris block the primary exit',
+    industrySlug: 'construction'
+  },
+  {
+    id: 'confined-space',
+    idx: '04',
+    riskLevel: 'Critical · Toxic Gas',
+    title: 'Confined-Space Entry & Gas Containment',
+    summary:
+      'Rescue and maintenance crews enter cramped chemical vessels inside VR with simulated multi-gas detectors, respirators, and tripod retrieval winches to eliminate missed isolation steps.',
+    skills: ['H2S & LEL gas checks', 'Valve manifold isolation', 'Tripod rescue readiness'],
+    image: './assets/ekson/services/danger-confined-space.jpg',
+    alt: 'Confined-space rescue technician with respirator and multi-gas detector inspecting valves inside a dark steel tank',
+    industrySlug: 'oil-gas'
+  }
+];
+
 export const INDUSTRIES = [
   {
     slug: 'oil-gas',
     shortTitle: 'Oil, Gas & Energy',
-    shortDesc: 'Refineries, pipelines & substations',
+    shortDesc: 'Refineries, subsea & substations',
     title: 'Oil, Gas & Energy',
-    tagline: 'Zero-hazard emergency rehearsal for high-pressure industrial assets and power grids.',
-    heroImage: './assets/ekson/services/highrisk-vr.jpg',
+    tagline: 'Zero-hazard emergency rehearsal for high-pressure industrial assets, subsea rigs, and power grids.',
+    heroImage: './assets/ekson/services/danger-underwater-welding.jpg',
     gallery: [
-      { src: './assets/ekson/services/highrisk-vr.jpg', caption: 'Offshore pipeline emergency VR training' },
-      { src: './assets/ekson/services/complex-lab.jpg', caption: 'Instructor-monitored cohort assessment' },
-      { src: './assets/ekson/simulators/maverick-studio.jpg', caption: 'Heavy vehicle & equipment motion rig' }
+      { src: './assets/ekson/services/danger-underwater-welding.jpg', caption: 'Subsea & underwater offshore welding simulation' },
+      { src: './assets/ekson/services/hero-hv-tower-vr.jpg', caption: '400kV high-voltage tower live-line VR maintenance' },
+      { src: './assets/ekson/services/danger-confined-space.jpg', caption: 'Confined-space vessel entry & toxic gas containment' }
     ],
     challenge:
-      'Unplanned shutdowns, live electrical arc faults, and remote offshore sites make traditional hands-on training expensive and dangerous. EKSON brings exact plant procedures and high-stakes emergencies into safe, repeatable VR and motion simulation labs.',
+      'Unplanned shutdowns, live electrical arc faults, subsea diving hazards, and remote offshore sites make traditional hands-on training expensive and dangerous. EKSON brings exact plant procedures and extreme-risk emergencies into safe, repeatable VR and motion simulation labs.',
     metrics: [
       { value: 'Zero', label: 'Live-equipment risk during drills' },
       { value: '90%', label: 'Knowledge retention benchmark' },
@@ -684,22 +735,22 @@ export const INDUSTRIES = [
     ],
     useCases: [
       {
-        title: 'Lock-Out / Tag-Out (LOTO) Isolation',
-        scenario: 'Technicians isolate multi-valve refinery lines and verify zero energy inside a 1:1 VR plant twin before receiving field permits.',
-        outcome: 'Eliminates missed isolation steps during turnaround maintenance.',
+        title: 'High-Voltage Tower & Substation Switching',
+        scenario: 'Electrical engineers climb 400kV lattice towers and inspect substation feeders in VR, rehearsing grounding, PPE checks, and arc-flash exclusion zones without risking live exposure.',
+        outcome: 'Standardizes high-voltage switching and tower maintenance certification across sites.',
         solution: 'Custom XR & VR'
       },
       {
-        title: 'Offshore Gas Leak & Evacuation',
-        scenario: 'Multi-user crews respond to simulated H2S alarms, seal emergency manifolds, and execute muster-point evacuations under time pressure.',
-        outcome: 'Builds calm decision-making and cross-team radio coordination.',
+        title: 'Subsea Welding & Offshore Pipeline Repair',
+        scenario: 'Divers practice wet-arc welding on corroded offshore steel legs inside simulated currents, silt, and umbilical-line constraints before descending underwater.',
+        outcome: 'Sharpens precision and emergency response in one of the world’s deadliest professions.',
         solution: 'Custom XR & VR'
       },
       {
-        title: 'High-Voltage Substation Switching',
-        scenario: 'Electrical engineers rehearse breaker racking, PPE checks, and arc-flash exclusion zones without risking energized feeders.',
-        outcome: 'Standardizes switching certification across regional power sites.',
-        solution: 'Training Platform'
+        title: 'Confined-Space Entry & Gas Leak Isolation',
+        scenario: 'Multi-user crews test atmospheres with multi-gas detectors, seal emergency manifolds, and run tripod rescue procedures inside cramped chemical vessels.',
+        outcome: 'Eliminates missed Lock-Out/Tag-Out and gas-clearance steps during turnarounds.',
+        solution: 'Custom XR & VR'
       },
       {
         title: 'Heavy Fleet & Service Truck Driving',
@@ -760,23 +811,29 @@ export const INDUSTRIES = [
   {
     slug: 'construction',
     shortTitle: 'Construction & Safety',
-    shortDesc: 'Heights, cranes & site firefighting',
+    shortDesc: 'Heights, blocked exits & cranes',
     title: 'Construction & Infrastructure',
-    tagline: 'Train site crews on working at height, crane operations, and fire response before mobilization.',
-    heroImage: './assets/ekson/services/complex-lab.jpg',
+    tagline: 'Train site crews on working at height, blocked-exit fires, and heavy crane operations before mobilization.',
+    heroImage: './assets/ekson/services/danger-fire-blocked-exit.jpg',
     gallery: [
-      { src: './assets/ekson/services/complex-lab.jpg', caption: 'Multi-crew site safety VR lab' },
-      { src: './assets/ekson/services/highrisk-vr.jpg', caption: 'Hazard inspection & PPE protocols' },
-      { src: './assets/ekson/events/cairo-1.jpg', caption: 'Engineering community demonstration' }
+      { src: './assets/ekson/services/danger-fire-blocked-exit.jpg', caption: 'Fire emergency & blocked-exit evacuation drill' },
+      { src: './assets/ekson/services/hero-hv-tower-vr.jpg', caption: 'Working-at-height steel structure VR training' },
+      { src: './assets/ekson/services/complex-lab.jpg', caption: 'Multi-crew site safety assessment lab' }
     ],
     challenge:
-      'Active construction sites shift daily and expose workers to fall, rigging, and fire hazards. Pulling heavy cranes or equipment out of service for training stalls schedules and spikes project costs.',
+      'Active construction sites shift daily and expose workers to fall, rigging, confined-space, and fire hazards. Pulling heavy cranes or shutting active floors for live drills stalls schedules and spikes project costs.',
     metrics: [
       { value: '0', label: 'Downtime on live site machinery' },
       { value: '1:1', label: 'BIM-to-VR jobsite walkthroughs' },
       { value: 'Multi-Site', label: 'Unified HSE audit trails' }
     ],
     useCases: [
+      {
+        title: 'Fire & Blocked-Exit Evacuation Drills',
+        scenario: 'Workers face smoke-filled corridors where the primary exit is blocked by fire or fallen debris, practicing alternate pressurized exits, SCBA gear, and intercom alerts.',
+        outcome: 'Cuts panic and decision latency during real structural emergencies.',
+        solution: 'Custom XR & VR'
+      },
       {
         title: 'Working at Height & Harness Safety',
         scenario: 'Technicians inspect lanyards, tie-off points, and scaffolding locks on virtual high-rise steel structures.',
@@ -788,12 +845,6 @@ export const INDUSTRIES = [
         scenario: 'Operators practice load stability, wind sway, and blind-lift hand signals on feedback-driven motion simulator rigs.',
         outcome: 'Builds fine motor control without risking loads or personnel.',
         solution: 'Motion Simulators'
-      },
-      {
-        title: 'Fire Suppression & Site Evacuation',
-        scenario: 'Crews identify fire classes, select the right extinguisher, and clear smoke-filled zones inside a virtual construction floor.',
-        outcome: 'Cuts response latency during real emergencies.',
-        solution: 'Custom XR & VR'
       },
       {
         title: 'Pre-Construction BIM Hazard Walks',
@@ -850,99 +901,5 @@ export const INDUSTRIES = [
       }
     ],
     recommendedService: 'training-platform'
-  },
-  {
-    slug: 'real-estate',
-    shortTitle: 'Real Estate & 3D',
-    shortDesc: 'EKSON Spaces 1:1 VR walkthroughs',
-    title: 'Real Estate & Architecture',
-    tagline: 'Sell off-plan apartments, villas, and commercial spaces at true 1:1 scale before construction finishes.',
-    heroImage: './assets/ekson/brands/spaces-showcase.jpg',
-    gallery: [
-      { src: './assets/ekson/brands/spaces-showcase.jpg', caption: '1:1 photorealistic coastal villa visualization' },
-      { src: './assets/ekson/events/realestate-1.jpg', caption: 'Premium Real Estate Expo VR booth' },
-      { src: './assets/ekson/events/realestate-2.jpg', caption: 'Live buyer walkthrough activation' }
-    ],
-    challenge:
-      'Floor plans and static renders rarely give buyers confidence in ceiling height, daylight flow, or room proportions—especially overseas buyers who cannot visit physical model units. EKSON Spaces solves this with headset VR and instant browser links.',
-    metrics: [
-      { value: '1:1', label: 'True-scale architectural immersion' },
-      { value: '0 Installs', label: 'Browser-ready WebXR tours' },
-      { value: '200+', label: 'Apartments & villas recreated' }
-    ],
-    useCases: [
-      {
-        title: 'Off-Plan Villa & Apartment VR Walkthroughs',
-        scenario: 'Buyers wear Meta Quest headsets inside sales galleries to walk fully furnished rooms with realistic daylight and finishes.',
-        outcome: 'Accelerates buyer confidence and off-plan reservation velocity.',
-        solution: 'EKSON Spaces'
-      },
-      {
-        title: 'Remote & Overseas WebXR 360° Links',
-        scenario: 'International investors open a single browser link on desktop or mobile to tour properties live—no headset or app download.',
-        outcome: 'Unlocks cross-border sales pipelines with zero travel friction.',
-        solution: 'EKSON Spaces'
-      },
-      {
-        title: 'Showroom & Exhibition Booth Activations',
-        scenario: 'Large-format developments showcase multiple unit types in one compact booth at real estate expos (with Kubix kiosk support).',
-        outcome: 'Draws high-intent foot traffic without building costly mock-ups.',
-        solution: 'EKSON Spaces'
-      },
-      {
-        title: 'Design Review & Stakeholder Sign-Off',
-        scenario: 'Architects and developers validate layout flow, material palettes, and lighting lines inside true-scale VR prior to build.',
-        outcome: 'Eliminates expensive mid-construction change orders.',
-        solution: 'Custom XR & VR'
-      }
-    ],
-    recommendedService: 'custom-vr'
-  },
-  {
-    slug: 'accessibility',
-    shortTitle: 'Accessibility & Public',
-    shortDesc: 'Xabilitys, AI Sign Avatar & adaptive rigs',
-    title: 'Accessibility & Public Services',
-    tagline: 'Remove physical and communication barriers for People of Determination through inclusive XR & AI.',
-    heroImage: './assets/ekson/brands/xabilitys-showcase.jpg',
-    gallery: [
-      { src: './assets/ekson/brands/xabilitys-showcase.jpg', caption: 'Inclusive VR & two-way AI Sign Avatar kiosk' },
-      { src: './assets/ekson/simulators/2dof-studio.jpg', caption: '2DOF wheelchair-accessible roll-on simulator' },
-      { src: './assets/ekson/simulators/3dof-studio.jpg', caption: '3DOF radial-base adaptive motion platform' }
-    ],
-    challenge:
-      'Millions of People of Determination across MENA face physical and communication barriers in public venues, education, recreation, and employment. Powered by EKSON, Xabilitys builds inclusive hardware and in-house AI communication systems designed with zero compromises.',
-    metrics: [
-      { value: '2-Way', label: 'Real-time AI Sign Avatar translation' },
-      { value: 'No Transfer', label: 'Roll-on wheelchair simulator decks' },
-      { value: '2DOF/3DOF', label: 'Adaptive hand & head controls' }
-    ],
-    useCases: [
-      {
-        title: 'Two-Way AI Sign Language Avatar Kiosks',
-        scenario: 'Public service centers deploy camera-enabled screens where an AI avatar translates spoken/written language and live sign gestures both ways.',
-        outcome: 'Enables dignified, independent face-to-face communication.',
-        solution: 'Xabilitys AI'
-      },
-      {
-        title: 'Adaptive Wheelchair Driving Simulators',
-        scenario: 'Riders roll directly onto perforated steel ramps, remain in their own wheelchair, and drive using hand-only or head-tracking telemetry.',
-        outcome: 'Opens motorsport and driving simulation safely to everyone.',
-        solution: 'Motion Simulators'
-      },
-      {
-        title: 'Virtual Heritage & Off-Road Exploration',
-        scenario: 'Step-free VR tours let visitors experience the Pyramids, underwater reefs, and off-road trails free of stairs, sand, or terrain limits.',
-        outcome: 'Delivers unforgettable inclusive tourism and leisure.',
-        solution: 'Xabilitys VR'
-      },
-      {
-        title: 'Life-Skills & Work-Readiness VR',
-        scenario: 'Tailored cognitive, social-skill, and workplace modules help learners practice independent daily routines at their own comfort pace.',
-        outcome: 'Supports inclusion, confidence, and employment readiness.',
-        solution: 'Custom XR & VR'
-      }
-    ],
-    recommendedService: 'motion-simulators'
   }
 ];

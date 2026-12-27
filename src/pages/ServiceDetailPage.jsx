@@ -4,7 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
 import Newsletter from '../components/Newsletter';
-import { SERVICES, INDUSTRIES } from '../data/eksonData';
+import { SERVICES, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
 
 export default function ServiceDetailPage() {
@@ -156,6 +156,76 @@ export default function ServiceDetailPage() {
 
         {/* Include Full Interactive Motion Simulator Configurator on Motion Simulators page */}
         {service.slug === 'motion-simulators' && <SimulatorConfigurator />}
+
+        {/* Include Extreme-Risk Training Scenarios showcase on Custom XR & VR page */}
+        {service.slug === 'custom-vr' && (
+          <section className="ekson-brand-ribbon py-20 bg-ekson-navy text-white">
+            <div className="relative z-10 mx-auto max-w-7xl px-6">
+              <div data-gsap="fade-up" className="max-w-2xl mb-12">
+                <div className="w-10 h-[2px] bg-ekson-cyan mb-4" aria-hidden="true" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-2.5">
+                  Extreme-Risk Simulation Library
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] mb-3">
+                  Built for the World&apos;s Most Dangerous Jobs
+                </h2>
+                <p className="text-sm md:text-base text-white/75 leading-relaxed">
+                  Prepare crews to execute split-second survival and maintenance protocols in lethal
+                  environments—with zero physical exposure.
+                </p>
+              </div>
+
+              <div
+                data-gsap="stagger-group"
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+              >
+                {EXTREME_RISK_SCENARIOS.map((sc) => (
+                  <article
+                    key={sc.id}
+                    data-gsap="stagger-item"
+                    className="group border border-white/15 bg-ekson-ink/65 flex flex-col overflow-hidden hover:border-ekson-cyan transition-colors"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden bg-black">
+                      <img
+                        src={sc.image}
+                        alt={sc.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 bg-[#0e242e]/90 border border-white/20 text-ekson-cyan text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                        {sc.idx} &middot; {sc.riskLevel}
+                      </span>
+                    </div>
+                    <div className="p-6 flex flex-col flex-1">
+                      <h3 className="text-lg font-bold text-white mb-2 tracking-tight">
+                        {sc.title}
+                      </h3>
+                      <p className="text-sm text-white/75 leading-relaxed flex-1 mb-5">
+                        {sc.summary}
+                      </p>
+                      <div className="flex flex-wrap gap-2 mb-5">
+                        {sc.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-[11px] font-semibold border border-white/15 bg-white/[0.05] text-white/85 px-2.5 py-1"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        to={`/industries/${sc.industrySlug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-cyan hover:text-white transition-colors"
+                      >
+                        See Industry Use Cases <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Related Industries */}
         <section className="py-20 bg-white">

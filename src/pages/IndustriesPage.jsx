@@ -27,7 +27,7 @@ export default function IndustriesPage() {
             </h1>
             <p className="text-base text-ekson-muted max-w-2xl leading-relaxed">
               Immersive VR simulations, motion platforms, and unified analytics tailored for
-              safety-critical, academic, real estate, and inclusive public sectors.
+              safety-critical industrial, clinical, construction, and academic sectors.
             </p>
           </div>
         </section>
@@ -36,7 +36,7 @@ export default function IndustriesPage() {
           <div className="mx-auto max-w-7xl px-6">
             <div
               data-gsap="stagger-group"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               {INDUSTRIES.map((ind) => (
                 <article

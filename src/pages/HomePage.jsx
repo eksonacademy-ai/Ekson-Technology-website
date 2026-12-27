@@ -12,11 +12,12 @@ import {
   BrainCircuit,
   BadgeCheck,
   Clock,
-  Check
+  Check,
+  AlertTriangle
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import Newsletter from '../components/Newsletter';
-import { CLIENTS, INDUSTRIES } from '../data/eksonData';
+import { CLIENTS, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
 
 const WHY_ITEMS = [
@@ -48,19 +49,19 @@ const WHY_ITEMS = [
 
 const RISK_ITEMS = [
   {
-    icon: Flame,
-    title: 'Oil & Gas, Refineries & Offshore Pipelines',
-    desc: 'Rehearse valve lock-out/tag-out (LOTO), gas leak containment, and confined-space rescue without halting live production.'
+    icon: Zap,
+    title: 'High-Voltage Towers & Live-Line Substations',
+    desc: 'Practice energized insulator maintenance, grounding, and arc-flash exclusion zones at extreme altitude with zero shock risk.'
   },
   {
-    icon: Zap,
-    title: 'High-Voltage Substations & Power Transmission',
-    desc: 'Practice live-line isolation, arc-flash safety protocols, and tower maintenance procedures in realistic 3D electrical yards.'
+    icon: Flame,
+    title: 'Subsea Welding, Blocked-Exit Fires & Offshore Plants',
+    desc: 'Rehearse wet-arc underwater welding, fire-blocked evacuation decisions, and gas leak containment without halting operations.'
   },
   {
     icon: ShieldAlert,
-    title: 'Construction, Heavy Cranes & Emergency Firefighting',
-    desc: 'Simulate crane rigging, working-at-height hazards, and rapid fire suppression under realistic time and visibility pressure.'
+    title: 'Confined Spaces, Heavy Cranes & Emergency Rescue',
+    desc: 'Simulate multi-gas tank entry, crane rigging, and rapid retrieval drills under realistic time and visibility pressure.'
   }
 ];
 
@@ -87,15 +88,15 @@ const SERVICES_SNAPSHOT = [
   {
     idx: '01',
     title: 'Custom VR & XR Development',
-    desc: 'Tailor-made VR, AR, and MR simulations recreating high-risk industrial, medical, and vocational scenarios.',
-    img: './assets/ekson/services/highrisk-vr.jpg',
+    desc: 'Tailor-made VR, AR, and MR simulations recreating extreme-risk industrial, subsea, electrical, and medical scenarios.',
+    img: './assets/ekson/services/hero-hv-tower-vr.jpg',
     href: '/services/custom-vr',
     cta: 'Open Service Page'
   },
   {
     idx: '02',
     title: 'Motion Simulators',
-    desc: 'Hyper-realistic 2DOF, 3DOF, and Multi-Seater platforms for driving, aviation, heavy equipment, and accessibility.',
+    desc: 'Hyper-realistic 2DOF, 3DOF, and Multi-Seater platforms for driving, aviation, and heavy equipment training.',
     img: './assets/ekson/simulators/maverick-studio.jpg',
     href: '/services/motion-simulators',
     cta: 'Open Service Page'
@@ -117,103 +118,122 @@ export default function HomePage() {
   return (
     <PageTransition>
       <div ref={pageRef}>
-        {/* Hero */}
-        <section className="ekson-corner-accent bg-white border-b border-ekson-border">
-          <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6">
+        {/* Full-Bleed Architectural Hero */}
+        <section className="relative bg-ekson-navy text-white overflow-hidden border-b border-white/10">
+          {/* Full-bleed background photograph */}
+          <div className="absolute inset-0">
+            <img
+              src="./assets/ekson/services/hero-hv-tower-vr.jpg"
+              alt="Electrical technician repairing a high-voltage transmission tower insulator while wearing a VR headset"
+              className="w-full h-full object-cover object-[72%_20%] lg:object-[68%_18%]"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-[#0e242e]/95 via-[#183b48]/78 to-[#183b48]/22"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#0e242e]/90 via-transparent to-[#0e242e]/30 lg:hidden"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-12 lg:pt-28 lg:pb-16 min-h-[580px] lg:min-h-[680px] flex flex-col justify-between">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end my-auto">
+              <div className="lg:col-span-7 max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45 }}
+                  className="flex items-center gap-3 mb-6"
+                >
+                  <span className="w-9 h-[2px] bg-ekson-cyan inline-block" aria-hidden="true" />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-ekson-cyan">
+                    Technology for a Smarter Future &middot; Almotahida Group
+                  </span>
+                </motion.div>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-4xl sm:text-5xl xl:text-[3.75rem] font-bold tracking-[-0.025em] leading-[1.06] text-white mb-6"
+                >
+                  Train for Extreme Risks{' '}
+                  <span className="text-ekson-cyan">Without Risking a Life</span>
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.14 }}
+                  className="text-base md:text-lg text-white/85 leading-relaxed max-w-xl mb-9"
+                >
+                  Custom VR simulations for high-voltage towers, subsea welding, fire emergencies,
+                  and confined spaces—paired with precision 2DOF &amp; 3DOF motion simulators and a
+                  unified training platform.
+                </motion.p>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.22 }}
+                  className="flex flex-wrap items-center gap-3"
+                >
+                  <Link
+                    to="/services/custom-vr"
+                    className="group inline-flex items-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
+                  >
+                    Explore Extreme-Risk VR
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                  <Link
+                    to="/industries"
+                    className="inline-flex items-center gap-2 border border-white/50 bg-[#0e242e]/40 backdrop-blur-sm text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ekson-navy transition-colors"
+                  >
+                    Explore Industries
+                  </Link>
+                </motion.div>
+              </div>
+
+              {/* Minimal live-scenario callout positioned cleanly over the open right bottom */}
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="flex items-center gap-3 mb-5"
-              >
-                <span className="w-8 h-[2px] bg-ekson-cyan inline-block" aria-hidden="true" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ekson-blue">
-                  Technology for a Smarter Future &middot; Almotahida Group
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl sm:text-5xl xl:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.08] text-ekson-navy mb-6"
-              >
-                Empowering Training Through{' '}
-                <span className="text-ekson-blue">Immersive XR &amp; Simulation</span>
-              </motion.h1>
-
-              <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.14 }}
-                className="text-base md:text-lg text-ekson-muted leading-relaxed max-w-xl mb-8"
+                transition={{ duration: 0.6, delay: 0.28 }}
+                className="lg:col-span-5 hidden lg:flex justify-end"
               >
-                Custom VR development, precision 2DOF &amp; 3DOF motion simulators, and unified
-                training platforms across the Middle East and the United States.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.22 }}
-                className="flex flex-wrap items-center gap-3 mb-12"
-              >
-                <Link
-                  to="/services"
-                  className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
-                >
-                  Explore Services
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  to="/industries"
-                  className="inline-flex items-center gap-2 border border-ekson-navy text-ekson-navy px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-surface transition-colors"
-                >
-                  Explore Industries
-                </Link>
-              </motion.div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-7 border-t border-ekson-border">
-                {[
-                  { val: '25+', label: 'Satisfied Clients' },
-                  { val: '250+', label: 'Trainings Delivered' },
-                  { val: '100k+', label: 'Working Hours' },
-                  { val: '2018', label: 'Cairo & US' }
-                ].map((m) => (
-                  <div key={m.label}>
-                    <div className="text-2xl font-bold tracking-tight text-ekson-navy">
-                      {m.val}
-                    </div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-ekson-muted mt-1">
-                      {m.label}
-                    </div>
+                <div className="bg-[#0e242e]/78 backdrop-blur-md border border-white/20 border-l-[3px] border-l-ekson-cyan px-5 py-4 max-w-xs">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-1">
+                    Scenario &middot; 400kV Transmission
                   </div>
-                ))}
-              </div>
+                  <div className="text-sm font-bold text-white leading-snug mb-1">
+                    High-Voltage Tower Live-Line Maintenance
+                  </div>
+                  <div className="text-xs text-white/70">
+                    Rehearse insulator replacement &amp; arc-flash clearance at altitude in VR.
+                  </div>
+                </div>
+              </motion.div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
-            >
-              <div className="border border-ekson-border bg-ekson-navy overflow-hidden">
-                <div className="overflow-hidden aspect-[16/10]">
-                  <img
-                    data-gsap="parallax"
-                    src="./assets/ekson/simulators/maverick-studio.jpg"
-                    alt="EKSON Technology Maverick Motion Simulator in laboratory"
-                    className="w-full h-full object-cover object-top"
-                  />
+            {/* Integrated bottom hairline KPI bar */}
+            <div className="mt-14 pt-6 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-6">
+              {[
+                { val: '25+', label: 'Satisfied Clients' },
+                { val: '250+', label: 'Trainings Delivered' },
+                { val: '100k+', label: 'Working Hours' },
+                { val: '2018', label: 'Cairo & US' }
+              ].map((m) => (
+                <div key={m.label}>
+                  <div className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+                    {m.val}
+                  </div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ekson-cyan/90 mt-1">
+                    {m.label}
+                  </div>
                 </div>
-                <div className="px-5 py-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-white">
-                  <span>EKSON Advanced Systems</span>
-                  <span className="text-ekson-cyan">VR &middot; Platform &middot; Motion</span>
-                </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -361,6 +381,96 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Extreme-Risk Real-World Training Scenarios */}
+        <section
+          className="py-24 bg-ekson-surface border-b border-ekson-border"
+          id="extreme-risk-scenarios"
+        >
+          <div className="mx-auto max-w-7xl px-6">
+            <div
+              data-gsap="fade-up"
+              className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
+            >
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-2.5 mb-3">
+                  <AlertTriangle className="w-4 h-4 text-ekson-blue" />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue">
+                    Extreme-Risk Training Scenarios
+                  </span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight mb-3">
+                  Prepare Teams for Ultra-Hazardous Jobs Before Day One
+                </h2>
+                <p className="text-base text-ekson-muted leading-relaxed">
+                  From climbing 400kV towers and subsea welding to escaping blocked-exit fires and
+                  toxic confined spaces—trainees build life-saving instincts safely in VR.
+                </p>
+              </div>
+              <Link
+                to="/contact?subject=Extreme-Risk%20VR%20Training%20Demo"
+                className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors shrink-0"
+              >
+                Book Safety Demo
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+
+            <div
+              data-gsap="stagger-group"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              {EXTREME_RISK_SCENARIOS.map((sc) => (
+                <article
+                  key={sc.id}
+                  data-gsap="stagger-item"
+                  className="group border border-ekson-border bg-white flex flex-col overflow-hidden hover:border-ekson-blue transition-colors"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-ekson-navy">
+                    <img
+                      src={sc.image}
+                      alt={sc.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div
+                      className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0e242e]/65 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <span className="absolute top-3 left-3 bg-ekson-navy/92 border border-white/15 text-ekson-cyan text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                      {sc.idx} &middot; {sc.riskLevel}
+                    </span>
+                  </div>
+                  <div className="p-7 flex flex-col flex-1">
+                    <h3 className="text-xl font-bold text-ekson-navy tracking-tight mb-2.5">
+                      {sc.title}
+                    </h3>
+                    <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-5">
+                      {sc.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {sc.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="text-[11px] font-semibold bg-ekson-surface border border-ekson-border text-ekson-navy px-2.5 py-1"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                    <Link
+                      to={`/industries/${sc.industrySlug}`}
+                      className="inline-flex items-center justify-between pt-4 border-t border-ekson-border text-xs font-bold uppercase tracking-wider text-ekson-blue group-hover:text-ekson-navy transition-colors"
+                    >
+                      <span>View Related Industry Use Cases</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Solving Very Long & Complex Training */}
         <section className="ekson-brand-ribbon py-24 bg-ekson-navy text-white" id="complex-training">
           <div className="relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
@@ -494,7 +604,7 @@ export default function HomePage() {
                   Industries &amp; Use Cases
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight">
-                  Dedicated Solutions Across Six Key Sectors
+                  Dedicated Solutions Across Four Core Sectors
                 </h2>
               </div>
               <Link
@@ -508,7 +618,7 @@ export default function HomePage() {
 
             <div
               data-gsap="stagger-group"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               {INDUSTRIES.map((ind) => (
                 <article

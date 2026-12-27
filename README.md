@@ -32,11 +32,11 @@ Static multi-page corporate website for **EKSON Technology** (technology arm of 
 
 | Route | Description |
 | --- | --- |
-| `#/` | Home — Hero, Trusted By logo slider, Why EKSON, High-Risk Jobs, Solving Long & Complex Training, Core Capabilities, Industries showcase, Newsletter |
+| `#/` | Home — Full-bleed high-voltage VR Hero, Trusted By logo slider, Why EKSON, High-Risk & Extreme-Danger Scenarios (underwater welding, blocked-exit fire, confined space, high-voltage tower), Solving Long & Complex Training, Core Capabilities, Industries showcase, Newsletter |
 | `#/services` | Core Services overview & Interactive Motion Simulators configurator (Studio renders + Real Hardware Reference toggle) |
 | `#/services/:slug` | Dedicated service pages for `custom-vr`, `motion-simulators`, `training-platform` |
-| `#/industries` | Industries directory showcasing all six sectors and use-case counts |
-| `#/industries/:slug` | Dedicated industry pages with imagery & 4 use cases each (`oil-gas`, `healthcare`, `construction`, `education`, `real-estate`, `accessibility`) |
+| `#/industries` | Industries directory showcasing four core sectors and use-case counts |
+| `#/industries/:slug` | Dedicated industry pages with imagery & 4 use cases each (`oil-gas`, `healthcare`, `construction`, `education`) |
 | `#/solutions` | Customized Solutions directory |
 | `#/solutions/:brand` | One-page brand definitions for `careerx`, `xabilitys`, `spaces`, `guidesift`, `workskillplus`, `kubix` |
 | `#/events` | Events & Live Activations with multi-photo gallery modal |
