@@ -77,9 +77,9 @@ export default function Newsletter() {
       <div className="mx-auto max-w-7xl px-6">
         <div
           data-gsap="fade-up"
-          className="bg-ekson-ink text-white p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+          className="ekson-brand-ribbon bg-ekson-navy text-white p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
-          <div className="lg:col-span-6">
+          <div className="relative z-10 lg:col-span-6">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-3">
               Easy-to-Use Subscription
             </span>
@@ -92,7 +92,7 @@ export default function Newsletter() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="lg:col-span-6 space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="relative z-10 lg:col-span-6 space-y-4" noValidate>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Newsletter topics">
               {TOPICS.map((t) => {
                 const active = topic === t;

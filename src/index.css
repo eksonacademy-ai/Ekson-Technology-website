@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-ekson-blue: #0b627d;
   --color-ekson-cyan: #31b0d7;
   --color-ekson-navy: #183b48;
-  --color-ekson-ink: #09181f;
-  --color-ekson-muted: #5e6672;
-  --color-ekson-border: #e1e7ea;
-  --color-ekson-surface: #f5f7f8;
+  --color-ekson-ink: #122d37;
+  --color-ekson-muted: #7b7a88;
+  --color-ekson-border: #dce4e8;
+  --color-ekson-surface: #f4f5f6;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #09181f;
+    color: #183b48;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -26,8 +26,56 @@
 
   ::selection {
     background-color: #31b0d7;
-    color: #09181f;
+    color: #122d37;
   }
+}
+
+/* Brand Identity diagonal geometric accent inspired by EKSON brand sheet */
+.ekson-brand-ribbon {
+  position: relative;
+  overflow: hidden;
+}
+
+.ekson-brand-ribbon::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 340px;
+  height: 520px;
+  background: linear-gradient(180deg, rgba(11, 98, 125, 0.36) 0%, rgba(11, 98, 125, 0.12) 100%);
+  transform: skewX(-28deg);
+  pointer-events: none;
+}
+
+.ekson-brand-ribbon::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  right: 78px;
+  width: 96px;
+  height: 220px;
+  background: rgba(49, 176, 215, 0.22);
+  transform: skewX(-28deg);
+  pointer-events: none;
+}
+
+.ekson-corner-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.ekson-corner-accent::after {
+  content: "";
+  position: absolute;
+  bottom: -44px;
+  right: -44px;
+  width: 140px;
+  height: 140px;
+  background: #0b627d;
+  transform: rotate(45deg);
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 /* Lenis smooth scroll baseline */

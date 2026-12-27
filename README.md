@@ -5,18 +5,18 @@ Static multi-page corporate website for **EKSON Technology** (technology arm of 
 ## Tech Stack
 
 - **Frontend:** React 19, Vite (`base: './'`), React Router 7 (`HashRouter` — works natively on GitHub Pages with no 404 on refresh)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) — sharp high-contrast minimal design system using EKSON brand colors (`#0B627D`, `#31B0D7`, `#183B48`, `#09181F`, `#F5F7F8`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with **Helvetica Neue / Helvetica** typography and official EKSON brand palette (`#0B627D`, `#31B0D7`, `#7B7A88`, `#183B48`, `#F4F5F6`), diagonal geometric accents, and transparent dark-mode logo (`ekson-logo-dark.png`)
 - **Motion & UX:** Framer Motion, GSAP + ScrollTrigger, Lenis smooth scrolling
 - **Icons:** Lucide React (`lucide-react`)
 
 ## Publish Directly on GitHub Pages (Step by Step)
 
 1. **Create a new repository** on [github.com/new](https://github.com/new) (Public for free GitHub Pages).
-2. **Upload this folder's files** (either via `git push` below, OR via **Add file → Upload files** on GitHub — make sure the hidden `.github/workflows/deploy.yml` file is included; using `git` is the most reliable way to include hidden files).
+2. **Upload this folder's files** (either via `git push` below, OR via **Add file → Upload files** on GitHub — make sure `.github/workflows/deploy.yml` and `src/data/eksonData.js` are included; using `git` is the most reliable way to include hidden files and nested folders).
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: EKSON Technology website"
+   git commit -m "Update: brand identity, Helvetica typography, Service & Industry pages"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<your-repo>.git
    git push -u origin main
@@ -32,8 +32,11 @@ Static multi-page corporate website for **EKSON Technology** (technology arm of 
 
 | Route | Description |
 | --- | --- |
-| `#/` | Home — Hero, Trusted By logo slider, Why EKSON, High-Risk Jobs, Solving Long & Complex Training, Core Capabilities, Newsletter |
-| `#/services` | Core Services & Interactive Motion Simulators configurator (Studio renders + Real Hardware Reference toggle) |
+| `#/` | Home — Hero, Trusted By logo slider, Why EKSON, High-Risk Jobs, Solving Long & Complex Training, Core Capabilities, Industries showcase, Newsletter |
+| `#/services` | Core Services overview & Interactive Motion Simulators configurator (Studio renders + Real Hardware Reference toggle) |
+| `#/services/:slug` | Dedicated service pages for `custom-vr`, `motion-simulators`, `training-platform` |
+| `#/industries` | Industries directory showcasing all six sectors and use-case counts |
+| `#/industries/:slug` | Dedicated industry pages with imagery & 4 use cases each (`oil-gas`, `healthcare`, `construction`, `education`, `real-estate`, `accessibility`) |
 | `#/solutions` | Customized Solutions directory |
 | `#/solutions/:brand` | One-page brand definitions for `careerx`, `xabilitys`, `spaces`, `guidesift`, `workskillplus`, `kubix` |
 | `#/events` | Events & Live Activations with multi-photo gallery modal |

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import Newsletter from '../components/Newsletter';
-import { CLIENTS } from '../data/eksonData';
+import { CLIENTS, INDUSTRIES } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
 
 const WHY_ITEMS = [
@@ -89,24 +89,24 @@ const SERVICES_SNAPSHOT = [
     title: 'Custom VR & XR Development',
     desc: 'Tailor-made VR, AR, and MR simulations recreating high-risk industrial, medical, and vocational scenarios.',
     img: './assets/ekson/services/highrisk-vr.jpg',
-    href: '/services#service-vr',
-    cta: 'View Custom VR Details'
+    href: '/services/custom-vr',
+    cta: 'Open Service Page'
   },
   {
     idx: '02',
     title: 'Motion Simulators',
     desc: 'Hyper-realistic 2DOF, 3DOF, and Multi-Seater platforms for driving, aviation, heavy equipment, and accessibility.',
     img: './assets/ekson/simulators/maverick-studio.jpg',
-    href: '/services#simulators',
-    cta: 'Inspect Motion Simulators'
+    href: '/services/motion-simulators',
+    cta: 'Open Service Page'
   },
   {
     idx: '03',
     title: 'Training Management Platform',
     desc: 'Unified hub managing VR videos, PDFs, trainers, trainees, competency checklists, and real-time analytics.',
     img: './assets/ekson/services/svc-platform-studio.jpg',
-    href: '/services#service-platform',
-    cta: 'Explore Platform Features'
+    href: '/services/training-platform',
+    cta: 'Open Service Page'
   }
 ];
 
@@ -118,23 +118,26 @@ export default function HomePage() {
     <PageTransition>
       <div ref={pageRef}>
         {/* Hero */}
-        <section className="bg-white border-b border-ekson-border">
-          <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section className="ekson-corner-accent bg-white border-b border-ekson-border">
+          <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
-              <motion.p
+              <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="text-[11px] font-bold uppercase tracking-[0.22em] text-ekson-blue mb-5"
+                className="flex items-center gap-3 mb-5"
               >
-                Innovation Builds Tomorrow &middot; Almotahida Group
-              </motion.p>
+                <span className="w-8 h-[2px] bg-ekson-cyan inline-block" aria-hidden="true" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ekson-blue">
+                  Technology for a Smarter Future &middot; Almotahida Group
+                </span>
+              </motion.div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-ekson-ink mb-6"
+                className="text-4xl sm:text-5xl xl:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.08] text-ekson-navy mb-6"
               >
                 Empowering Training Through{' '}
                 <span className="text-ekson-blue">Immersive XR &amp; Simulation</span>
@@ -158,16 +161,16 @@ export default function HomePage() {
               >
                 <Link
                   to="/services"
-                  className="group inline-flex items-center gap-2 bg-ekson-ink text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
+                  className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
                 >
                   Explore Services
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
-                  to="/solutions"
-                  className="inline-flex items-center gap-2 border border-ekson-ink text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-surface transition-colors"
+                  to="/industries"
+                  className="inline-flex items-center gap-2 border border-ekson-navy text-ekson-navy px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-surface transition-colors"
                 >
-                  Customized Solutions
+                  Explore Industries
                 </Link>
               </motion.div>
 
@@ -179,7 +182,7 @@ export default function HomePage() {
                   { val: '2018', label: 'Cairo & US' }
                 ].map((m) => (
                   <div key={m.label}>
-                    <div className="text-2xl font-extrabold tracking-tight text-ekson-ink">
+                    <div className="text-2xl font-bold tracking-tight text-ekson-navy">
                       {m.val}
                     </div>
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-ekson-muted mt-1">
@@ -196,13 +199,13 @@ export default function HomePage() {
               transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
-              <div className="border border-ekson-border bg-ekson-ink overflow-hidden">
+              <div className="border border-ekson-border bg-ekson-navy overflow-hidden">
                 <div className="overflow-hidden aspect-[16/10]">
                   <img
                     data-gsap="parallax"
                     src="./assets/ekson/simulators/maverick-studio.jpg"
                     alt="EKSON Technology Maverick Motion Simulator in laboratory"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div className="px-5 py-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-white">
@@ -246,7 +249,7 @@ export default function HomePage() {
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
                 Why EKSON Technology
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight mb-4">
                 Built In-House for Measurable Operational Impact
               </h2>
               <p className="text-base text-ekson-muted leading-relaxed">
@@ -263,15 +266,15 @@ export default function HomePage() {
                 <article
                   key={num}
                   data-gsap="stagger-item"
-                  className="p-7 border-r border-b border-ekson-border hover:bg-ekson-surface/60 transition-colors"
+                  className="p-7 border-r border-b border-ekson-border border-t-[2px] border-t-transparent hover:border-t-ekson-cyan hover:bg-ekson-surface/60 transition-colors"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-extrabold tracking-widest text-ekson-blue">
+                    <span className="text-xs font-bold tracking-widest text-ekson-blue">
                       {num}
                     </span>
-                    <Icon className="w-5 h-5 text-ekson-ink stroke-[1.75]" />
+                    <Icon className="w-5 h-5 text-ekson-navy stroke-[1.75]" />
                   </div>
-                  <h3 className="text-lg font-bold text-ekson-ink mb-2.5 tracking-tight">{title}</h3>
+                  <h3 className="text-lg font-bold text-ekson-navy mb-2.5 tracking-tight">{title}</h3>
                   <p className="text-sm text-ekson-muted leading-relaxed">{desc}</p>
                 </article>
               ))}
@@ -281,14 +284,16 @@ export default function HomePage() {
               data-gsap="stagger-group"
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
-              <div data-gsap="stagger-item" className="bg-ekson-ink text-white p-8">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-2.5">
-                  Our Vision
-                </span>
-                <p className="text-base text-white/90 leading-relaxed font-medium">
-                  To redefine how people learn, practice, and perform by making immersive technology
-                  intuitive, inclusive, and impactful.
-                </p>
+              <div data-gsap="stagger-item" className="ekson-brand-ribbon bg-ekson-navy text-white p-8">
+                <div className="relative z-10">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-2.5">
+                    Our Vision
+                  </span>
+                  <p className="text-base text-white/90 leading-relaxed font-medium">
+                    To redefine how people learn, practice, and perform by making immersive technology
+                    intuitive, inclusive, and impactful.
+                  </p>
+                </div>
               </div>
               <div data-gsap="stagger-item" className="bg-ekson-blue text-white p-8">
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-200 block mb-2.5">
@@ -310,7 +315,7 @@ export default function HomePage() {
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
                 High-Risk Jobs &amp; Zero-Hazard Practice
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight mb-4">
                 Train for High-Risk Operations Without Putting Lives at Risk
               </h2>
               <p className="text-base text-ekson-muted leading-relaxed mb-8">
@@ -326,7 +331,7 @@ export default function HomePage() {
                       <Icon className="w-5 h-5 stroke-[1.75]" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-ekson-ink mb-1">{title}</h3>
+                      <h3 className="text-sm font-bold text-ekson-navy mb-1">{title}</h3>
                       <p className="text-sm text-ekson-muted leading-relaxed">{desc}</p>
                     </div>
                   </div>
@@ -334,16 +339,16 @@ export default function HomePage() {
               </div>
 
               <Link
-                to="/services"
-                className="group inline-flex items-center gap-2 bg-ekson-ink text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
+                to="/services/custom-vr"
+                className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
               >
-                Explore VR &amp; Simulator Specs
+                Explore VR &amp; Safety Specs
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
 
             <div data-gsap="fade-up" className="lg:col-span-6">
-              <div className="border border-ekson-border overflow-hidden aspect-[16/10] bg-ekson-ink">
+              <div className="border border-ekson-border overflow-hidden aspect-[16/10] bg-ekson-navy">
                 <img
                   data-gsap="parallax"
                   src="./assets/ekson/services/highrisk-vr.jpg"
@@ -357,10 +362,10 @@ export default function HomePage() {
         </section>
 
         {/* Solving Very Long & Complex Training */}
-        <section className="py-24 bg-ekson-ink text-white" id="complex-training">
-          <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+        <section className="ekson-brand-ribbon py-24 bg-ekson-navy text-white" id="complex-training">
+          <div className="relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div data-gsap="fade-up" className="lg:col-span-6 order-2 lg:order-1">
-              <div className="border border-white/15 overflow-hidden aspect-[16/10] bg-black">
+              <div className="border border-white/15 overflow-hidden aspect-[16/10] bg-ekson-ink">
                 <img
                   data-gsap="parallax"
                   src="./assets/ekson/services/complex-lab.jpg"
@@ -372,13 +377,14 @@ export default function HomePage() {
             </div>
 
             <div data-gsap="fade-up" className="lg:col-span-6 order-1 lg:order-2">
+              <div className="w-10 h-[1px] bg-ekson-cyan mb-4" aria-hidden="true" />
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-3">
                 Solving Long &amp; Complex Training
               </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] leading-tight mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] leading-tight mb-4">
                 Compress Months of Complex Training Into Repeatable Mastery
               </h2>
-              <p className="text-base text-white/70 leading-relaxed mb-8">
+              <p className="text-base text-white/75 leading-relaxed mb-8">
                 Long onboarding cycles, scarce physical machines, and inconsistent instructor scoring
                 stall readiness. EKSON eliminates these bottlenecks in one integrated stack.
               </p>
@@ -387,15 +393,15 @@ export default function HomePage() {
                 {COMPLEX_SOLUTIONS.map((row, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-2 border border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15"
+                    className="grid grid-cols-1 sm:grid-cols-2 border border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15 bg-ekson-ink/40"
                   >
                     <div className="p-4">
                       <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-rose-300 mb-1.5">
                         <Clock className="w-3.5 h-3.5" /> Bottleneck
                       </div>
-                      <p className="text-xs text-white/75 leading-relaxed">{row.before}</p>
+                      <p className="text-xs text-white/80 leading-relaxed">{row.before}</p>
                     </div>
-                    <div className="p-4 bg-white/[0.04]">
+                    <div className="p-4 bg-white/[0.05]">
                       <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-ekson-cyan mb-1.5">
                         <Check className="w-3.5 h-3.5" /> EKSON Solution
                       </div>
@@ -417,20 +423,20 @@ export default function HomePage() {
         </section>
 
         {/* Core Services Snapshot */}
-        <section className="py-24 bg-white">
+        <section className="py-24 bg-white border-b border-ekson-border">
           <div className="mx-auto max-w-7xl px-6">
             <div data-gsap="fade-up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-xl">
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
                   Core Capabilities
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight">
                   Custom VR, Motion Simulators &amp; Training Platform
                 </h2>
               </div>
               <Link
                 to="/services"
-                className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-blue hover:text-ekson-ink transition-colors"
+                className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-blue hover:text-ekson-navy transition-colors"
               >
                 All Services &amp; Hardware
                 <ArrowUpRight className="w-4 h-4" />
@@ -445,21 +451,21 @@ export default function HomePage() {
                 <article
                   key={svc.idx}
                   data-gsap="stagger-item"
-                  className="group border border-ekson-border bg-white flex flex-col hover:border-ekson-ink transition-colors"
+                  className="group border border-ekson-border bg-white flex flex-col hover:border-ekson-blue transition-colors"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-ekson-ink">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-ekson-navy">
                     <img
                       src={svc.img}
                       alt={svc.title}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 bg-ekson-ink text-ekson-cyan text-[11px] font-extrabold tracking-widest px-2.5 py-1">
+                    <span className="absolute top-3 left-3 bg-ekson-navy text-ekson-cyan text-[11px] font-bold tracking-widest px-2.5 py-1">
                       {svc.idx}
                     </span>
                   </div>
                   <div className="p-7 flex flex-col flex-1">
-                    <h3 className="text-lg font-bold text-ekson-ink tracking-tight mb-2.5">
+                    <h3 className="text-lg font-bold text-ekson-navy tracking-tight mb-2.5">
                       {svc.title}
                     </h3>
                     <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-6">
@@ -467,9 +473,72 @@ export default function HomePage() {
                     </p>
                     <Link
                       to={svc.href}
-                      className="inline-flex items-center justify-between pt-4 border-t border-ekson-border text-xs font-bold uppercase tracking-wider text-ekson-blue group-hover:text-ekson-ink transition-colors"
+                      className="inline-flex items-center justify-between pt-4 border-t border-ekson-border text-xs font-bold uppercase tracking-wider text-ekson-blue group-hover:text-ekson-navy transition-colors"
                     >
                       <span>{svc.cta}</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Industries We Serve */}
+        <section className="py-24 bg-ekson-surface" id="industries">
+          <div className="mx-auto max-w-7xl px-6">
+            <div data-gsap="fade-up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="max-w-xl">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
+                  Industries &amp; Use Cases
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-ekson-navy leading-tight">
+                  Dedicated Solutions Across Six Key Sectors
+                </h2>
+              </div>
+              <Link
+                to="/industries"
+                className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-blue hover:text-ekson-navy transition-colors"
+              >
+                Explore All Industries
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div
+              data-gsap="stagger-group"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {INDUSTRIES.map((ind) => (
+                <article
+                  key={ind.slug}
+                  data-gsap="stagger-item"
+                  className="group border border-ekson-border bg-white flex flex-col hover:border-ekson-blue transition-colors"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-ekson-navy">
+                    <img
+                      src={ind.heroImage}
+                      alt={ind.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 bg-ekson-navy text-ekson-cyan text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                      {ind.useCases.length} Use Cases
+                    </span>
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-lg font-bold text-ekson-navy tracking-tight mb-2">
+                      {ind.title}
+                    </h3>
+                    <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-5">
+                      {ind.tagline}
+                    </p>
+                    <Link
+                      to={`/industries/${ind.slug}`}
+                      className="inline-flex items-center justify-between pt-4 border-t border-ekson-border text-xs font-bold uppercase tracking-wider text-ekson-blue group-hover:text-ekson-navy transition-colors"
+                    >
+                      <span>View Use Cases</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </div>

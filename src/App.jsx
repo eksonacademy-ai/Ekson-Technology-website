@@ -8,6 +8,9 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import IndustriesPage from './pages/IndustriesPage';
+import IndustryDetailPage from './pages/IndustryDetailPage';
 import SolutionsPage from './pages/SolutionsPage';
 import SolutionDetailPage from './pages/SolutionDetailPage';
 import EventsPage from './pages/EventsPage';
@@ -51,6 +54,7 @@ export default function App() {
     const titles = {
       '/': 'EKSON Technology | Custom VR, Motion Simulators & Training Platform',
       '/services': 'Services & Motion Simulators | EKSON Technology',
+      '/industries': 'Industries & Use Cases | EKSON Technology',
       '/solutions': 'Customized Solutions | EKSON Technology',
       '/events': 'Events & Live Activations | EKSON Technology',
       '/blog': 'Blog & Insights | EKSON Technology',
@@ -86,13 +90,16 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-ekson-ink">
+    <div className="min-h-screen flex flex-col bg-white text-ekson-navy">
       <Navbar />
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/industries" element={<IndustriesPage />} />
+            <Route path="/industries/:slug" element={<IndustryDetailPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/solutions/:brand" element={<SolutionDetailPage />} />
             <Route path="/events" element={<EventsPage />} />
