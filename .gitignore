@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Production build (built automatically by GitHub Actions)
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.zip

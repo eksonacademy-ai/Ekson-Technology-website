@@ -1,0 +1,486 @@
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ShieldAlert,
+  Flame,
+  Zap,
+  Award,
+  Layers,
+  BrainCircuit,
+  BadgeCheck,
+  Clock,
+  Check
+} from 'lucide-react';
+import PageTransition from '../components/PageTransition';
+import Newsletter from '../components/Newsletter';
+import { CLIENTS } from '../data/eksonData';
+import { useGsapScroll } from '../hooks/useGsapScroll';
+
+const WHY_ITEMS = [
+  {
+    num: '01',
+    icon: Award,
+    title: 'Up to 90% Retention',
+    desc: 'Up to 90% knowledge retention and 95% richer interaction—immersive learning that measurably outperforms static slides.'
+  },
+  {
+    num: '02',
+    icon: Layers,
+    title: 'End-to-End In-House',
+    desc: 'Strategy, 3D modeling, custom VR development, physical simulator hardware, and LMS software—owned by one accountable team.'
+  },
+  {
+    num: '03',
+    icon: BrainCircuit,
+    title: 'AI-Personalized',
+    desc: 'Adaptive learning environments adjust pace, difficulty, and coaching feedback in real time to close each trainee’s skill gaps.'
+  },
+  {
+    num: '04',
+    icon: BadgeCheck,
+    title: 'Standards Compliant',
+    desc: 'Vocational, clinical, and industrial safety workflows built around international regulations and audit-ready checklists.'
+  }
+];
+
+const RISK_ITEMS = [
+  {
+    icon: Flame,
+    title: 'Oil & Gas, Refineries & Offshore Pipelines',
+    desc: 'Rehearse valve lock-out/tag-out (LOTO), gas leak containment, and confined-space rescue without halting live production.'
+  },
+  {
+    icon: Zap,
+    title: 'High-Voltage Substations & Power Transmission',
+    desc: 'Practice live-line isolation, arc-flash safety protocols, and tower maintenance procedures in realistic 3D electrical yards.'
+  },
+  {
+    icon: ShieldAlert,
+    title: 'Construction, Heavy Cranes & Emergency Firefighting',
+    desc: 'Simulate crane rigging, working-at-height hazards, and rapid fire suppression under realistic time and visibility pressure.'
+  }
+];
+
+const COMPLEX_SOLUTIONS = [
+  {
+    before: 'Waitlists for live aircraft, surgical suites, or heavy machinery stall trainee cohorts for months.',
+    after: 'On-demand VR & 2DOF/3DOF motion simulators enable repeatable 24/7 practice with zero equipment downtime.'
+  },
+  {
+    before: 'Dense 300-page SOP manuals and passive lectures leave operators unprepared for multi-step faults.',
+    after: 'Interactive 3D scenarios + physical motion feedback convert theoretical steps into spatial muscle memory.'
+  },
+  {
+    before: 'Fragmented PDFs, paper rubrics, and disconnected spreadsheets hide real trainee readiness.',
+    after: 'One Training Management Platform unifies VR media, PDFs, live checklists, and cohort analytics.'
+  },
+  {
+    before: 'Multi-branch teams receive uneven instruction and inconsistent scoring across locations.',
+    after: 'Standardized XR modules guarantee identical procedures, rubrics, and audit trails at every site.'
+  }
+];
+
+const SERVICES_SNAPSHOT = [
+  {
+    idx: '01',
+    title: 'Custom VR & XR Development',
+    desc: 'Tailor-made VR, AR, and MR simulations recreating high-risk industrial, medical, and vocational scenarios.',
+    img: './assets/ekson/services/svc-xr.jpg',
+    href: '/services#service-vr',
+    cta: 'View Custom VR Details'
+  },
+  {
+    idx: '02',
+    title: 'Motion Simulators',
+    desc: 'Hyper-realistic 2DOF, 3DOF, and Multi-Seater platforms for driving, aviation, heavy equipment, and accessibility.',
+    img: './assets/ekson/simulators/maverick-studio.jpg',
+    href: '/services#simulators',
+    cta: 'Inspect Motion Simulators'
+  },
+  {
+    idx: '03',
+    title: 'Training Management Platform',
+    desc: 'Unified hub managing VR videos, PDFs, trainers, trainees, competency checklists, and real-time analytics.',
+    img: './assets/ekson/services/svc-platform.jpg',
+    href: '/services#service-platform',
+    cta: 'Explore Platform Features'
+  }
+];
+
+export default function HomePage() {
+  const pageRef = useRef(null);
+  useGsapScroll(pageRef, []);
+
+  return (
+    <PageTransition>
+      <div ref={pageRef}>
+        {/* Hero */}
+        <section className="bg-white border-b border-ekson-border">
+          <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="text-[11px] font-bold uppercase tracking-[0.22em] text-ekson-blue mb-5"
+              >
+                Innovation Builds Tomorrow &middot; Almotahida Group
+              </motion.p>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-ekson-ink mb-6"
+              >
+                Empowering Training Through{' '}
+                <span className="text-ekson-blue">Immersive XR &amp; Simulation</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14 }}
+                className="text-base md:text-lg text-ekson-muted leading-relaxed max-w-xl mb-8"
+              >
+                Custom VR development, precision 2DOF &amp; 3DOF motion simulators, and unified
+                training platforms across the Middle East and the United States.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.22 }}
+                className="flex flex-wrap items-center gap-3 mb-12"
+              >
+                <Link
+                  to="/services"
+                  className="group inline-flex items-center gap-2 bg-ekson-ink text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
+                >
+                  Explore Services
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  to="/solutions"
+                  className="inline-flex items-center gap-2 border border-ekson-ink text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-surface transition-colors"
+                >
+                  Customized Solutions
+                </Link>
+              </motion.div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-7 border-t border-ekson-border">
+                {[
+                  { val: '25+', label: 'Satisfied Clients' },
+                  { val: '250+', label: 'Trainings Delivered' },
+                  { val: '100k+', label: 'Working Hours' },
+                  { val: '2018', label: 'Cairo & US' }
+                ].map((m) => (
+                  <div key={m.label}>
+                    <div className="text-2xl font-extrabold tracking-tight text-ekson-ink">
+                      {m.val}
+                    </div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-ekson-muted mt-1">
+                      {m.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
+            >
+              <div className="border border-ekson-border bg-ekson-ink overflow-hidden">
+                <div className="overflow-hidden aspect-[16/10]">
+                  <img
+                    data-gsap="parallax"
+                    src="./assets/ekson/simulators/maverick-studio.jpg"
+                    alt="EKSON Technology Maverick Motion Simulator in laboratory"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="px-5 py-3.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+                  <span>EKSON Advanced Systems</span>
+                  <span className="text-ekson-cyan">VR &middot; Platform &middot; Motion</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Trusted By Logo-Only Slider Directly Under Hero */}
+        <section className="py-8 bg-white border-b border-ekson-border" aria-label="Trusted by Clients">
+          <div className="mx-auto max-w-7xl px-6 mb-5 text-center">
+            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-ekson-muted">
+              Trusted By
+            </span>
+          </div>
+          <div className="ekson-marquee-wrap ekson-marquee-mask overflow-hidden">
+            <div className="ekson-marquee-track gap-14 md:gap-20">
+              {[...CLIENTS, ...CLIENTS].map((client, idx) => (
+                <div
+                  key={`${client.name}-${idx}`}
+                  className="flex items-center justify-center h-12 min-w-[130px] px-3"
+                >
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="max-h-10 max-w-[140px] w-auto object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-200"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why EKSON */}
+        <section className="py-24 bg-ekson-surface border-b border-ekson-border" id="why-ekson">
+          <div className="mx-auto max-w-7xl px-6">
+            <div data-gsap="fade-up" className="max-w-2xl mb-14">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
+                Why EKSON Technology
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight mb-4">
+                Built In-House for Measurable Operational Impact
+              </h2>
+              <p className="text-base text-ekson-muted leading-relaxed">
+                Since 2018, our software engineers, 3D artists, instructional designers, and motion
+                hardware specialists have delivered training systems that outperform static methods.
+              </p>
+            </div>
+
+            <div
+              data-gsap="stagger-group"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-ekson-border bg-white mb-10"
+            >
+              {WHY_ITEMS.map(({ num, icon: Icon, title, desc }) => (
+                <article
+                  key={num}
+                  data-gsap="stagger-item"
+                  className="p-7 border-r border-b border-ekson-border hover:bg-ekson-surface/60 transition-colors"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-xs font-extrabold tracking-widest text-ekson-blue">
+                      {num}
+                    </span>
+                    <Icon className="w-5 h-5 text-ekson-ink stroke-[1.75]" />
+                  </div>
+                  <h3 className="text-lg font-bold text-ekson-ink mb-2.5 tracking-tight">{title}</h3>
+                  <p className="text-sm text-ekson-muted leading-relaxed">{desc}</p>
+                </article>
+              ))}
+            </div>
+
+            <div
+              data-gsap="stagger-group"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              <div data-gsap="stagger-item" className="bg-ekson-ink text-white p-8">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-2.5">
+                  Our Vision
+                </span>
+                <p className="text-base text-white/90 leading-relaxed font-medium">
+                  To redefine how people learn, practice, and perform by making immersive technology
+                  intuitive, inclusive, and impactful.
+                </p>
+              </div>
+              <div data-gsap="stagger-item" className="bg-ekson-blue text-white p-8">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-200 block mb-2.5">
+                  Our Mission
+                </span>
+                <p className="text-base text-white/90 leading-relaxed font-medium">
+                  To innovate, educate, and empower through immersive technology that turns complex
+                  concepts into memorable, actionable experiences.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* High-Risk Jobs */}
+        <section className="py-24 bg-white border-b border-ekson-border" id="high-risk-jobs">
+          <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+            <div data-gsap="fade-up" className="lg:col-span-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
+                High-Risk Jobs &amp; Zero-Hazard Practice
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight mb-4">
+                Train for High-Risk Operations Without Putting Lives at Risk
+              </h2>
+              <p className="text-base text-ekson-muted leading-relaxed mb-8">
+                In safety-critical sectors, a single mistake on live equipment carries severe human
+                and financial consequences. EKSON recreates hazardous environments at 1:1 scale so
+                crews master emergency response before stepping onto the site.
+              </p>
+
+              <div className="divide-y divide-ekson-border border-y border-ekson-border mb-8">
+                {RISK_ITEMS.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="py-5 flex gap-4">
+                    <div className="w-10 h-10 shrink-0 border border-ekson-border flex items-center justify-center text-ekson-blue">
+                      <Icon className="w-5 h-5 stroke-[1.75]" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-ekson-ink mb-1">{title}</h3>
+                      <p className="text-sm text-ekson-muted leading-relaxed">{desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-2 bg-ekson-ink text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
+              >
+                Explore VR &amp; Simulator Specs
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+
+            <div data-gsap="fade-up" className="lg:col-span-6">
+              <div className="border border-ekson-border overflow-hidden aspect-[16/10] bg-ekson-ink">
+                <img
+                  data-gsap="parallax"
+                  src="./assets/ekson/services/highrisk-vr.jpg"
+                  alt="Industrial engineer practicing high-risk offshore pipeline safety in VR"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Solving Very Long & Complex Training */}
+        <section className="py-24 bg-ekson-ink text-white" id="complex-training">
+          <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+            <div data-gsap="fade-up" className="lg:col-span-6 order-2 lg:order-1">
+              <div className="border border-white/15 overflow-hidden aspect-[16/10] bg-black">
+                <img
+                  data-gsap="parallax"
+                  src="./assets/ekson/services/complex-lab.jpg"
+                  alt="Instructors monitoring VR training cohort analytics in control center"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div data-gsap="fade-up" className="lg:col-span-6 order-1 lg:order-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-3">
+                Solving Long &amp; Complex Training
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] leading-tight mb-4">
+                Compress Months of Complex Training Into Repeatable Mastery
+              </h2>
+              <p className="text-base text-white/70 leading-relaxed mb-8">
+                Long onboarding cycles, scarce physical machines, and inconsistent instructor scoring
+                stall readiness. EKSON eliminates these bottlenecks in one integrated stack.
+              </p>
+
+              <div className="space-y-4 mb-8">
+                {COMPLEX_SOLUTIONS.map((row, idx) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 sm:grid-cols-2 border border-white/15 divide-y sm:divide-y-0 sm:divide-x divide-white/15"
+                  >
+                    <div className="p-4">
+                      <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-rose-300 mb-1.5">
+                        <Clock className="w-3.5 h-3.5" /> Bottleneck
+                      </div>
+                      <p className="text-xs text-white/75 leading-relaxed">{row.before}</p>
+                    </div>
+                    <div className="p-4 bg-white/[0.04]">
+                      <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-ekson-cyan mb-1.5">
+                        <Check className="w-3.5 h-3.5" /> EKSON Solution
+                      </div>
+                      <p className="text-xs text-white/95 leading-relaxed">{row.after}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                to="/contact?subject=Complex%20Training%20Consultation"
+                className="group inline-flex items-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
+              >
+                Solve Your Training Bottleneck
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Services Snapshot */}
+        <section className="py-24 bg-white">
+          <div className="mx-auto max-w-7xl px-6">
+            <div data-gsap="fade-up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="max-w-xl">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-3">
+                  Core Capabilities
+                </span>
+                <h2 className="text-3xl md:text-4xl font-extrabold tracking-[-0.025em] text-ekson-ink leading-tight">
+                  Custom VR, Motion Simulators &amp; Training Platform
+                </h2>
+              </div>
+              <Link
+                to="/services"
+                className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-blue hover:text-ekson-ink transition-colors"
+              >
+                All Services &amp; Hardware
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div
+              data-gsap="stagger-group"
+              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            >
+              {SERVICES_SNAPSHOT.map((svc) => (
+                <article
+                  key={svc.idx}
+                  data-gsap="stagger-item"
+                  className="group border border-ekson-border bg-white flex flex-col hover:border-ekson-ink transition-colors"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-ekson-ink">
+                    <img
+                      src={svc.img}
+                      alt={svc.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 bg-ekson-ink text-ekson-cyan text-[11px] font-extrabold tracking-widest px-2.5 py-1">
+                      {svc.idx}
+                    </span>
+                  </div>
+                  <div className="p-7 flex flex-col flex-1">
+                    <h3 className="text-lg font-bold text-ekson-ink tracking-tight mb-2.5">
+                      {svc.title}
+                    </h3>
+                    <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-6">
+                      {svc.desc}
+                    </p>
+                    <Link
+                      to={svc.href}
+                      className="inline-flex items-center justify-between pt-4 border-t border-ekson-border text-xs font-bold uppercase tracking-wider text-ekson-blue group-hover:text-ekson-ink transition-colors"
+                    >
+                      <span>{svc.cta}</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Newsletter />
+      </div>
+    </PageTransition>
+  );
+}

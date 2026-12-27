@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <rect x="6" y="10" width="44" height="44" rx="10" fill="#0B627D"/>
+  <path d="M18 32L26 24L38 36M26 24L38 24V36" stroke="#31B0D7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="41" font-family="Montserrat, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.3" fill="#183B48">Guide<tspan fill="#0B627D">Sift</tspan></text>
+</svg>
