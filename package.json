@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "description": "EKSON Technology static multi-page website built with React, Vite, Tailwind CSS v4, Framer Motion, GSAP ScrollTrigger, Lenis, and Lucide icons — ready for GitHub Pages.",
   "engines": {
-    "node": ">=18"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "dev": "vite",

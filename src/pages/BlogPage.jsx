@@ -8,11 +8,13 @@ import Newsletter from '../components/Newsletter';
 import { BLOG_POSTS } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
 
+const countOf = (type) => BLOG_POSTS.filter((p) => p.type === type).length;
+
 const FILTERS = [
-  { id: 'all', label: 'All Articles (8)' },
-  { id: 'visit', label: 'Official Visits (4)' },
-  { id: 'seo', label: 'Industry Guides (4)' }
-];
+  { id: 'all', label: 'All Articles', count: BLOG_POSTS.length },
+  { id: 'visit', label: 'Official Visits', count: countOf('visit') },
+  { id: 'seo', label: 'Industry Guides', count: countOf('seo') }
+].filter((f) => f.count > 0);
 
 export default function BlogPage() {
   const pageRef = useRef(null);
@@ -37,11 +39,10 @@ export default function BlogPage() {
               <span className="text-ekson-ink">Blog &amp; Insights</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ekson-ink mb-4">
-              EKSON Insights, Official Visits &amp; Industry Guides
+              EKSON Insights &amp; Official Visits
             </h1>
             <p className="text-base text-ekson-muted max-w-2xl leading-relaxed">
-              Highlights from official delegation visits alongside in-depth engineering articles on
-              VR safety training, motion simulation, and modern workforce readiness.
+              Highlights from official visits and collaborations at EKSON Technology.
             </p>
           </div>
         </section>
@@ -54,7 +55,7 @@ export default function BlogPage() {
                   Browse Articles
                 </span>
                 <h2 className="text-2xl font-extrabold text-ekson-ink tracking-tight">
-                  Latest Posts &amp; Guides
+                  Latest Posts
                 </h2>
               </div>
 
@@ -79,7 +80,7 @@ export default function BlogPage() {
                           className="absolute inset-0 bg-ekson-ink"
                         />
                       )}
-                      <span className="relative z-10">{f.label}</span>
+                      <span className="relative z-10">{f.label} ({f.count})</span>
                     </button>
                   );
                 })}
@@ -179,6 +180,16 @@ export default function BlogPage() {
                   </div>
                 ))}
               </div>
+              {selectedPost.url && (
+                <a
+                  href={selectedPost.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-6 text-sm font-bold text-ekson-blue underline"
+                >
+                  Read the full article on eksontech.com
+                </a>
+              )}
             </article>
           )}
         </Modal>

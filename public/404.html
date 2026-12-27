@@ -8,7 +8,10 @@
       // Redirect any stray non-hash URL cleanly back to the app root on GitHub Pages
       var path = window.location.pathname;
       var parts = path.split('/').filter(Boolean);
-      var base = parts.length > 0 && !/\./.test(parts[0]) ? '/' + parts[0] + '/' : '/';
+      var isProjectSite = /\.github\.io$/.test(window.location.hostname);
+      var base = isProjectSite && parts.length > 0 ? '/' + parts[0] + '/' : '/';
+      // A missing folder on a user or organisation site would otherwise redirect forever.
+      if (path === base) base = '/';
       window.location.replace(base);
     </script>
   </head>

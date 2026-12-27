@@ -11,7 +11,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
   const openedByHoverAtRef = useRef(0);
-  const { pathname } = useLocation();
+  const { pathname, key: locationKey } = useLocation();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -23,7 +23,18 @@ export default function Navbar() {
   useEffect(() => {
     setMenuOpen(false);
     setDropdownOpen(false);
-  }, [pathname]);
+  }, [locationKey]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -203,6 +214,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="lg:hidden overflow-hidden bg-white border-t border-ekson-border"
           >
+            <div data-lenis-prevent className="max-h-[calc(100dvh-76px)] overflow-y-auto">
             <div className="px-6 py-5 flex flex-col gap-3">
               <Link to="/" className="text-sm font-bold text-ekson-ink py-1.5">
                 Home
@@ -238,6 +250,7 @@ export default function Navbar() {
               <Link to="/contact" className="text-sm font-bold text-ekson-ink py-1.5">
                 Contact
               </Link>
+            </div>
             </div>
           </motion.div>
         )}
