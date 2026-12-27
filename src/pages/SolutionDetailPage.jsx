@@ -1,19 +1,17 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Check } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import { SOLUTIONS } from '../data/eksonData';
 
 export default function SolutionDetailPage() {
   const { brand: slug } = useParams();
-  const brand = SOLUTIONS.find((s) => s.slug === slug);
-  const external = brand?.websiteUrl.startsWith('http');
+  const brand = SOLUTIONS.find((s) => s.slug === slug) || SOLUTIONS[0];
+  const external = brand.websiteUrl.startsWith('http');
 
   useEffect(() => {
-    if (brand) document.title = `${brand.name} — Customized Solutions | EKSON Technology`;
-  }, [brand]);
-
-  if (!brand) return <Navigate to="/solutions" replace />;
+    document.title = `${brand.name} — Customized Solutions | EKSON Technology`;
+  }, [brand.name]);
 
   return (
     <PageTransition key={brand.slug}>

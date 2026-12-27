@@ -125,7 +125,7 @@ export default function ContactPage() {
               {
                 icon: Globe,
                 label: 'Website',
-                val: 'eksontech.com',
+                val: 'ekson.co / eksontech.com',
                 href: 'https://eksontech.com',
                 ext: true
               },

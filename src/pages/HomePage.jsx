@@ -88,7 +88,7 @@ const SERVICES_SNAPSHOT = [
     idx: '01',
     title: 'Custom VR & XR Development',
     desc: 'Tailor-made VR, AR, and MR simulations recreating high-risk industrial, medical, and vocational scenarios.',
-    img: 'assets/ekson/services/svc-xr.jpg',
+    img: './assets/ekson/services/highrisk-vr.jpg',
     href: '/services#service-vr',
     cta: 'View Custom VR Details'
   },
@@ -96,7 +96,7 @@ const SERVICES_SNAPSHOT = [
     idx: '02',
     title: 'Motion Simulators',
     desc: 'Hyper-realistic 2DOF, 3DOF, and Multi-Seater platforms for driving, aviation, heavy equipment, and accessibility.',
-    img: 'assets/ekson/simulators/maverick-studio.jpg',
+    img: './assets/ekson/simulators/maverick-studio.jpg',
     href: '/services#simulators',
     cta: 'Inspect Motion Simulators'
   },
@@ -104,7 +104,7 @@ const SERVICES_SNAPSHOT = [
     idx: '03',
     title: 'Training Management Platform',
     desc: 'Unified hub managing VR videos, PDFs, trainers, trainees, competency checklists, and real-time analytics.',
-    img: 'assets/ekson/services/svc-platform.jpg',
+    img: './assets/ekson/services/svc-platform-studio.jpg',
     href: '/services#service-platform',
     cta: 'Explore Platform Features'
   }
@@ -200,7 +200,7 @@ export default function HomePage() {
                 <div className="overflow-hidden aspect-[16/10]">
                   <img
                     data-gsap="parallax"
-                    src="assets/ekson/simulators/maverick-studio.jpg"
+                    src="./assets/ekson/simulators/maverick-studio.jpg"
                     alt="EKSON Technology Maverick Motion Simulator in laboratory"
                     className="w-full h-full object-cover"
                   />
@@ -346,7 +346,7 @@ export default function HomePage() {
               <div className="border border-ekson-border overflow-hidden aspect-[16/10] bg-ekson-ink">
                 <img
                   data-gsap="parallax"
-                  src="assets/ekson/services/highrisk-vr.jpg"
+                  src="./assets/ekson/services/highrisk-vr.jpg"
                   alt="Industrial engineer practicing high-risk offshore pipeline safety in VR"
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -363,7 +363,7 @@ export default function HomePage() {
               <div className="border border-white/15 overflow-hidden aspect-[16/10] bg-black">
                 <img
                   data-gsap="parallax"
-                  src="assets/ekson/services/complex-lab.jpg"
+                  src="./assets/ekson/services/complex-lab.jpg"
                   alt="Instructors monitoring VR training cohort analytics in control center"
                   loading="lazy"
                   className="w-full h-full object-cover"

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -65,25 +65,16 @@ export default function App() {
   useEffect(() => {
     if (location.hash) {
       const targetId = location.hash.slice(1);
-      // The new page mounts only after the old one finishes its exit animation.
-      let tries = 0;
-      let timer;
-      const scrollWhenReady = () => {
+      const timer = setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
           if (lenisRef.current) {
-            lenisRef.current.resize();
-            // Lenis already applies the element's own scroll margin.
-            const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-            lenisRef.current.scrollTo(el, { offset: margin ? 0 : -84 });
+            lenisRef.current.scrollTo(el, { offset: -84 });
           } else {
-            window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 84);
+            el.scrollIntoView({ behavior: 'smooth' });
           }
-        } else if (tries++ < 20) {
-          timer = setTimeout(scrollWhenReady, 100);
         }
-      };
-      timer = setTimeout(scrollWhenReady, 450);
+      }, 120);
       return () => clearTimeout(timer);
     }
 
@@ -107,7 +98,7 @@ export default function App() {
             <Route path="/events" element={<EventsPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<HomePage />} />
           </Routes>
         </AnimatePresence>
       </main>

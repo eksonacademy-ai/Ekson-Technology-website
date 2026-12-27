@@ -80,7 +80,6 @@ export default function EventsPage() {
               ))}
             </div>
 
-            {COLLABORATORS.length > 0 && (
             <div className="mt-16 pt-10 border-t border-ekson-border">
               <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-muted mb-5">
                 Global Exhibitions &amp; Academic Collaborators
@@ -96,7 +95,6 @@ export default function EventsPage() {
                 ))}
               </div>
             </div>
-            )}
           </div>
         </section>
 

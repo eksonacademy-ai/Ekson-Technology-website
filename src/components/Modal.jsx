@@ -1,22 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
 export default function Modal({ isOpen, onClose, children, maxWidth = 'max-w-4xl' }) {
-  const closeRef = useRef(null);
-
-  // Move focus into the dialog, and give it back when the dialog closes.
-  useEffect(() => {
-    if (!isOpen) return;
-    const previous = document.activeElement;
-    const id = requestAnimationFrame(() => closeRef.current?.focus());
-    return () => {
-      cancelAnimationFrame(id);
-      previous?.focus?.({ preventScroll: true });
-    };
-  }, [isOpen]);
-
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e) => {
@@ -30,7 +16,7 @@ export default function Modal({ isOpen, onClose, children, maxWidth = 'max-w-4xl
     };
   }, [isOpen, onClose]);
 
-  return createPortal(
+  return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -40,7 +26,6 @@ export default function Modal({ isOpen, onClose, children, maxWidth = 'max-w-4xl
           transition={{ duration: 0.18 }}
           onClick={onClose}
           role="dialog"
-          data-lenis-prevent
           aria-modal="true"
           className="fixed inset-0 z-50 bg-ekson-ink/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
         >
@@ -53,7 +38,6 @@ export default function Modal({ isOpen, onClose, children, maxWidth = 'max-w-4xl
             className={`relative w-full ${maxWidth} max-h-[88vh] overflow-y-auto bg-white border border-ekson-border p-6 md:p-10`}
           >
             <button
-              ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close modal"
@@ -65,7 +49,6 @@ export default function Modal({ isOpen, onClose, children, maxWidth = 'max-w-4xl
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>,
-    document.body
+    </AnimatePresence>
   );
 }

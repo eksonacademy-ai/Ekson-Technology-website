@@ -122,7 +122,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
-          <span>&copy; {new Date().getFullYear()} EKSON Technology. All rights reserved. Founded 2018.</span>
+          <span>&copy; 2026 EKSON Technology. All rights reserved. Founded 2018.</span>
           <span>Innovation Builds Tomorrow</span>
         </div>
       </div>

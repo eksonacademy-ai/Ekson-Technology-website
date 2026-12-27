@@ -14,7 +14,7 @@ const CORE_SERVICES = [
     title: 'Custom XR & VR Development',
     desc: 'Tailor-made VR, AR, and MR experiences that recreate complex industrial plants, medical procedures, and hazardous environments for repeatable, risk-free hands-on practice.',
     tags: 'Safety Training · Technical Skills · Custom Scenarios',
-    img: './assets/ekson/services/svc-xr.jpg'
+    img: './assets/ekson/services/highrisk-vr.jpg'
   },
   {
     idx: '02',
@@ -30,7 +30,7 @@ const CORE_SERVICES = [
     title: 'Training Management Platform',
     desc: 'A unified digital environment for managing VR videos, PDFs, trainers, trainees, checklist-based competency assessments, and longitudinal cohort analytics.',
     tags: 'Content Library · Training Delivery · Analytics',
-    img: './assets/ekson/services/svc-platform.jpg'
+    img: './assets/ekson/services/svc-platform-studio.jpg'
   }
 ];
 
