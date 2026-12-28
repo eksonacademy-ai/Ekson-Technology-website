@@ -9,7 +9,7 @@ import {
   Accessibility,
   Building2,
   BookOpenCheck,
-  Sparkles,
+  PanelsTopLeft,
   MessageSquare
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
@@ -23,14 +23,14 @@ const SOLUTION_ICONS = {
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,
-  kubix: Sparkles
+  kubix: PanelsTopLeft
 };
 
 export default function SolutionDetailPage() {
   const { brand: slug } = useParams();
   const brand = SOLUTIONS.find((s) => s.slug === slug) || SOLUTIONS[0];
   const external = brand.websiteUrl.startsWith('http');
-  const Icon = SOLUTION_ICONS[brand.slug] || Sparkles;
+  const Icon = SOLUTION_ICONS[brand.slug] || PanelsTopLeft;
 
   useEffect(() => {
     document.title = `${brand.name} | Customized Solutions | EKSON Technology`;
@@ -150,7 +150,7 @@ export default function SolutionDetailPage() {
 
             <div className="mt-16 pt-8 border-t border-ekson-border flex flex-wrap gap-x-8 gap-y-3" aria-label="Switch customized solution">
               {SOLUTIONS.map((s) => {
-                const NavIcon = SOLUTION_ICONS[s.slug] || Sparkles;
+                const NavIcon = SOLUTION_ICONS[s.slug] || PanelsTopLeft;
                 return (
                   <Link
                     key={s.slug}

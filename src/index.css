@@ -171,3 +171,39 @@ html.lenis body {
 .ekson-float-slow {
   animation: ekson-float-slow 3.4s ease-in-out infinite;
 }
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #31b0d7;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(49, 176, 215, 0.24);
+  color: #102f3a;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+}

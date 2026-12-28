@@ -20,7 +20,7 @@ import {
   Phone,
   Rocket,
   ShieldCheck,
-  Sparkles,
+  PanelsTopLeft,
   Target,
   Users
 } from 'lucide-react';
@@ -103,7 +103,7 @@ const IN_HOUSE = [
   { icon: Headset, title: 'Custom XR & VR Studio', desc: '1:1 CAD/BIM twins, interactive SOP physics, and WebXR delivery.', to: '/services/custom-vr' },
   { icon: Gauge, title: 'Motion Systems Engineering', desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and crew platforms.', to: '/services/motion-simulators' },
   { icon: LayoutDashboard, title: 'Digital Platforms & Analytics', desc: 'Unified web/VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
-  { icon: Sparkles, title: 'Vertical Brand Solutions', desc: 'Ready-made vertical platforms customized to launch quickly.', to: '/solutions' }
+  { icon: PanelsTopLeft, title: 'Vertical Brand Solutions', desc: 'Ready-made vertical platforms customized to launch quickly.', to: '/solutions' }
 ];
 
 export default function AboutPage() {
