@@ -1,46 +1,45 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Cpu, Gauge, ShieldCheck, Activity, Plug, RefreshCw } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { SIMULATORS } from '../data/eksonData';
 
-const SIM_FEATURES = [
-  { icon: Plug, label: 'Plug-and-play application & rapid site commissioning' },
-  { icon: Gauge, label: 'Three impact & vibration modes with nausea calibration' },
-  { icon: RefreshCw, label: 'Error detection & diagnostics with auto-recovery' },
-  { icon: Cpu, label: 'Energy-efficient electric actuators & optimized power draw' },
-  { icon: Activity, label: 'Motion recording & telemetry replay for instructor review' },
-  { icon: ShieldCheck, label: 'Compatible with major training & racing simulation titles' }
+const PLATFORM_STANDARDS = [
+  { title: 'All-Electric Drive', desc: 'Clean servo actuators with zero hydraulic hoses, leaks, or fluid disposal.' },
+  { title: 'Calibrated Cueing', desc: 'Three selectable motion intensity presets tailored to trainee comfort.' },
+  { title: 'Telemetry & Replay', desc: 'Full motion and control input recording for objective instructor debriefs.' }
 ];
 
 export default function SimulatorConfigurator() {
   const [activeId, setActiveId] = useState(SIMULATORS[0].id);
-  const [viewMode, setViewMode] = useState('studio');
-
   const activeSim = SIMULATORS.find((s) => s.id === activeId) || SIMULATORS[0];
-  const imgSrc = viewMode === 'reference' ? activeSim.referenceImage : activeSim.studioImage;
 
   return (
-    <section className="ekson-brand-ribbon py-24 bg-ekson-navy text-white scroll-mt-20" id="simulators">
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="max-w-2xl mb-10">
-          <div className="w-10 h-[1px] bg-ekson-cyan mb-4" aria-hidden="true" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-3">
-            EKSON Technology Advanced Systems
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] mb-4">
-            Hyper-Realistic Motion Simulators
-          </h2>
-          <p className="text-sm md:text-base text-white/75 leading-relaxed">
-            Every studio render is grounded directly in EKSON’s real engineered hardware—toggle
-            between the studio photograph and the original reference image.
+    <section
+      className="py-24 bg-ekson-surface border-y border-ekson-border scroll-mt-20"
+      id="simulators"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
+              Motion Systems Lineup
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
+              Engineered Electric Motion Platforms
+            </h2>
+          </div>
+          <p className="text-sm text-ekson-muted max-w-md leading-relaxed">
+            Precision steel and aluminum systems configurable for driving, crane operation, heavy
+            equipment, aviation, and synchronized crew drills.
           </p>
         </div>
 
+        {/* Clean architectural underline tabs */}
         <div
           role="tablist"
           aria-label="Simulator configurations"
-          className="flex flex-wrap gap-2 mb-8 border-b border-white/15 pb-4"
+          className="flex flex-wrap gap-x-8 gap-y-2 border-b border-ekson-border mb-12"
         >
           {SIMULATORS.map((sim) => {
             const active = sim.id === activeId;
@@ -51,127 +50,99 @@ export default function SimulatorConfigurator() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(sim.id)}
-                className={`relative px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
-                  active ? 'text-ekson-ink' : 'text-white/80 hover:text-white'
+                className={`relative pb-4 text-sm font-bold tracking-tight cursor-pointer transition-colors ${
+                  active ? 'text-ekson-navy' : 'text-ekson-muted hover:text-ekson-navy'
                 }`}
               >
+                {sim.tabLabel}
                 {active && (
                   <motion.span
-                    layoutId="sim-active-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 bg-ekson-cyan"
+                    layoutId="sim-underline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-ekson-blue"
                   />
                 )}
-                <span className="relative z-10">{sim.tabLabel}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border border-white/15 bg-ekson-ink/60 p-6 md:p-8">
+        {/* Clean gallery showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-7">
-            <div
-              className={`relative aspect-[16/10] overflow-hidden border border-white/10 ${
-                viewMode === 'reference' && activeSim.whiteBackdrop
-                  ? 'bg-white p-4'
-                  : 'bg-[#0e1b22]'
-              }`}
-            >
+            <div className="relative aspect-[16/9] bg-white border border-ekson-border overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={`${activeSim.id}-${viewMode}`}
-                  src={imgSrc}
-                  alt={`${activeSim.title} — ${
-                    viewMode === 'reference' ? 'Real Hardware Reference' : 'Hyper-Realistic Studio'
-                  }`}
-                  initial={{ opacity: 0.25, scale: 1.02 }}
+                  key={activeSim.id}
+                  src={activeSim.image}
+                  alt={activeSim.alt}
+                  initial={{ opacity: 0, scale: 1.025 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.25 }}
-                  transition={{ duration: 0.28 }}
-                  className={`w-full h-full ${
-                    viewMode === 'reference' && activeSim.whiteBackdrop
-                      ? 'object-contain'
-                      : 'object-cover object-top'
-                  }`}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full object-cover"
                 />
               </AnimatePresence>
             </div>
-
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="inline-flex border border-white/20 p-1">
-                {[
-                  { id: 'studio', label: 'Hyper-Realistic Studio' },
-                  { id: 'reference', label: 'Real Hardware Reference' }
-                ].map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setViewMode(opt.id)}
-                    className={`px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
-                      viewMode === opt.id
-                        ? 'bg-ekson-blue text-white'
-                        : 'text-white/75 hover:text-white'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-              <span className="text-xs text-white/65">
-                {viewMode === 'reference'
-                  ? 'Original EKSON hardware reference photograph'
-                  : activeSim.referenceNote}
-              </span>
-            </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-ekson-cyan mb-2">
-                {activeSim.subtitle}
-              </div>
-              <h3 className="text-2xl font-bold tracking-tight mb-3">{activeSim.title}</h3>
-              <p className="text-sm text-white/80 leading-relaxed mb-6">{activeSim.description}</p>
+          <div className="lg:col-span-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSim.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ekson-blue mb-2">
+                  {activeSim.subtitle}
+                </p>
+                <h3 className="text-2xl md:text-[1.7rem] font-bold text-ekson-navy tracking-[-0.02em] leading-snug mb-4">
+                  {activeSim.title}
+                </h3>
+                <p className="text-sm text-ekson-muted leading-relaxed mb-7">
+                  {activeSim.description}
+                </p>
 
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                {activeSim.specs.map((sp) => (
-                  <div key={sp.label} className="border border-white/15 p-3.5 bg-white/[0.04]">
-                    <div className="text-[10px] font-semibold uppercase tracking-widest text-white/60 mb-1">
-                      {sp.label}
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-6 border-y border-ekson-border mb-6">
+                  {activeSim.specs.map((sp) => (
+                    <div key={sp.label}>
+                      <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-ekson-muted mb-1">
+                        {sp.label}
+                      </dt>
+                      <dd className="text-sm font-bold text-ekson-navy">{sp.value}</dd>
                     </div>
-                    <div className="text-sm font-bold text-white">{sp.value}</div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </dl>
 
-              <ul className="space-y-2.5 mb-8">
-                {activeSim.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm text-white/88">
-                    <Check className="w-4 h-4 text-ekson-cyan shrink-0 mt-0.5" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="space-y-2.5 mb-8">
+                  {activeSim.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-ekson-navy/90">
+                      <Check className="w-4 h-4 text-ekson-blue shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
 
-            <Link
-              to={`/contact?subject=${encodeURIComponent(activeSim.title + ' Specification')}`}
-              className="group inline-flex items-center justify-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
-            >
-              Request Specification
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
+                <Link
+                  to={`/contact?subject=${encodeURIComponent(activeSim.title + ' Specification')}`}
+                  className="group inline-flex items-center gap-2.5 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
+                >
+                  Request Specification Sheet
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/15 mt-10">
-          {SIM_FEATURES.map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="p-5 border-r border-b border-white/15 flex items-center gap-3.5 text-sm font-medium text-white/90"
-            >
-              <Icon className="w-5 h-5 text-ekson-cyan shrink-0 stroke-[1.75]" />
-              <span>{label}</span>
+        {/* Minimal 3-column engineering strip */}
+        <div className="mt-16 pt-10 border-t border-ekson-border grid grid-cols-1 md:grid-cols-3 gap-8">
+          {PLATFORM_STANDARDS.map((item) => (
+            <div key={item.title}>
+              <h4 className="text-sm font-bold text-ekson-navy mb-1.5">{item.title}</h4>
+              <p className="text-sm text-ekson-muted leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

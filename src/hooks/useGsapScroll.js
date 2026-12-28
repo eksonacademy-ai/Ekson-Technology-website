@@ -5,10 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Registers clean GSAP ScrollTrigger animations scoped to a page container:
- * - [data-gsap="fade-up"]: crisp upward stagger reveal on scroll
- * - [data-gsap="parallax"]: subtle vertical parallax scrub on photography frames
- * - [data-gsap="stagger-group"] > [data-gsap="stagger-item"]: sequenced grid reveals
+ * Registers refined GSAP ScrollTrigger animations scoped to a page container:
+ * - [data-gsap="fade-up"]: smooth vertical settle on scroll
+ * - [data-gsap="stagger-group"] > [data-gsap="stagger-item"]: sequenced grid/list reveals
+ * - [data-gsap="curtain"]: crisp upward mask wipe + subtle zoom-settle on photography
+ * - [data-gsap="line-reveal"]: horizontal hairline rule draw
+ * - [data-gsap="parallax"]: smooth scrub parallax inside overflow-hidden image frames
+ * - [data-gsap="count"]: smooth animated numeric KPI counter (data-target, data-suffix)
  */
 export function useGsapScroll(scopeRef, deps = []) {
   useEffect(() => {
@@ -21,9 +24,9 @@ export function useGsapScroll(scopeRef, deps = []) {
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-gsap="fade-up"]').forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 26,
           opacity: 0,
-          duration: 0.72,
+          duration: 0.78,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -38,10 +41,10 @@ export function useGsapScroll(scopeRef, deps = []) {
         const items = group.querySelectorAll('[data-gsap="stagger-item"]');
         if (!items.length) return;
         gsap.from(items, {
-          y: 24,
+          y: 22,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.68,
+          stagger: 0.085,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -52,22 +55,97 @@ export function useGsapScroll(scopeRef, deps = []) {
         });
       });
 
+      gsap.utils.toArray('[data-gsap="curtain"]').forEach((el) => {
+        const img = el.querySelector('img');
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.85 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            opacity: 1,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'clipPath,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.07 },
+            {
+              scale: 1,
+              duration: 1.15,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true
+              }
+            }
+          );
+        }
+      });
+
+      gsap.utils.toArray('[data-gsap="line-reveal"]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.85,
+            ease: 'power3.inOut',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true
+            }
+          }
+        );
+      });
+
       gsap.utils.toArray('[data-gsap="parallax"]').forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: -4, scale: 1.04 },
+          { yPercent: -5, scale: 1.06 },
           {
-            yPercent: 4,
-            scale: 1.04,
+            yPercent: 5,
+            scale: 1.06,
             ease: 'none',
             scrollTrigger: {
               trigger: el.parentElement || el,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.8
+              scrub: 0.75
             }
           }
         );
+      });
+
+      gsap.utils.toArray('[data-gsap="count"]').forEach((el) => {
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.35,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 94%',
+            once: true
+          },
+          onUpdate: () => {
+            el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`;
+          }
+        });
       });
     }, scope);
 
