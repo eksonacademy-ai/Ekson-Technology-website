@@ -85,7 +85,7 @@ export default function EnterpriseReadiness() {
             </h2>
           </div>
           <p className="text-sm md:text-base text-ekson-muted max-w-md leading-relaxed">
-            No rip-and-replace required—EKSON digital software and simulations plug cleanly into
+            No rip-and-replace required. EKSON digital software and simulations plug cleanly into
             modern enterprise security, language, and device workflows.
           </p>
         </Reveal>
@@ -106,7 +106,7 @@ export default function EnterpriseReadiness() {
           ))}
         </div>
 
-        {/* Field Proof strip — authentic alternative to fabricated testimonials */}
+        {/* Field Proof strip */}
         <div className="ekson-brand-ribbon bg-ekson-navy text-white p-8 md:p-10">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div>
@@ -115,7 +115,7 @@ export default function EnterpriseReadiness() {
               </h3>
               <p className="text-sm text-white/75 max-w-xl">
                 Explore real event deployments, documented delegation visits, and sector case
-                studies—or request a live walkthrough tailored to your workflow.
+                studies, or request a live walkthrough tailored to your workflow.
               </p>
             </div>
             <Link

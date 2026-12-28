@@ -56,13 +56,13 @@ export default function Newsletter() {
           list.push({ email: cleaned, topic, subscribedAt: new Date().toISOString() });
           localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         }
-        const subject = encodeURIComponent(`EKSON News Subscription — ${topic}`);
+        const subject = encodeURIComponent(`EKSON News Subscription: ${topic}`);
         const body = encodeURIComponent(`Please add ${cleaned} to EKSON News (${topic}).`);
         const url = `mailto:info@eksontech.com?subject=${subject}&body=${body}`;
         setMailtoUrl(url);
         toast.success(
           exists
-            ? 'Already saved in this browser — confirm by email below.'
+            ? 'Already saved in this browser. Confirm by email below.'
             : 'Saved! Click Email to Confirm to send to info@eksontech.com.'
         );
         if (!exists) setEmail('');

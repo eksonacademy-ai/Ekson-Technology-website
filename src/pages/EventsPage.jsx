@@ -61,7 +61,7 @@ export default function EventsPage() {
                   <div className="relative aspect-[16/10] bg-ekson-navy overflow-hidden mb-5">
                     <img
                       src={ev.coverImage}
-                      alt={`${ev.title} — ${ev.category}`}
+                      alt={`${ev.title}: ${ev.category}`}
                       loading="lazy"
                       className="w-full h-full object-cover object-top group-hover:scale-[1.06] transition-transform duration-700"
                     />

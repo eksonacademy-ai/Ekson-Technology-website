@@ -16,19 +16,19 @@ const FAQS = [
     id: 'need-headsets',
     category: 'digital',
     q: 'Do we need VR headsets to work with EKSON Technology?',
-    a: 'No. Many of our deployments run entirely in a standard web browser, desktop app, tablet, or mobile device—including custom training portals, interactive SOPs, guided digital assistants, WebXR 3D walkthroughs, and analytics dashboards. Headsets and motion platforms are added only when physical immersion strengthens the outcome.'
+    a: 'No. Many of our deployments run entirely in a standard web browser, desktop app, tablet, or mobile device, including custom training portals, interactive SOPs, AI assistants, WebXR 3D walkthroughs, and analytics dashboards. Headsets and motion platforms are added only when physical immersion strengthens the outcome.'
   },
   {
     id: 'digital-without-vr',
     category: 'digital',
     q: 'What digital solutions do you build beyond VR simulations?',
-    a: 'We design and engineer custom Training Management Platforms, interactive knowledge and SOP filtering tools (such as GuideSift), intelligent guidance and accessibility avatars (like Xabilitys Sign Avatar), 3D web/WebXR spaces, and cohort reporting portals connected to your workflows.'
+    a: 'We design and engineer custom Training Management Platforms, interactive knowledge and SOP filtering tools (such as GuideSift), AI-powered guidance and accessibility avatars (like Xabilitys AI Sign Avatar), 3D web/WebXR spaces, and cohort reporting portals connected to your workflows.'
   },
   {
     id: 'lms-sso',
     category: 'digital',
     q: 'Can EKSON integrate with our existing LMS, SSO, or internal tools?',
-    a: 'Yes. Our platforms are architected for enterprise integration—supporting SCORM/xAPI exports, API connections, role-based access control, and SSO/SAML sign-in so teams do not have to manage disconnected spreadsheets or replace existing systems.'
+    a: 'Yes. Our platforms are built for enterprise integration, supporting SCORM/xAPI exports, API connections, role-based access control, and SSO/SAML sign-in so teams do not have to manage disconnected spreadsheets or replace existing systems.'
   },
   {
     id: 'languages',
@@ -40,25 +40,25 @@ const FAQS = [
     id: 'ready-vs-custom',
     category: 'immersive',
     q: 'Should we choose one of your ready brands or custom development?',
-    a: 'If your goal matches one of our specialized products—CareerX (career exploration), Xabilitys (inclusive XR & sign-language communication), EKSON Spaces (1:1 property WebXR/VR), GuideSift (guided SOPs), or Kubix (interactive events)—we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
+    a: 'If your goal matches one of our existing products (CareerX for career exploration, Xabilitys for inclusive XR and sign language AI, EKSON Spaces for 1:1 property WebXR/VR, GuideSift for guided SOPs, or Kubix for interactive events), we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
   },
   {
     id: 'simulator-space',
     category: 'immersive',
     q: 'What space, power, and maintenance do electric motion simulators require?',
-    a: 'All EKSON 2DOF, 3DOF tripod, cockpit, and multi-crew platforms use clean electro-mechanical servo actuators—no hydraulic oil, pumps, or messy hoses. Footprint and power specs depend on the selected model, and our team handles commissioning, safety interlock checks, operator training, and preventive support.'
+    a: 'All EKSON 2DOF, 3DOF tripod, cockpit, and multi-crew platforms use clean electro-mechanical servo actuators with no hydraulic oil, pumps, or messy hoses. Footprint and power specs depend on the selected model, and our team handles commissioning, safety interlock checks, operator training, and preventive support.'
   },
   {
     id: 'timeline',
     category: 'delivery',
     q: 'How long does it take to launch a pilot or full program?',
-    a: 'Timelines depend on scope and format. Customized web portals, SOP workflows, and branded vertical solutions can pilot much faster than custom 1:1 CAD-to-VR environments or fabricated motion hardware. On your discovery call we share a clear phased schedule—starting with a focused pilot before scaling multi-site.'
+    a: 'Timelines depend on scope and format. Customized web portals, SOP workflows, and branded vertical solutions can pilot much faster than custom 1:1 CAD-to-VR environments or fabricated motion hardware. On your discovery call we share a clear phased schedule, starting with a focused pilot before scaling multi-site.'
   },
   {
     id: 'pricing-demo',
     category: 'delivery',
     q: 'How is pricing structured, and what happens on the discovery call?',
-    a: 'We price transparently based on the chosen track—SaaS/platform customization, bespoke digital or VR development, or electric motion hardware supply—with zero hidden licensing surprises. During a 30-minute call we review your training goals, show relevant digital or VR demos, recommend the simplest right-fit format, and outline a realistic pilot scope and budget range.'
+    a: 'We price transparently based on the chosen track (platform customization, custom digital or VR development, or electric motion hardware supply) with no hidden licensing surprises. During a 30-minute call we review your training goals, show relevant digital or VR demos, recommend the simplest right-fit format, and outline a realistic pilot scope and budget range.'
   }
 ];
 

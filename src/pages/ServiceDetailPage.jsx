@@ -197,7 +197,7 @@ export default function ServiceDetailPage() {
               </h2>
               <p className="text-sm md:text-base text-white/75 leading-relaxed">
                 Prepare crews to execute split-second survival and maintenance protocols in lethal
-                environments—with zero physical exposure.
+                environments, with zero physical exposure.
               </p>
             </Reveal>
 

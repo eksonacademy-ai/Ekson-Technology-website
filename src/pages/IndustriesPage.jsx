@@ -30,7 +30,7 @@ export default function IndustriesPage() {
             </h1>
             <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
               Structured Problem, Challenge, and Solution case studies across oil &amp; gas,
-              healthcare, construction, and technical education—backed by dedicated simulation labs.
+              healthcare, construction, and technical education, backed by dedicated simulation labs.
             </p>
           </Reveal>
         </div>

@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="ekson-brand-ribbon bg-ekson-navy text-white border-t border-white/10">
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
-          {/* Brand Column — Transparent Cyan EKSON Logo matching Brand Identity dark card */}
+          {/* Brand Column: Transparent Cyan EKSON Logo matching Brand Identity dark card */}
           <div className="lg:col-span-2 pr-4">
             <Link to="/" className="inline-flex mb-5" aria-label="EKSON Technology Home">
               <img
@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
             <div className="w-10 h-[1px] bg-ekson-cyan mb-5" aria-hidden="true" />
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              Technology arm of Almotahida Group. Building digital training platforms, intelligent workflows,
+              Technology arm of Almotahida Group. Building digital training platforms, AI workflows,
               custom VR simulations, and electric motion simulators across MENA and the United States.
             </p>
           </div>

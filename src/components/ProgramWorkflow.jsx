@@ -6,13 +6,13 @@ const STEPS = [
     num: '01',
     icon: Compass,
     title: 'Scope & Map',
-    desc: 'We audit your workflows, SOPs, or business goals and recommend the fastest format—web app, digital tool, VR module, or motion rig.'
+    desc: 'We review your workflows, SOPs, or goals and pick the fastest format: web app, AI tool, VR module, or motion rig.'
   },
   {
     num: '02',
     icon: Code2,
     title: 'Build & Integrate',
-    desc: 'In-house software engineers, 3D artists, and hardware specialists craft bilingual (EN/AR) solutions tailored to your exact brand.'
+    desc: 'In-house software engineers, 3D artists, and hardware specialists craft bilingual (EN/AR) solutions tailored to your brand.'
   },
   {
     num: '03',
@@ -24,7 +24,7 @@ const STEPS = [
     num: '04',
     icon: BarChart3,
     title: 'Measure & Scale',
-    desc: 'Track completion, checklists, reaction times, and readiness across branches—then expand modules as your operations grow.'
+    desc: 'Track completion, checklists, reaction times, and readiness across branches, then expand modules as your operations grow.'
   }
 ];
 
@@ -37,8 +37,8 @@ export default function ProgramWorkflow() {
             How a Program Goes From Idea to Rollout
           </h2>
           <p className="text-sm md:text-base text-ekson-muted max-w-md leading-relaxed">
-            One accountable engineering team handles scoping, design, software or hardware build,
-            deployment, and ongoing iteration.
+            One engineering team handles scoping, design, software or hardware build, deployment,
+            and ongoing updates.
           </p>
         </Reveal>
 

@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
   Award,
   BadgeCheck,
-  BookOpenCheck,
+  BrainCircuit,
   Check,
   Clock,
   Droplets,
@@ -50,13 +50,13 @@ const WHY_PILLARS = [
   },
   {
     icon: Layers,
-    title: 'End-to-End In-House',
-    desc: 'Web platforms, 3D engineering, VR software, and electric motion rigs—designed and supported by one accountable team.'
+    title: 'In-House Engineering',
+    desc: 'Web platforms, AI tools, 3D engineering, VR software, and electric motion rigs built and supported by one team.'
   },
   {
-    icon: BookOpenCheck,
-    title: 'Guided Digital Learning',
-    desc: 'Guided SOP search, bilingual EN/AR portals, and smart fault injection adapt to every learner’s pace.'
+    icon: BrainCircuit,
+    title: 'Adaptive AI & Digital UX',
+    desc: 'Guided SOP search, AI coaching, bilingual EN/AR portals, and smart fault injection adapt to every learner’s pace.'
   },
   {
     icon: BadgeCheck,
@@ -96,14 +96,14 @@ const CORE_SERVICES = [
     slug: 'training-platform',
     icon: LayoutDashboard,
     title: 'Digital Platforms & Learning Software',
-    desc: 'Custom web portals, guided knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
+    desc: 'Custom web portals, AI knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
     img: './assets/ekson/services/svc-platform-studio.jpg'
   },
   {
     slug: 'custom-vr',
     icon: Headset,
     title: 'Custom XR & VR Development',
-    desc: 'Bespoke VR, AR, and MR simulations replicating high-voltage, subsea, fire, and clinical environments.',
+    desc: 'Custom VR, AR, and MR simulations replicating high-voltage, subsea, fire, and clinical environments.',
     img: './assets/ekson/services/hero-hv-tower-vr.jpg'
   },
   {
@@ -199,8 +199,8 @@ export default function HomePage() {
                 transition={{ duration: 0.62, delay: 0.24 }}
                 className="text-base md:text-lg text-white/82 leading-relaxed max-w-xl mb-10"
               >
-                Web training platforms, custom VR safety simulations, and electric
-                motion systems—engineered in-house for high-impact learning and operations.
+                Web training platforms, AI workflows, custom VR safety simulations, and electric
+                motion systems, engineered in-house for high-impact learning and operations.
               </motion.p>
 
               <motion.div
@@ -324,8 +324,8 @@ export default function HomePage() {
               <div className="relative z-10">
                 <h3 className="text-base font-bold text-ekson-cyan mb-2">Vision</h3>
                 <p className="text-base text-white/90 leading-relaxed">
-                  To redefine how people learn, practice, and perform by making immersive technology
-                  intuitive, inclusive, and impactful.
+                  To change how people learn, practice, and perform by making digital and immersive
+                  technology clear, accessible, and practical.
                 </p>
               </div>
             </HoverCard>
@@ -336,8 +336,8 @@ export default function HomePage() {
               <div>
                 <h3 className="text-base font-bold text-cyan-200 mb-2">Mission</h3>
                 <p className="text-base text-white/90 leading-relaxed">
-                  To innovate, educate, and empower through simulation that turns complex procedures
-                  into memorable, repeatable readiness.
+                  To build reliable digital platforms and simulations that turn complex procedures
+                  into repeatable field readiness.
                 </p>
               </div>
             </HoverCard>
@@ -417,7 +417,7 @@ export default function HomePage() {
               </h2>
               <p className="text-base text-ekson-muted leading-relaxed mb-8">
                 From compact 2DOF classroom decks and 3DOF heavy-equipment tripods to four-seat crew
-                theaters—every platform runs on clean, maintenance-free electric actuators.
+                theaters. Every platform runs on clean, maintenance-free electric actuators.
               </p>
               <MagneticButton>
                 <Link

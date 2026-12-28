@@ -30,7 +30,7 @@ export default function IndustryDetailPage() {
   const HeroIcon = INDUSTRY_ICONS[industry.slug] || HardHat;
 
   useEffect(() => {
-    document.title = `${industry.title} — Industries | EKSON Technology`;
+    document.title = `${industry.title} | Industries | EKSON Technology`;
   }, [industry.title]);
 
   return (

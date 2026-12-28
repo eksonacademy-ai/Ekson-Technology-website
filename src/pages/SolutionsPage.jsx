@@ -7,7 +7,7 @@ import {
   Accessibility,
   Building2,
   BookOpenCheck,
-  PanelsTopLeft,
+  Sparkles,
   Layers
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
@@ -20,7 +20,7 @@ const SOLUTION_ICONS = {
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,
-  kubix: PanelsTopLeft
+  kubix: Sparkles
 };
 
 export default function SolutionsPage() {
@@ -55,7 +55,7 @@ export default function SolutionsPage() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed"
             >
-              Vertical platforms built and powered by EKSON Technology—ready to launch under your
+              Vertical platforms built and powered by EKSON Technology, ready to launch under your
               goals or explore on their dedicated websites.
             </motion.p>
           </div>
@@ -66,7 +66,7 @@ export default function SolutionsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
               {SOLUTIONS.map((sol, idx) => {
                 const external = sol.websiteUrl.startsWith('http');
-                const Icon = SOLUTION_ICONS[sol.slug] || PanelsTopLeft;
+                const Icon = SOLUTION_ICONS[sol.slug] || Sparkles;
                 return (
                   <HoverCard
                     key={sol.slug}

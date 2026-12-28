@@ -39,7 +39,7 @@ export default function ContactPage() {
       );
       toast.success('Message copied to clipboard.');
     } catch {
-      toast.error('Could not copy automatically — please select and copy the text.');
+      toast.error('Could not copy automatically. Please select and copy the text.');
     }
   };
 
@@ -164,7 +164,7 @@ export default function ContactPage() {
                 <ul className="space-y-2.5 text-sm text-ekson-muted">
                   {[
                     'Review your training, SOP, or digital workflow goals',
-                    'Walk through relevant web, digital, VR, or simulator demos',
+                    'Walk through relevant web, AI, VR, or simulator demos',
                     'Outline a phased pilot scope, timeline, and budget range'
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">

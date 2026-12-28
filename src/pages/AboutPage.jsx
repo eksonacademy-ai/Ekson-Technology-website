@@ -20,7 +20,7 @@ import {
   Phone,
   Rocket,
   ShieldCheck,
-  PanelsTopLeft,
+  Sparkles,
   Target,
   Users
 } from 'lucide-react';
@@ -54,25 +54,25 @@ const TIMELINE = [
     year: '2020',
     icon: Headset,
     title: 'Enterprise XR & Medical Expansion',
-    desc: 'Scaled bespoke VR, AR, and MR training across university labs, healthcare suites, and industrial safety workflows.'
+    desc: 'Scaled custom VR, AR, and MR training across university labs, healthcare suites, and industrial safety workflows.'
   },
   {
     year: '2022',
     icon: Gauge,
     title: 'Motion Hardware & Accessibility R&D',
-    desc: 'Introduced electric 2DOF and 3DOF motion platforms alongside inclusive simulation and sign-language avatar initiatives.'
+    desc: 'Introduced electric 2DOF and 3DOF motion platforms alongside inclusive simulation and AI Sign Avatar initiatives.'
   },
   {
     year: '2024',
     icon: Globe2,
     title: 'Specialized Product Ecosystem & US Reach',
-    desc: 'Expanded vertical platforms—CareerX, Xabilitys, EKSON Spaces, GuideSift, and Kubix—across MENA and the United States.'
+    desc: 'Expanded vertical platforms (CareerX, Xabilitys, EKSON Spaces, GuideSift, and Kubix) across MENA and the United States.'
   },
   {
     year: '2026',
     icon: Rocket,
     title: 'Extreme-Risk & Integrated Simulation',
-    desc: 'Delivering unified VR environments, electric motion systems, and assessment platforms for high-stakes industries worldwide.'
+    desc: 'Delivering unified VR environments, electric motion systems, and assessment platforms for critical industries worldwide.'
   }
 ];
 
@@ -85,7 +85,7 @@ const VALUES = [
   {
     icon: Lightbulb,
     title: 'Practical Innovation',
-    desc: 'We apply XR, intelligent software, and motion engineering where they solve measurable operational bottlenecks.'
+    desc: 'We apply XR, AI, and motion engineering strictly where they solve measurable operational bottlenecks.'
   },
   {
     icon: Users,
@@ -94,16 +94,16 @@ const VALUES = [
   },
   {
     icon: Award,
-    title: 'Accountable End-to-End',
-    desc: 'Strategy, 3D modeling, simulation code, hardware commissioning, and LMS analytics live under one roof.'
+    title: 'Built Under One Roof',
+    desc: 'Strategy, 3D modeling, simulation code, hardware commissioning, and LMS analytics live with one engineering team.'
   }
 ];
 
 const IN_HOUSE = [
   { icon: Headset, title: 'Custom XR & VR Studio', desc: '1:1 CAD/BIM twins, interactive SOP physics, and WebXR delivery.', to: '/services/custom-vr' },
   { icon: Gauge, title: 'Motion Systems Engineering', desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and crew platforms.', to: '/services/motion-simulators' },
-  { icon: LayoutDashboard, title: 'Training Platform & Analytics', desc: 'Unified VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
-  { icon: PanelsTopLeft, title: 'Vertical Brand Solutions', desc: 'Purpose-built platforms ready to customize and deploy rapidly.', to: '/solutions' }
+  { icon: LayoutDashboard, title: 'Digital Platforms & Analytics', desc: 'Unified web/VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
+  { icon: Sparkles, title: 'Vertical Brand Solutions', desc: 'Ready-made vertical platforms customized to launch quickly.', to: '/solutions' }
 ];
 
 export default function AboutPage() {
@@ -218,8 +218,8 @@ export default function AboutPage() {
               One Multidisciplinary Team, From Concept to Commissioning
             </h2>
             <p className="text-base text-ekson-muted leading-relaxed mb-5">
-              Training high-stakes operators should never depend on scattered subcontractors. Inside
-              EKSON, software engineers, 3D environment artists, instructional designers, software
+              Training field and technical operators should never depend on scattered subcontractors. Inside
+              EKSON, software engineers, 3D environment artists, instructional designers, AI
               specialists, and electro-mechanical technicians work side by side.
             </p>
             <p className="text-base text-ekson-muted leading-relaxed mb-8">
@@ -249,7 +249,7 @@ export default function AboutPage() {
               Our Journey Since 2018
             </h2>
             <p className="text-base text-ekson-muted max-w-xl">
-              Steady engineering growth across simulation software, motion hardware, and intelligent software.
+              Steady engineering growth across simulation software, motion hardware, and applied AI.
             </p>
           </Reveal>
 
@@ -291,8 +291,8 @@ export default function AboutPage() {
                 </div>
                 <h2 className="text-2xl font-bold mb-3">Our Vision</h2>
                 <p className="text-base text-white/85 leading-relaxed">
-                  To redefine how people learn, practice, and perform by making immersive technology
-                  intuitive, inclusive, and impactful.
+                  To change how people learn, practice, and perform by making digital and immersive
+                  technology clear, accessible, and practical.
                 </p>
               </div>
             </HoverCard>
@@ -303,8 +303,8 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
               <p className="text-base text-white/90 leading-relaxed">
-                To innovate, educate, and empower through simulation that turns complex procedures
-                into memorable, repeatable readiness.
+                To build reliable digital platforms and simulations that turn complex procedures
+                into repeatable field readiness.
               </p>
             </HoverCard>
           </div>
