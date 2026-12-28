@@ -598,15 +598,15 @@ export const SERVICES = [
   {
     slug: 'training-platform',
     idx: '03',
-    shortTitle: 'Training Platform',
-    shortDesc: 'Unified VR LMS & analytics hub',
-    title: 'Training Management Platform',
-    tagline: 'One unified environment for VR content, trainers, trainees, and cohort analytics.',
+    shortTitle: 'Digital Platforms',
+    shortDesc: 'Web LMS, AI workflows & analytics',
+    title: 'Digital Platforms & Learning Software',
+    tagline: 'Custom web portals, AI-assisted SOPs, LMS integration, and cohort analytics—no headset required.',
     image: './assets/ekson/services/svc-platform-studio.jpg',
     secondaryImage: './assets/ekson/services/complex-lab.jpg',
-    tags: 'Content Library · Training Delivery · Analytics',
+    tags: 'Web & Mobile Learning · AI Workflows · Analytics & LMS',
     overview:
-      'Replace fragmented LMS tools, PDF folders, and manual grading spreadsheets with a single Training Management Platform built specifically for immersive simulation programs—connecting 360° VR video libraries, reference PDFs, live classroom sessions, and automated competency rubrics.',
+      'Replace fragmented LMS tools, static PDF folders, and manual spreadsheets with custom digital platforms engineered for modern teams—connecting browser-based courses, interactive SOP search, AI coaching, optional VR/360° modules, and automated competency rubrics in Arabic and English.',
     capabilities: [
       {
         title: 'Centralized Content Library',

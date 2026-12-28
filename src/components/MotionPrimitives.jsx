@@ -8,9 +8,10 @@ import {
   Headset,
   Gauge,
   LayoutDashboard,
-  HeartPulse,
-  HardHat,
-  GraduationCap
+  Globe,
+  BrainCircuit,
+  Languages,
+  Layers
 } from 'lucide-react';
 import { cn } from '../utils/cn';
 
@@ -149,16 +150,17 @@ export function AnimatedCounter({ target, suffix = '', prefix = '', className = 
 }
 
 const TICKER_ITEMS = [
+  { icon: Globe, label: 'Web & Browser Platforms' },
+  { icon: BrainCircuit, label: 'AI Coaching & SOPs' },
+  { icon: LayoutDashboard, label: 'Digital Training LMS' },
+  { icon: Layers, label: 'SCORM / xAPI / SSO Ready' },
+  { icon: Languages, label: 'Bilingual EN / AR' },
+  { icon: Headset, label: 'Custom XR & WebXR' },
   { icon: Zap, label: '400kV Live-Line VR' },
   { icon: Waves, label: 'Subsea Welding Sim' },
   { icon: Flame, label: 'Fire & Blocked-Exit Drills' },
   { icon: ShieldAlert, label: 'Confined-Space Safety' },
-  { icon: Headset, label: 'Custom XR & WebXR' },
-  { icon: Gauge, label: '2DOF & 3DOF Motion Rigs' },
-  { icon: LayoutDashboard, label: 'Training Platform' },
-  { icon: HeartPulse, label: 'Surgical & Nursing VR' },
-  { icon: HardHat, label: 'Construction & Crane Sim' },
-  { icon: GraduationCap, label: 'University STEM Labs' }
+  { icon: Gauge, label: '2DOF & 3DOF Motion Rigs' }
 ];
 
 /**

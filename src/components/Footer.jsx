@@ -19,14 +19,14 @@ export default function Footer() {
             </Link>
             <div className="w-10 h-[1px] bg-ekson-cyan mb-5" aria-hidden="true" />
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              Technology arm of Almotahida Group. Delivering custom VR solutions, motion simulators,
-              and training platforms across MENA and the United States.
+              Technology arm of Almotahida Group. Building digital training platforms, AI workflows,
+              custom VR simulations, and electric motion simulators across MENA and the United States.
             </p>
           </div>
 
           <div>
             <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
-              Services
+              Company &amp; Services
             </h4>
             <ul className="space-y-2.5 text-sm text-white/78">
               <li>
@@ -57,6 +57,11 @@ export default function Footer() {
               <li>
                 <Link to="/blog" className="hover:text-ekson-cyan transition-colors">
                   Blog &amp; Insights
+                </Link>
+              </li>
+              <li>
+                <Link to="/#faq" className="hover:text-ekson-cyan transition-colors">
+                  FAQs
                 </Link>
               </li>
             </ul>

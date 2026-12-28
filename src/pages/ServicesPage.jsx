@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gauge, Headset, LayoutDashboard } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import PlatformPreview from '../components/PlatformPreview';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
+import FaqSection from '../components/FaqSection';
 import Newsletter from '../components/Newsletter';
 import { HoverCard, ImageReveal, Reveal } from '../components/MotionPrimitives';
 import { SERVICES } from '../data/eksonData';
@@ -26,17 +28,17 @@ export default function ServicesPage() {
           </div>
           <Reveal>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-4">
-              Core Services &amp; Electric Motion Platforms
+              Digital Solutions, Custom XR &amp; Motion Platforms
             </h1>
             <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
-              Three integrated capabilities built to prepare teams for demanding real-world
-              operations—from custom XR modules to physical motion rigs and cohort analytics.
+              From browser-based learning hubs and AI workflows to high-risk VR simulations and
+              electric motion rigs—engineered by one accountable team.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white border-b border-ekson-border">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {SERVICES.map((svc, i) => {
@@ -77,7 +79,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <PlatformPreview />
       <SimulatorConfigurator />
+      <FaqSection compact id="services-faq" />
       <Newsletter />
     </PageTransition>
   );

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import MagneticButton from '../components/MagneticButton';
+import PlatformPreview from '../components/PlatformPreview';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
 import Newsletter from '../components/Newsletter';
 import { HoverCard, ImageReveal, Reveal } from '../components/MotionPrimitives';
@@ -184,6 +185,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
+      {service.slug === 'training-platform' && <PlatformPreview />}
       {service.slug === 'motion-simulators' && <SimulatorConfigurator />}
 
       {service.slug === 'custom-vr' && (

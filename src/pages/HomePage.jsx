@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDown,
@@ -27,6 +27,10 @@ import {
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import MagneticButton from '../components/MagneticButton';
+import ProgramWorkflow from '../components/ProgramWorkflow';
+import PlatformPreview from '../components/PlatformPreview';
+import EnterpriseReadiness from '../components/EnterpriseReadiness';
+import FaqSection from '../components/FaqSection';
 import Newsletter from '../components/Newsletter';
 import {
   AnimatedCounter,
@@ -36,23 +40,23 @@ import {
   ParallaxFrame,
   Reveal
 } from '../components/MotionPrimitives';
-import { CLIENTS, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
+import { CLIENTS, INDUSTRIES, SOLUTIONS, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
 
 const WHY_PILLARS = [
   {
     icon: Award,
     title: 'Up to 90% Retention',
-    desc: 'Hands-on simulation produces up to 90% knowledge retention and 95% richer interaction compared with passive slide decks.'
+    desc: 'Interactive digital workflows and simulation deliver higher knowledge retention than passive slide decks or static manuals.'
   },
   {
     icon: Layers,
     title: 'End-to-End In-House',
-    desc: '3D engineering, VR software, electric motion platforms, and analytics software—designed and delivered by one accountable team.'
+    desc: 'Web platforms, AI tools, 3D engineering, VR software, and electric motion rigs—designed and supported by one accountable team.'
   },
   {
     icon: BrainCircuit,
-    title: 'Adaptive AI Coaching',
-    desc: 'Scenarios adapt pace, fault injection, and real-time guidance to close each operator’s individual competency gaps.'
+    title: 'Adaptive AI & Digital UX',
+    desc: 'Guided SOP search, AI coaching, bilingual EN/AR portals, and smart fault injection adapt to every learner’s pace.'
   },
   {
     icon: BadgeCheck,
@@ -71,23 +75,30 @@ const SCENARIO_ICONS = {
 const COMPLEX_BOTTLENECKS = [
   {
     before: 'Months-long waitlists for live aircraft, surgical suites, or heavy machinery stall cohorts.',
-    after: 'On-demand VR and electric motion rigs enable 24/7 repeatable practice with zero downtime.'
+    after: 'On-demand web, VR, and electric motion rigs enable 24/7 repeatable practice with zero downtime.'
   },
   {
     before: 'Dense 300-page SOP manuals fail to build muscle memory for cascading multi-step faults.',
-    after: 'Interactive 3D workflows and motion feedback turn procedures into instinct under pressure.'
+    after: 'Interactive digital guides, 3D workflows, and motion feedback turn procedures into instinct.'
   },
   {
     before: 'Fragmented PDFs, paper rubrics, and spreadsheets obscure true readiness across branches.',
-    after: 'One Training Management Platform unifies VR media, checklists, and live cohort analytics.'
+    after: 'One Digital Platform unifies web modules, VR media, checklists, and live cohort analytics.'
   },
   {
     before: 'Multi-site teams receive uneven coaching and inconsistent pass/fail evaluations.',
-    after: 'Standardized XR assessments enforce identical safety rubrics and audit trails everywhere.'
+    after: 'Standardized digital and XR assessments enforce identical rubrics and audit trails everywhere.'
   }
 ];
 
 const CORE_SERVICES = [
+  {
+    slug: 'training-platform',
+    icon: LayoutDashboard,
+    title: 'Digital Platforms & Learning Software',
+    desc: 'Custom web portals, AI knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
+    img: './assets/ekson/services/svc-platform-studio.jpg'
+  },
   {
     slug: 'custom-vr',
     icon: Headset,
@@ -101,13 +112,6 @@ const CORE_SERVICES = [
     title: 'Motion Simulators',
     desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and multi-seat crew platforms engineered for daily duty.',
     img: './assets/ekson/simulators/ekson-pro-cockpit.jpg'
-  },
-  {
-    slug: 'training-platform',
-    icon: LayoutDashboard,
-    title: 'Training Management Platform',
-    desc: 'Centralized hub connecting VR modules, reference PDFs, trainers, checklists, and readiness metrics.',
-    img: './assets/ekson/services/svc-platform-studio.jpg'
   }
 ];
 
@@ -120,6 +124,7 @@ const INDUSTRY_ICONS = {
 
 export default function HomePage() {
   const heroRef = useRef(null);
+  const { hash } = useLocation();
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start']
@@ -127,6 +132,19 @@ export default function HomePage() {
   const heroImgY = useTransform(heroProgress, [0, 1], ['0%', '18%']);
   const heroTextY = useTransform(heroProgress, [0, 1], ['0%', '14%']);
   const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.18]);
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace('#', '');
+    const t = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [hash]);
+
+  const scrollToId = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <PageTransition>
@@ -161,7 +179,7 @@ export default function HomePage() {
                   transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
                   className="text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-white"
                 >
-                  Train for Extreme Risks
+                  Digital Solutions &amp;
                 </motion.h1>
               </div>
               <div className="overflow-hidden mb-7">
@@ -171,7 +189,7 @@ export default function HomePage() {
                   transition={{ duration: 0.78, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="block text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-ekson-cyan"
                 >
-                  Without Risking a Life
+                  Real-World Simulation
                 </motion.span>
               </div>
 
@@ -181,8 +199,8 @@ export default function HomePage() {
                 transition={{ duration: 0.62, delay: 0.24 }}
                 className="text-base md:text-lg text-white/82 leading-relaxed max-w-xl mb-10"
               >
-                Custom VR training for high-voltage, subsea, fire, and clinical teams—paired with
-                electric motion simulators and a unified assessment platform.
+                Web training platforms, AI workflows, custom VR safety simulations, and electric
+                motion systems—engineered in-house for high-impact learning and operations.
               </motion.p>
 
               <motion.div
@@ -192,20 +210,21 @@ export default function HomePage() {
                 className="flex flex-wrap items-center gap-4"
               >
                 <MagneticButton>
-                  <Link
-                    to="/services/custom-vr"
-                    className="group inline-flex items-center gap-2.5 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => scrollToId('platform-preview')}
+                    className="group inline-flex items-center gap-2.5 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer"
                   >
-                    <Headset className="w-4 h-4" />
-                    Explore VR Training
+                    <Layers className="w-4 h-4" />
+                    Explore Digital &amp; VR
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                  </button>
                 </MagneticButton>
                 <Link
-                  to="/industries"
+                  to="/contact?subject=Live%20Demo%20Request"
                   className="inline-flex items-center gap-2 border border-white/45 bg-[#0c2028]/35 backdrop-blur-sm text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ekson-navy transition-colors"
                 >
-                  View Case Studies
+                  Book a Live Demo
                 </Link>
               </motion.div>
             </div>
@@ -216,7 +235,7 @@ export default function HomePage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 flex-1">
               {[
                 { target: 25, suffix: '+', label: 'Enterprise Clients' },
-                { target: 250, suffix: '+', label: 'Trainings Delivered' },
+                { target: 250, suffix: '+', label: 'Programs Delivered' },
                 { target: 100, suffix: 'k+', label: 'Engineering Hours' },
                 { target: 2018, suffix: '', label: 'Cairo & United States' }
               ].map((m) => (
@@ -230,13 +249,14 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <a
-              href="#why-ekson"
-              className="hidden lg:inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-ekson-cyan transition-colors ekson-float-slow"
+            <button
+              type="button"
+              onClick={() => scrollToId('why-ekson')}
+              className="hidden lg:inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 hover:text-ekson-cyan transition-colors ekson-float-slow cursor-pointer"
             >
               <span>Scroll</span>
               <ArrowDown className="w-4 h-4 text-ekson-cyan" />
-            </a>
+            </button>
           </div>
         </motion.div>
       </section>
@@ -325,6 +345,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ProgramWorkflow />
+      <PlatformPreview />
       <CapabilityTicker />
 
       {/* Extreme-Risk Training Scenarios */}
@@ -485,7 +507,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
-              One Partner From 3D Content to Hardware
+              One Partner From Digital Software to Hardware
             </h2>
             <Link
               to="/services"
@@ -517,11 +539,29 @@ export default function HomePage() {
               </HoverCard>
             ))}
           </div>
+
+          <Reveal className="mt-14 pt-8 border-t border-ekson-border flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-ekson-muted">
+              Customized Digital Brands
+            </span>
+            <div className="flex flex-wrap gap-3">
+              {SOLUTIONS.map((sol) => (
+                <Link
+                  key={sol.slug}
+                  to={`/solutions/${sol.slug}`}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-ekson-surface border border-ekson-border text-xs font-bold text-ekson-navy hover:border-ekson-blue hover:text-ekson-blue transition-colors"
+                >
+                  <span>{sol.name}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-ekson-blue" />
+                </Link>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Industries We Serve */}
-      <section className="py-24 bg-ekson-surface" id="industries">
+      <section className="py-24 bg-ekson-surface border-b border-ekson-border" id="industries">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
@@ -570,6 +610,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <EnterpriseReadiness />
+      <FaqSection />
       <Newsletter />
     </PageTransition>
   );

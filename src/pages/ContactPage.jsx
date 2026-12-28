@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
-import { Phone, Mail, Globe, MapPin, Clock, Send, Copy, MessageSquare } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, Clock, Send, Copy, MessageSquare, CheckCircle2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import { Reveal } from '../components/MotionPrimitives';
 import MagneticButton from '../components/MagneticButton';
+import FaqSection from '../components/FaqSection';
 import Newsletter from '../components/Newsletter';
 import { FORMS_CONFIG } from '../data/eksonData';
 
@@ -155,6 +156,24 @@ export default function ContactPage() {
                   </div>
                 ))}
               </aside>
+
+              <div className="mt-8 p-6 bg-ekson-surface border border-ekson-border">
+                <h2 className="text-sm font-bold text-ekson-navy mb-3.5">
+                  What happens on your 30-minute call
+                </h2>
+                <ul className="space-y-2.5 text-sm text-ekson-muted">
+                  {[
+                    'Review your training, SOP, or digital workflow goals',
+                    'Walk through relevant web, AI, VR, or simulator demos',
+                    'Outline a phased pilot scope, timeline, and budget range'
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-ekson-blue shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
 
             <Reveal direction="left" delay={0.1} className="lg:col-span-7">
@@ -272,6 +291,7 @@ export default function ContactPage() {
           </div>
         </section>
 
+        <FaqSection compact id="contact-faq" />
         <Newsletter />
       </div>
     </PageTransition>
