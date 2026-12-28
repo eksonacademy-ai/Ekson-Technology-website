@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Activity,
   ArrowRight,
-  BrainCircuit,
+  BookOpenCheck,
   CheckCircle2,
   FileText,
   Gauge,
@@ -36,7 +36,7 @@ const MODULES = [
     id: 'digital',
     label: 'Digital & Web Learning',
     icon: Globe,
-    headline: 'Custom Web Portals, Interactive SOPs & AI Workflows',
+    headline: 'Custom Web Portals, Interactive SOPs & Guided Workflows',
     summary:
       'Not every training goal needs a headset. Launch browser-based learning portals, searchable SOP assistants, Arabic/English assessments, and interactive 3D walkthroughs on any laptop or tablet.',
     route: '/services/training-platform',
@@ -80,7 +80,7 @@ export default function PlatformPreview() {
               One Digital Ecosystem—From Browser Apps to Full Motion Labs
             </h2>
             <p className="text-base text-ekson-muted leading-relaxed">
-              Combine web-based software, AI guidance, custom VR training, and electric motion
+              Combine web-based software, guided digital workflows, custom VR training, and electric motion
               hardware inside one unified workflow built around your team.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function PlatformPreview() {
                     </span>
                   </div>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ekson-cyan/90">
-                    Illustrative UI Preview
+                    EKSON PLATFORM
                   </span>
                 </div>
 
@@ -200,7 +200,7 @@ export default function PlatformPreview() {
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           {[
                             { icon: FileText, title: 'Guided SOP Library', meta: 'Interactive checklists' },
-                            { icon: BrainCircuit, title: 'AI Knowledge Search', meta: 'Instant step answers' },
+                            { icon: BookOpenCheck, title: 'Guided Knowledge Search', meta: 'Instant step answers' },
                             { icon: Monitor, title: 'Zero-Install WebXR', meta: 'Runs in any browser' }
                           ].map(({ icon: CardIcon, title, meta }) => (
                             <div
@@ -388,7 +388,7 @@ export default function PlatformPreview() {
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Laptop className="w-3.5 h-3.5 text-ekson-cyan" />
-                      Concept interface — tailored per deployment
+                      Configured for each deployment
                     </span>
                   </div>
                 </div>

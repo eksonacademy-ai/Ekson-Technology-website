@@ -9,7 +9,7 @@ import {
   Gauge,
   LayoutDashboard,
   Globe,
-  BrainCircuit,
+  BookOpenCheck,
   Languages,
   Layers
 } from 'lucide-react';
@@ -151,7 +151,7 @@ export function AnimatedCounter({ target, suffix = '', prefix = '', className = 
 
 const TICKER_ITEMS = [
   { icon: Globe, label: 'Web & Browser Platforms' },
-  { icon: BrainCircuit, label: 'AI Coaching & SOPs' },
+  { icon: BookOpenCheck, label: 'Guided Coaching & SOPs' },
   { icon: LayoutDashboard, label: 'Digital Training LMS' },
   { icon: Layers, label: 'SCORM / xAPI / SSO Ready' },
   { icon: Languages, label: 'Bilingual EN / AR' },

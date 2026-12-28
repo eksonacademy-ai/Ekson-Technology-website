@@ -20,7 +20,7 @@ import {
   Phone,
   Rocket,
   ShieldCheck,
-  Sparkles,
+  PanelsTopLeft,
   Target,
   Users
 } from 'lucide-react';
@@ -60,7 +60,7 @@ const TIMELINE = [
     year: '2022',
     icon: Gauge,
     title: 'Motion Hardware & Accessibility R&D',
-    desc: 'Introduced electric 2DOF and 3DOF motion platforms alongside inclusive simulation and AI Sign Avatar initiatives.'
+    desc: 'Introduced electric 2DOF and 3DOF motion platforms alongside inclusive simulation and sign-language avatar initiatives.'
   },
   {
     year: '2024',
@@ -85,7 +85,7 @@ const VALUES = [
   {
     icon: Lightbulb,
     title: 'Practical Innovation',
-    desc: 'We apply XR, AI, and motion engineering strictly where they solve measurable operational bottlenecks.'
+    desc: 'We apply XR, intelligent software, and motion engineering where they solve measurable operational bottlenecks.'
   },
   {
     icon: Users,
@@ -103,7 +103,7 @@ const IN_HOUSE = [
   { icon: Headset, title: 'Custom XR & VR Studio', desc: '1:1 CAD/BIM twins, interactive SOP physics, and WebXR delivery.', to: '/services/custom-vr' },
   { icon: Gauge, title: 'Motion Systems Engineering', desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and crew platforms.', to: '/services/motion-simulators' },
   { icon: LayoutDashboard, title: 'Training Platform & Analytics', desc: 'Unified VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
-  { icon: Sparkles, title: 'Vertical Brand Solutions', desc: 'Purpose-built platforms ready to customize and deploy rapidly.', to: '/solutions' }
+  { icon: PanelsTopLeft, title: 'Vertical Brand Solutions', desc: 'Purpose-built platforms ready to customize and deploy rapidly.', to: '/solutions' }
 ];
 
 export default function AboutPage() {
@@ -219,7 +219,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-base text-ekson-muted leading-relaxed mb-5">
               Training high-stakes operators should never depend on scattered subcontractors. Inside
-              EKSON, software engineers, 3D environment artists, instructional designers, AI
+              EKSON, software engineers, 3D environment artists, instructional designers, software
               specialists, and electro-mechanical technicians work side by side.
             </p>
             <p className="text-base text-ekson-muted leading-relaxed mb-8">
@@ -249,7 +249,7 @@ export default function AboutPage() {
               Our Journey Since 2018
             </h2>
             <p className="text-base text-ekson-muted max-w-xl">
-              Steady engineering growth across simulation software, motion hardware, and applied AI.
+              Steady engineering growth across simulation software, motion hardware, and intelligent software.
             </p>
           </Reveal>
 

@@ -6,7 +6,7 @@ const STEPS = [
     num: '01',
     icon: Compass,
     title: 'Scope & Map',
-    desc: 'We audit your workflows, SOPs, or business goals and recommend the fastest format—web app, AI tool, VR module, or motion rig.'
+    desc: 'We audit your workflows, SOPs, or business goals and recommend the fastest format—web app, digital tool, VR module, or motion rig.'
   },
   {
     num: '02',

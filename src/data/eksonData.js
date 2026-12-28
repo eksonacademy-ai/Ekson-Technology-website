@@ -18,16 +18,16 @@ export const SOLUTIONS = [
   {
     slug: 'careerx',
     name: 'CareerX',
-    shortDesc: 'AI Career & CTE VR Platform',
+    shortDesc: 'Career & CTE VR Platform',
     category: 'Career & Technical Education (CTE)',
     tagline: 'Explore careers. Build real-world skills.',
     logo: './assets/ekson/brands/careerx-logo.png',
     image: './assets/ekson/brands/careerx-showcase.jpg',
     shortParagraph:
-      'CareerX is EKSON’s AI-powered career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized AI career coaching into one unified environment for schools, universities, and educators.',
+      'CareerX is EKSON’s personalized career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized career coaching into one unified environment for schools, universities, and educators.',
     highlights: [
       '50+ interactive CTE simulation modules spanning 17 industry career clusters',
-      '24/7 AI career coach informed by psychometric and skill-readiness data',
+      '24/7 career coach informed by psychometric and skill-readiness data',
       'Live educator monitoring on VR headsets or zero-install WebXR browsers',
       'Aligned with SOC 2 Type II, GDPR, ISO 10667, FERPA, and COPPA'
     ],
@@ -37,15 +37,15 @@ export const SOLUTIONS = [
   {
     slug: 'xabilitys',
     name: 'Xabilitys',
-    shortDesc: 'Inclusive XR & AI Sign Avatar',
+    shortDesc: 'Inclusive XR & Sign Avatar',
     category: 'Inclusive & Assistive Technology',
     tagline: 'Inclusive technology. Real independence.',
     logo: './assets/ekson/brands/xabilitys-logo-dark.png',
     image: './assets/ekson/brands/xabilitys-showcase.jpg',
     shortParagraph:
-      'Powered by EKSON Technology, Xabilitys creates accessible VR, AI communication, and adaptive hardware solutions for People of Determination—combining real-time two-way AI Sign Avatars and wheelchair-accessible 2DOF/3DOF motion simulators to remove physical and communication barriers.',
+      'Powered by EKSON Technology, Xabilitys creates accessible VR, intelligent communication, and adaptive hardware solutions for People of Determination—combining real-time two-way Sign Avatars and wheelchair-accessible 2DOF/3DOF motion simulators to remove physical and communication barriers.',
     highlights: [
-      'Two-way AI Sign Avatar translating sign language, speech, and text in real time',
+      'Two-way Sign Avatar translating sign language, speech, and text in real time',
       'Adaptive 2DOF and 3DOF wheelchair-accessible motion & off-road simulators',
       'Life-skills, social-skills, cognitive, and work-readiness VR experiences',
       'Hand-only and head-tracking controls with zero wheelchair transfer required'
@@ -84,7 +84,7 @@ export const SOLUTIONS = [
       'GuideSift is EKSON’s smart procedural guidance and knowledge-filtering solution designed to help technicians, students, and enterprise teams sift through dense SOPs, manuals, and compliance checklists—delivering clear, step-by-step interactive guidance right at the point of execution.',
     highlights: [
       'Transforms lengthy technical manuals and SOPs into step-by-step guided workflows',
-      'AI-assisted semantic search and contextual decision trees for field operators',
+      'semantic search and contextual decision trees for field operators',
       'Seamless integration with EKSON VR procedures and Training Management Platforms',
       'Cuts onboarding time and reduces procedural errors on complex equipment'
     ],
@@ -101,11 +101,11 @@ export const SOLUTIONS = [
     logoWordmark: 'Kubix',
     image: './assets/ekson/brands/kubix-showcase.jpg',
     shortParagraph:
-      'Kubix is EKSON Technology’s dedicated event-technology suite that turns exhibition booths, museums, and public venues into interactive brand activations—combining ActiveFloor projection zones, multi-user VR gaming, AI Voice Concierge kiosks, Indoor AR Navigation, and 360° Venue Tours.',
+      'Kubix is EKSON Technology’s dedicated event-technology suite that turns exhibition booths, museums, and public venues into interactive brand activations—combining ActiveFloor projection zones, multi-user VR gaming, Voice Concierge kiosks, Indoor AR Navigation, and 360° Venue Tours.',
     highlights: [
       'ActiveFloor interactive floor games combining physical movement and learning',
       'Multi-user 6DoF VR gaming arenas with live spectator leaderboards',
-      'AI Voice Concierge and branded kiosk mini-games for booth engagement',
+      'Voice Concierge and branded kiosk mini-games for booth engagement',
       '8K 360° venue capture and indoor AR visitor wayfinding'
     ],
     websiteUrl: 'https://eksontech.com/kubix/',
@@ -477,17 +477,17 @@ export const BLOG_POSTS = [
     ]
   },
   {
-    id: 'seo-accessible-xr-ai-sign-avatar',
+    id: 'seo-accessible-xr-sign-avatar',
     type: 'seo',
     typeLabel: 'Industry Guide',
     date: 'Jul 18, 2026',
     author: 'Xabilitys by EKSON',
     readTime: '6 min read',
-    title: 'Inclusive Technology & AI Sign Avatars: Making Simulation & Public Services Accessible for Everyone',
+    title: 'Inclusive Technology & Sign Avatars: Making Simulation & Public Services Accessible for Everyone',
     excerpt:
-      'How adaptive 2DOF/3DOF wheelchair simulators and real-time two-way AI sign language avatars remove physical and communication barriers across MENA and beyond.',
+      'How adaptive 2DOF/3DOF wheelchair simulators and real-time two-way sign language avatars remove physical and communication barriers across MENA and beyond.',
     image: './assets/ekson/brands/xabilitys-showcase.jpg',
-    tags: ['Accessibility', 'AI Sign Avatar', 'Xabilitys'],
+    tags: ['Accessibility', 'Sign Avatar', 'Xabilitys'],
     sections: [
       {
         heading: 'Designing Without Transfers or Barriers',
@@ -497,9 +497,9 @@ export const BLOG_POSTS = [
         ]
       },
       {
-        heading: 'Two-Way AI Sign Language Translation',
+        heading: 'Two-Way Sign Language Translation',
         paragraphs: [
-          'EKSON’s in-house AI Sign Avatar bridges spoken/written language and sign language in real time via camera vision and expressive 3D avatar rendering—empowering inclusive service centers, campuses, and public venues.'
+          'EKSON’s in-house Sign Avatar bridges spoken/written language and sign language in real time via camera vision and expressive 3D avatar rendering—empowering inclusive service centers, campuses, and public venues.'
         ]
       }
     ]
@@ -599,14 +599,14 @@ export const SERVICES = [
     slug: 'training-platform',
     idx: '03',
     shortTitle: 'Digital Platforms',
-    shortDesc: 'Web LMS, AI workflows & analytics',
+    shortDesc: 'Web LMS, guided workflows & analytics',
     title: 'Digital Platforms & Learning Software',
-    tagline: 'Custom web portals, AI-assisted SOPs, LMS integration, and cohort analytics—no headset required.',
+    tagline: 'Custom web portals, guided SOPs, LMS integration, and cohort analytics—no headset required.',
     image: './assets/ekson/services/svc-platform-studio.jpg',
     secondaryImage: './assets/ekson/services/complex-lab.jpg',
-    tags: 'Web & Mobile Learning · AI Workflows · Analytics & LMS',
+    tags: 'Web & Mobile Learning · Guided Workflows · Analytics & LMS',
     overview:
-      'Replace fragmented LMS tools, static PDF folders, and manual spreadsheets with custom digital platforms engineered for modern teams—connecting browser-based courses, interactive SOP search, AI coaching, optional VR/360° modules, and automated competency rubrics in Arabic and English.',
+      'Replace fragmented LMS tools, static PDF folders, and manual spreadsheets with custom digital platforms engineered for modern teams—connecting browser-based courses, interactive SOP search, guided coaching, optional VR/360° modules, and automated competency rubrics in Arabic and English.',
     capabilities: [
       {
         title: 'Centralized Content Library',

@@ -17,7 +17,7 @@ import {
   Accessibility,
   Building2,
   BookOpenCheck,
-  Sparkles
+  PanelsTopLeft
 } from 'lucide-react';
 import { SERVICES, INDUSTRIES, SOLUTIONS } from '../data/eksonData';
 import { asset } from '../utils/asset';
@@ -40,7 +40,7 @@ const SOLUTION_ICONS = {
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,
-  kubix: Sparkles
+  kubix: PanelsTopLeft
 };
 
 function NavDropdown({ label, active, items, allLabel, allTo, pathname }) {

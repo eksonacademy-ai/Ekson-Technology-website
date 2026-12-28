@@ -16,13 +16,13 @@ const FAQS = [
     id: 'need-headsets',
     category: 'digital',
     q: 'Do we need VR headsets to work with EKSON Technology?',
-    a: 'No. Many of our deployments run entirely in a standard web browser, desktop app, tablet, or mobile device—including custom training portals, interactive SOPs, AI assistants, WebXR 3D walkthroughs, and analytics dashboards. Headsets and motion platforms are added only when physical immersion strengthens the outcome.'
+    a: 'No. Many of our deployments run entirely in a standard web browser, desktop app, tablet, or mobile device—including custom training portals, interactive SOPs, guided digital assistants, WebXR 3D walkthroughs, and analytics dashboards. Headsets and motion platforms are added only when physical immersion strengthens the outcome.'
   },
   {
     id: 'digital-without-vr',
     category: 'digital',
     q: 'What digital solutions do you build beyond VR simulations?',
-    a: 'We design and engineer custom Training Management Platforms, interactive knowledge and SOP filtering tools (such as GuideSift), AI-powered guidance and accessibility avatars (like Xabilitys AI Sign Avatar), 3D web/WebXR spaces, and cohort reporting portals connected to your workflows.'
+    a: 'We design and engineer custom Training Management Platforms, interactive knowledge and SOP filtering tools (such as GuideSift), intelligent guidance and accessibility avatars (like Xabilitys Sign Avatar), 3D web/WebXR spaces, and cohort reporting portals connected to your workflows.'
   },
   {
     id: 'lms-sso',
@@ -40,7 +40,7 @@ const FAQS = [
     id: 'ready-vs-custom',
     category: 'immersive',
     q: 'Should we choose one of your ready brands or custom development?',
-    a: 'If your goal matches one of our specialized products—CareerX (career exploration), Xabilitys (inclusive XR & sign language AI), EKSON Spaces (1:1 property WebXR/VR), GuideSift (guided SOPs), or Kubix (interactive events)—we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
+    a: 'If your goal matches one of our specialized products—CareerX (career exploration), Xabilitys (inclusive XR & sign-language communication), EKSON Spaces (1:1 property WebXR/VR), GuideSift (guided SOPs), or Kubix (interactive events)—we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
   },
   {
     id: 'simulator-space',

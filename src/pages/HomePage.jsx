@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
   Award,
   BadgeCheck,
-  BrainCircuit,
+  BookOpenCheck,
   Check,
   Clock,
   Droplets,
@@ -51,12 +51,12 @@ const WHY_PILLARS = [
   {
     icon: Layers,
     title: 'End-to-End In-House',
-    desc: 'Web platforms, AI tools, 3D engineering, VR software, and electric motion rigs—designed and supported by one accountable team.'
+    desc: 'Web platforms, 3D engineering, VR software, and electric motion rigs—designed and supported by one accountable team.'
   },
   {
-    icon: BrainCircuit,
-    title: 'Adaptive AI & Digital UX',
-    desc: 'Guided SOP search, AI coaching, bilingual EN/AR portals, and smart fault injection adapt to every learner’s pace.'
+    icon: BookOpenCheck,
+    title: 'Guided Digital Learning',
+    desc: 'Guided SOP search, bilingual EN/AR portals, and smart fault injection adapt to every learner’s pace.'
   },
   {
     icon: BadgeCheck,
@@ -96,7 +96,7 @@ const CORE_SERVICES = [
     slug: 'training-platform',
     icon: LayoutDashboard,
     title: 'Digital Platforms & Learning Software',
-    desc: 'Custom web portals, AI knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
+    desc: 'Custom web portals, guided knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
     img: './assets/ekson/services/svc-platform-studio.jpg'
   },
   {
@@ -199,7 +199,7 @@ export default function HomePage() {
                 transition={{ duration: 0.62, delay: 0.24 }}
                 className="text-base md:text-lg text-white/82 leading-relaxed max-w-xl mb-10"
               >
-                Web training platforms, AI workflows, custom VR safety simulations, and electric
+                Web training platforms, custom VR safety simulations, and electric
                 motion systems—engineered in-house for high-impact learning and operations.
               </motion.p>
 

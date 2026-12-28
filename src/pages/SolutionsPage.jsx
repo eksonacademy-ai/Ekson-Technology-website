@@ -7,7 +7,7 @@ import {
   Accessibility,
   Building2,
   BookOpenCheck,
-  Sparkles,
+  PanelsTopLeft,
   Layers
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
@@ -20,7 +20,7 @@ const SOLUTION_ICONS = {
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,
-  kubix: Sparkles
+  kubix: PanelsTopLeft
 };
 
 export default function SolutionsPage() {
@@ -66,7 +66,7 @@ export default function SolutionsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
               {SOLUTIONS.map((sol, idx) => {
                 const external = sol.websiteUrl.startsWith('http');
-                const Icon = SOLUTION_ICONS[sol.slug] || Sparkles;
+                const Icon = SOLUTION_ICONS[sol.slug] || PanelsTopLeft;
                 return (
                   <HoverCard
                     key={sol.slug}

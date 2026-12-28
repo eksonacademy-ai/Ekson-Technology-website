@@ -31,7 +31,7 @@ export default function ServicesPage() {
               Digital Solutions, Custom XR &amp; Motion Platforms
             </h1>
             <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
-              From browser-based learning hubs and AI workflows to high-risk VR simulations and
+              From browser-based learning hubs and guided digital workflows to high-risk VR simulations and
               electric motion rigs—engineered by one accountable team.
             </p>
           </Reveal>
