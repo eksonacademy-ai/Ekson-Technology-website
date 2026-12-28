@@ -2,14 +2,17 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Zap, Gauge, Activity, Sliders, Cpu, Layers, Monitor } from 'lucide-react';
+import { Reveal, HoverCard } from './MotionPrimitives';
 import MagneticButton from './MagneticButton';
 import { SIMULATORS } from '../data/eksonData';
 
+const SPEC_ICONS = [Layers, Gauge, Cpu, Monitor];
+
 const PLATFORM_STANDARDS = [
-  { title: 'All-Electric Drive', desc: 'Clean servo actuators with zero hydraulic hoses, leaks, or fluid disposal.' },
-  { title: 'Calibrated Cueing', desc: 'Three selectable motion intensity presets tailored to trainee comfort.' },
-  { title: 'Telemetry & Replay', desc: 'Full motion and control input recording for objective instructor debriefs.' }
+  { icon: Zap, title: 'All-Electric Drive', desc: 'Clean servo actuators with zero hydraulic hoses, leaks, or fluid disposal.' },
+  { icon: Sliders, title: 'Calibrated Cueing', desc: 'Three selectable motion intensity presets tailored to trainee comfort.' },
+  { icon: Activity, title: 'Telemetry & Replay', desc: 'Full motion and control input recording for objective instructor debriefs.' }
 ];
 
 export default function SimulatorConfigurator() {
@@ -21,15 +24,20 @@ export default function SimulatorConfigurator() {
       id="simulators"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
-            Engineered Electric Motion Platforms
-          </h2>
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div className="flex items-start gap-3.5 max-w-xl">
+            <span className="hidden sm:inline-flex w-11 h-11 shrink-0 bg-ekson-navy text-ekson-cyan items-center justify-center mt-0.5">
+              <Gauge className="w-5 h-5 stroke-[1.8]" />
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
+              Engineered Electric Motion Platforms
+            </h2>
+          </div>
           <p className="text-sm text-ekson-muted max-w-md leading-relaxed">
             Precision steel and aluminum systems configurable for driving, crane operation, heavy
             equipment, aviation, and synchronized crew drills.
           </p>
-        </div>
+        </Reveal>
 
         <Tabs.Root value={activeId} onValueChange={setActiveId}>
           <Tabs.List
@@ -96,14 +104,20 @@ export default function SimulatorConfigurator() {
                   </p>
 
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-6 border-y border-ekson-border mb-6">
-                    {activeSim.specs.map((sp) => (
-                      <div key={sp.label}>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-ekson-muted mb-1">
-                          {sp.label}
-                        </dt>
-                        <dd className="text-sm font-bold text-ekson-navy">{sp.value}</dd>
-                      </div>
-                    ))}
+                    {activeSim.specs.map((sp, i) => {
+                      const SpecIcon = SPEC_ICONS[i % SPEC_ICONS.length];
+                      return (
+                        <div key={sp.label} className="flex items-start gap-2.5">
+                          <SpecIcon className="w-4 h-4 text-ekson-blue shrink-0 mt-0.5 stroke-[1.9]" />
+                          <div>
+                            <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-ekson-muted mb-0.5">
+                              {sp.label}
+                            </dt>
+                            <dd className="text-sm font-bold text-ekson-navy">{sp.value}</dd>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </dl>
 
                   <ul className="space-y-2.5 mb-8">
@@ -131,11 +145,16 @@ export default function SimulatorConfigurator() {
         </Tabs.Root>
 
         <div className="mt-16 pt-10 border-t border-ekson-border grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PLATFORM_STANDARDS.map((item) => (
-            <div key={item.title}>
-              <h4 className="text-sm font-bold text-ekson-navy mb-1.5">{item.title}</h4>
-              <p className="text-sm text-ekson-muted leading-relaxed">{item.desc}</p>
-            </div>
+          {PLATFORM_STANDARDS.map(({ icon: StdIcon, title, desc }, idx) => (
+            <HoverCard key={title} delay={idx * 0.08} className="group flex items-start gap-3.5">
+              <span className="w-10 h-10 shrink-0 bg-white border border-ekson-border text-ekson-blue flex items-center justify-center group-hover:bg-ekson-navy group-hover:text-ekson-cyan group-hover:border-ekson-navy transition-colors">
+                <StdIcon className="w-4 h-4 stroke-[1.9]" />
+              </span>
+              <div>
+                <h4 className="text-sm font-bold text-ekson-navy mb-1.5">{title}</h4>
+                <p className="text-sm text-ekson-muted leading-relaxed">{desc}</p>
+              </div>
+            </HoverCard>
           ))}
         </div>
       </div>

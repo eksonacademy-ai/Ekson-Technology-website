@@ -1,19 +1,18 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { toast } from 'sonner';
-import { Phone, Mail, Globe, MapPin, Clock, Send, Copy } from 'lucide-react';
+import { Phone, Mail, Globe, MapPin, Clock, Send, Copy, MessageSquare } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
-import StoryArc from '../components/StoryArc';
+import { Reveal } from '../components/MotionPrimitives';
 import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { FORMS_CONFIG } from '../data/eksonData';
-import { useGsapScroll } from '../hooks/useGsapScroll';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTACT_EMAIL = 'info@eksontech.com';
 
 export default function ContactPage() {
-  const pageRef = useRef(null);
   const [searchParams] = useSearchParams();
   const [form, setForm] = useState({
     name: '',
@@ -23,8 +22,6 @@ export default function ContactPage() {
   });
   const [mailtoUrl, setMailtoUrl] = useState(null);
   const [loading, setLoading] = useState(false);
-
-  useGsapScroll(pageRef, []);
 
   const buildMailto = () => {
     const subj = encodeURIComponent(form.subject || 'EKSON Technology Inquiry');
@@ -82,7 +79,7 @@ export default function ContactPage() {
 
   return (
     <PageTransition>
-      <div ref={pageRef}>
+      <div>
         <section className="ekson-corner-accent bg-ekson-surface border-b border-ekson-border py-16 md:py-22">
           <div className="mx-auto max-w-7xl px-6 relative z-10">
             <div className="flex items-center gap-2 text-xs font-medium text-ekson-muted mb-5">
@@ -92,67 +89,80 @@ export default function ContactPage() {
               <span>/</span>
               <span className="text-ekson-navy">Contact</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-4">
-              Let’s Build a Smarter, Safer Tomorrow
-            </h1>
-            <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-start gap-4 mb-4"
+            >
+              <span className="hidden sm:inline-flex w-12 h-12 shrink-0 bg-ekson-navy text-ekson-cyan items-center justify-center mt-1">
+                <MessageSquare className="w-6 h-6 stroke-[1.8]" />
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy">
+                Let’s Build a Smarter, Safer Tomorrow
+              </h1>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed"
+            >
               Share your training objectives, hazard scenario, simulator requirement, or partnership
               inquiry directly with our engineering team.
-            </p>
+            </motion.p>
           </div>
         </section>
 
-        <StoryArc
-          challenge="Scoping custom VR training or electric motion hardware often stalls across unclear estimates, long RFPs, and disconnected sales handoffs."
-          solution={`Send one brief message to ${CONTACT_EMAIL}—our engineers respond with a concrete pilot scope, hardware recommendation, and delivery timeline.`}
-        />
-
         <section className="py-22 bg-white">
           <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <aside className="lg:col-span-5 divide-y divide-ekson-border border-y border-ekson-border">
-              {[
-                { icon: Phone, label: 'Phone', val: '+20 101 561 4440', href: 'tel:+201015614440' },
-                { icon: Mail, label: 'Email', val: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-                {
-                  icon: Globe,
-                  label: 'Website',
-                  val: 'eksontech.com',
-                  href: 'https://eksontech.com',
-                  ext: true
-                },
-                { icon: MapPin, label: 'Head Office', val: 'Mokattam, Cairo, Egypt' },
-                { icon: Clock, label: 'Working Hours', val: 'Sunday – Thursday: 9:00 AM – 6:00 PM' }
-              ].map(({ icon: Icon, label, val, href, ext }) => (
-                <div key={label} className="py-6 flex items-start gap-4">
-                  <div className="w-10 h-10 shrink-0 bg-ekson-surface flex items-center justify-center text-ekson-blue">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ekson-muted mb-1">
-                      {label}
+            <Reveal direction="right" className="lg:col-span-5">
+              <aside className="divide-y divide-ekson-border border-y border-ekson-border">
+                {[
+                  { icon: Phone, label: 'Phone', val: '+20 101 561 4440', href: 'tel:+201015614440' },
+                  { icon: Mail, label: 'Email', val: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+                  {
+                    icon: Globe,
+                    label: 'Website',
+                    val: 'eksontech.com',
+                    href: 'https://eksontech.com',
+                    ext: true
+                  },
+                  { icon: MapPin, label: 'Head Office', val: 'Mokattam, Cairo, Egypt' },
+                  { icon: Clock, label: 'Working Hours', val: 'Sunday – Thursday: 9:00 AM – 6:00 PM' }
+                ].map(({ icon: Icon, label, val, href, ext }) => (
+                  <div key={label} className="py-6 flex items-start gap-4 group">
+                    <div className="w-10 h-10 shrink-0 bg-ekson-surface border border-ekson-border flex items-center justify-center text-ekson-blue group-hover:bg-ekson-navy group-hover:text-ekson-cyan group-hover:border-ekson-navy transition-colors">
+                      <Icon className="w-4 h-4" />
                     </div>
-                    {href ? (
-                      <a
-                        href={href}
-                        target={ext ? '_blank' : undefined}
-                        rel={ext ? 'noopener noreferrer' : undefined}
-                        className="text-sm font-bold text-ekson-navy hover:text-ekson-blue transition-colors"
-                      >
-                        {val}
-                      </a>
-                    ) : (
-                      <div className="text-sm font-bold text-ekson-navy">{val}</div>
-                    )}
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ekson-muted mb-1">
+                        {label}
+                      </div>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={ext ? '_blank' : undefined}
+                          rel={ext ? 'noopener noreferrer' : undefined}
+                          className="text-sm font-bold text-ekson-navy hover:text-ekson-blue transition-colors"
+                        >
+                          {val}
+                        </a>
+                      ) : (
+                        <div className="text-sm font-bold text-ekson-navy">{val}</div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </aside>
+                ))}
+              </aside>
+            </Reveal>
 
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="lg:col-span-7 border border-ekson-border p-8 md:p-10 space-y-5 bg-white"
-            >
+            <Reveal direction="left" delay={0.1} className="lg:col-span-7">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="border border-ekson-border p-8 md:p-10 space-y-5 bg-white"
+              >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
@@ -257,7 +267,8 @@ export default function ContactPage() {
                   </>
                 )}
               </div>
-            </form>
+              </form>
+            </Reveal>
           </div>
         </section>
 

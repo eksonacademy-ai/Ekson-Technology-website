@@ -1,9 +1,47 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
+import {
+  ChevronDown,
+  Menu,
+  X,
+  ArrowUpRight,
+  Headset,
+  Gauge,
+  LayoutDashboard,
+  Droplets,
+  HeartPulse,
+  HardHat,
+  GraduationCap,
+  Briefcase,
+  Accessibility,
+  Building2,
+  BookOpenCheck,
+  Sparkles
+} from 'lucide-react';
 import { SERVICES, INDUSTRIES, SOLUTIONS } from '../data/eksonData';
 import { asset } from '../utils/asset';
+
+const SERVICE_ICONS = {
+  'custom-vr': Headset,
+  'motion-simulators': Gauge,
+  'training-platform': LayoutDashboard
+};
+
+const INDUSTRY_ICONS = {
+  'oil-gas': Droplets,
+  healthcare: HeartPulse,
+  construction: HardHat,
+  education: GraduationCap
+};
+
+const SOLUTION_ICONS = {
+  careerx: Briefcase,
+  xabilitys: Accessibility,
+  spaces: Building2,
+  guidesift: BookOpenCheck,
+  kubix: Sparkles
+};
 
 function NavDropdown({ label, active, items, allLabel, allTo, pathname }) {
   const [open, setOpen] = useState(false);
@@ -62,32 +100,42 @@ function NavDropdown({ label, active, items, allLabel, allTo, pathname }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             role="menu"
-            className="absolute top-full left-0 pt-2 w-[290px]"
+            className="absolute top-full left-0 pt-2 w-[310px]"
           >
-            <div className="bg-white border border-ekson-border shadow-[0_18px_40px_rgba(24,59,72,0.12)] p-2">
-              {items.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  role="menuitem"
-                  className={`group flex items-center justify-between px-3 py-2.5 transition-colors ${
-                    pathname === item.to
-                      ? 'bg-ekson-surface text-ekson-blue'
-                      : 'hover:bg-ekson-surface text-ekson-navy'
-                  }`}
-                >
-                  <div>
-                    <div className="text-[13px] font-bold leading-snug">{item.title}</div>
-                    <div className="text-[11px] font-medium text-ekson-muted">{item.desc}</div>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-ekson-muted opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                </Link>
-              ))}
+            <div className="bg-white border border-ekson-border shadow-[0_20px_48px_rgba(24,59,72,0.14)] p-2">
+              {items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    role="menuitem"
+                    className={`group flex items-center justify-between gap-3 px-3 py-2.5 transition-colors ${
+                      pathname === item.to
+                        ? 'bg-ekson-surface text-ekson-blue'
+                        : 'hover:bg-ekson-surface text-ekson-navy'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {Icon && (
+                        <div className="w-8 h-8 shrink-0 bg-ekson-surface group-hover:bg-ekson-navy group-hover:text-ekson-cyan text-ekson-blue flex items-center justify-center transition-colors">
+                          <Icon className="w-4 h-4 stroke-[1.8]" />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-bold leading-snug truncate">{item.title}</div>
+                        <div className="text-[11px] font-medium text-ekson-muted truncate">{item.desc}</div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-ekson-muted shrink-0 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                  </Link>
+                );
+              })}
               <div className="my-1.5 border-t border-ekson-border" />
               <Link
                 to={allTo}
@@ -137,13 +185,12 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-ekson-border'
+          ? 'bg-white/95 backdrop-blur-md border-b border-ekson-border shadow-[0_6px_24px_rgba(24,59,72,0.06)]'
           : 'bg-white border-b border-ekson-border/80'
       }`}
     >
-      {/* Razor-thin EKSON Cyan scroll progress line */}
       <motion.div
-        className="h-[2px] w-full bg-ekson-cyan origin-left"
+        className="h-[2.5px] w-full bg-ekson-cyan origin-left"
         style={{ scaleX }}
         aria-hidden="true"
       />
@@ -158,11 +205,26 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Primary Navigation">
           <NavLink to="/" end className={navClass}>
             {({ isActive }) => (
               <>
                 Home
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-ekson-cyan"
+                  />
+                )}
+              </>
+            )}
+          </NavLink>
+
+          <NavLink to="/about" className={navClass}>
+            {({ isActive }) => (
+              <>
+                About
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-line"
@@ -183,7 +245,8 @@ export default function Navbar() {
             items={SERVICES.map((s) => ({
               to: `/services/${s.slug}`,
               title: s.shortTitle,
-              desc: s.shortDesc
+              desc: s.shortDesc,
+              icon: SERVICE_ICONS[s.slug]
             }))}
           />
 
@@ -196,7 +259,8 @@ export default function Navbar() {
             items={INDUSTRIES.map((i) => ({
               to: `/industries/${i.slug}`,
               title: i.shortTitle,
-              desc: i.shortDesc
+              desc: i.shortDesc,
+              icon: INDUSTRY_ICONS[i.slug]
             }))}
           />
 
@@ -209,7 +273,8 @@ export default function Navbar() {
             items={SOLUTIONS.map((s) => ({
               to: `/solutions/${s.slug}`,
               title: s.name,
-              desc: s.shortDesc
+              desc: s.shortDesc,
+              icon: SOLUTION_ICONS[s.slug]
             }))}
           />
 
@@ -238,7 +303,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex items-center gap-2 bg-ekson-navy text-white text-xs font-bold uppercase tracking-widest px-5 py-3 hover:bg-ekson-blue transition-colors"
+            className="hidden sm:inline-flex items-center gap-2 bg-ekson-navy text-white text-xs font-bold uppercase tracking-widest px-5 py-3 hover:bg-ekson-blue transition-colors whitespace-nowrap"
           >
             Get in Touch
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -262,12 +327,15 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden overflow-hidden bg-white border-t border-ekson-border max-h-[80vh] overflow-y-auto"
           >
             <div className="px-6 py-5 flex flex-col gap-3">
               <Link to="/" className="text-sm font-bold text-ekson-navy py-1">
                 Home
+              </Link>
+              <Link to="/about" className="text-sm font-bold text-ekson-navy py-1">
+                About Us
               </Link>
 
               <div className="border-t border-ekson-border pt-3">
@@ -278,15 +346,19 @@ export default function Navbar() {
                   Services
                 </Link>
                 <div className="grid grid-cols-1 gap-1.5">
-                  {SERVICES.map((s) => (
-                    <Link
-                      key={s.slug}
-                      to={`/services/${s.slug}`}
-                      className="text-xs font-semibold text-ekson-navy py-1.5 px-2.5 bg-ekson-surface hover:text-ekson-blue"
-                    >
-                      {s.shortTitle}
-                    </Link>
-                  ))}
+                  {SERVICES.map((s) => {
+                    const Icon = SERVICE_ICONS[s.slug];
+                    return (
+                      <Link
+                        key={s.slug}
+                        to={`/services/${s.slug}`}
+                        className="flex items-center gap-2 text-xs font-semibold text-ekson-navy py-2 px-2.5 bg-ekson-surface hover:text-ekson-blue"
+                      >
+                        {Icon && <Icon className="w-3.5 h-3.5 text-ekson-blue" />}
+                        {s.shortTitle}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -298,15 +370,19 @@ export default function Navbar() {
                   Industries
                 </Link>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {INDUSTRIES.map((i) => (
-                    <Link
-                      key={i.slug}
-                      to={`/industries/${i.slug}`}
-                      className="text-xs font-semibold text-ekson-navy py-1.5 px-2.5 bg-ekson-surface hover:text-ekson-blue"
-                    >
-                      {i.shortTitle}
-                    </Link>
-                  ))}
+                  {INDUSTRIES.map((i) => {
+                    const Icon = INDUSTRY_ICONS[i.slug];
+                    return (
+                      <Link
+                        key={i.slug}
+                        to={`/industries/${i.slug}`}
+                        className="flex items-center gap-1.5 text-xs font-semibold text-ekson-navy py-2 px-2.5 bg-ekson-surface hover:text-ekson-blue"
+                      >
+                        {Icon && <Icon className="w-3.5 h-3.5 text-ekson-blue shrink-0" />}
+                        <span className="truncate">{i.shortTitle}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -318,15 +394,19 @@ export default function Navbar() {
                   Customized Solutions
                 </Link>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {SOLUTIONS.map((sol) => (
-                    <Link
-                      key={sol.slug}
-                      to={`/solutions/${sol.slug}`}
-                      className="text-xs font-semibold text-ekson-navy py-1.5 px-2.5 bg-ekson-surface hover:text-ekson-blue"
-                    >
-                      {sol.name}
-                    </Link>
-                  ))}
+                  {SOLUTIONS.map((sol) => {
+                    const Icon = SOLUTION_ICONS[sol.slug];
+                    return (
+                      <Link
+                        key={sol.slug}
+                        to={`/solutions/${sol.slug}`}
+                        className="flex items-center gap-1.5 text-xs font-semibold text-ekson-navy py-2 px-2.5 bg-ekson-surface hover:text-ekson-blue"
+                      >
+                        {Icon && <Icon className="w-3.5 h-3.5 text-ekson-blue shrink-0" />}
+                        <span className="truncate">{sol.name}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 

@@ -29,6 +29,11 @@ export default function Footer() {
               Services
             </h4>
             <ul className="space-y-2.5 text-sm text-white/78">
+              <li>
+                <Link to="/about" className="hover:text-ekson-cyan transition-colors">
+                  About Us
+                </Link>
+              </li>
               {SERVICES.map((svc) => (
                 <li key={svc.slug}>
                   <Link

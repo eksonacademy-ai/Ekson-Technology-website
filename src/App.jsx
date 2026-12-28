@@ -8,6 +8,7 @@ import { Toaster } from 'sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import IndustriesPage from './pages/IndustriesPage';
@@ -26,11 +27,8 @@ export default function App() {
 
   // Initialize Lenis smooth scrolling synchronized with GSAP ScrollTrigger
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4
@@ -54,6 +52,7 @@ export default function App() {
   useEffect(() => {
     const titles = {
       '/': 'EKSON Technology | Custom VR, Motion Simulators & Training Platform',
+      '/about': 'About Us | EKSON Technology',
       '/services': 'Services & Motion Simulators | EKSON Technology',
       '/industries': 'Industries & Use Cases | EKSON Technology',
       '/solutions': 'Customized Solutions | EKSON Technology',
@@ -97,6 +96,7 @@ export default function App() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
             <Route path="/industries" element={<IndustriesPage />} />

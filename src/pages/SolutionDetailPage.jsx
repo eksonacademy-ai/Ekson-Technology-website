@@ -1,55 +1,36 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Check } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowRight,
+  CheckCircle2,
+  Briefcase,
+  Accessibility,
+  Building2,
+  BookOpenCheck,
+  Sparkles,
+  MessageSquare
+} from 'lucide-react';
 import PageTransition from '../components/PageTransition';
-import StoryArc from '../components/StoryArc';
+import { Reveal, ImageReveal } from '../components/MotionPrimitives';
 import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { SOLUTIONS } from '../data/eksonData';
-import { useGsapScroll } from '../hooks/useGsapScroll';
 
-const BRAND_STORIES = {
-  careerx: {
-    challenge:
-      'Students often choose academic tracks and careers from brochures alone, without ever experiencing what real engineering, medical, or skilled-trade workflows demand.',
-    solution:
-      'CareerX combines 50+ interactive VR/WebXR career modules across 17 clusters with 24/7 AI career coaching—so schools guide learners with hands-on clarity.'
-  },
-  xabilitys: {
-    challenge:
-      'People of Determination routinely face physical and communication barriers across public services, recreation, and hands-on technical training.',
-    solution:
-      'Xabilitys delivers roll-on wheelchair-accessible 2DOF/3DOF motion platforms and real-time two-way AI Sign Language Avatars built for dignified, barrier-free access.'
-  },
-  spaces: {
-    challenge:
-      'Floor plans and static 3D renders leave off-plan and overseas buyers guessing about daylight, ceiling height, and true spatial flow before committing.',
-    solution:
-      'EKSON Spaces recreates villas, apartments, and commercial developments at 1:1 scale for Meta Quest walkthroughs and zero-install WebXR browser links.'
-  },
-  guidesift: {
-    challenge:
-      'Long policy handbooks, multi-step technical guides, and dense research documents slow onboarding and hide critical answers when teams need them most.',
-    solution:
-      'GuideSift transforms unstructured knowledge into structured, searchable guidance—accelerating decision speed and keeping every team aligned.'
-  },
-  kubix: {
-    challenge:
-      'Exhibition booths and public venues struggle to stand out past passive banners and turn passing foot traffic into memorable engagement.',
-    solution:
-      'Kubix turns venues into interactive experiences using ActiveFloor projection, multi-user VR arenas, AI voice kiosks, and indoor AR wayfinding.'
-  }
+const SOLUTION_ICONS = {
+  careerx: Briefcase,
+  xabilitys: Accessibility,
+  spaces: Building2,
+  guidesift: BookOpenCheck,
+  kubix: Sparkles
 };
 
 export default function SolutionDetailPage() {
   const { brand: slug } = useParams();
-  const pageRef = useRef(null);
   const brand = SOLUTIONS.find((s) => s.slug === slug) || SOLUTIONS[0];
-  const story = BRAND_STORIES[brand.slug] || BRAND_STORIES.careerx;
   const external = brand.websiteUrl.startsWith('http');
-
-  useGsapScroll(pageRef, [brand.slug]);
+  const Icon = SOLUTION_ICONS[brand.slug] || Sparkles;
 
   useEffect(() => {
     document.title = `${brand.name} — Customized Solutions | EKSON Technology`;
@@ -57,7 +38,7 @@ export default function SolutionDetailPage() {
 
   return (
     <PageTransition key={brand.slug}>
-      <div ref={pageRef}>
+      <div>
         <section className="ekson-corner-accent bg-ekson-surface border-b border-ekson-border py-16">
           <div className="mx-auto max-w-7xl px-6 relative z-10">
             <div className="flex items-center gap-2 text-xs font-medium text-ekson-muted mb-5">
@@ -71,24 +52,34 @@ export default function SolutionDetailPage() {
               <span>/</span>
               <span className="text-ekson-navy">{brand.name}</span>
             </div>
-            <motion.h1
+            <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-3"
+              className="flex items-center gap-4 mb-3"
             >
-              {brand.name}
-            </motion.h1>
-            <p className="text-base md:text-lg text-ekson-muted max-w-xl">{brand.tagline}</p>
+              <span className="w-12 h-12 shrink-0 bg-ekson-navy text-ekson-cyan flex items-center justify-center">
+                <Icon className="w-6 h-6 stroke-[1.8]" />
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy">
+                {brand.name}
+              </h1>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base md:text-lg text-ekson-muted max-w-xl"
+            >
+              {brand.tagline}
+            </motion.p>
           </div>
         </section>
-
-        <StoryArc challenge={story.challenge} solution={story.solution} />
 
         <section className="py-22 bg-white">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div data-gsap="fade-up" className="lg:col-span-6">
+              <Reveal direction="right" className="lg:col-span-6">
                 <div className="mb-7 flex items-center gap-4">
                   <img
                     src={brand.logo}
@@ -108,7 +99,7 @@ export default function SolutionDetailPage() {
                 <ul className="space-y-3 mb-9">
                   {brand.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-3 text-sm text-ekson-muted">
-                      <Check className="w-4 h-4 text-ekson-cyan shrink-0 mt-0.5 stroke-[2.5]" />
+                      <CheckCircle2 className="w-4 h-4 text-ekson-blue shrink-0 mt-0.5 stroke-[2]" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -141,36 +132,40 @@ export default function SolutionDetailPage() {
                     to={`/contact?subject=${encodeURIComponent(brand.name + ' Inquiry')}`}
                     className="inline-flex items-center gap-2 border border-ekson-border text-ekson-navy px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:border-ekson-navy transition-colors"
                   >
+                    <MessageSquare className="w-3.5 h-3.5" />
                     Talk to EKSON Team
                   </Link>
                 </div>
-              </div>
+              </Reveal>
 
-              <div data-gsap="curtain" className="lg:col-span-6">
-                <div className="aspect-[16/10] overflow-hidden bg-ekson-surface">
-                  <img
-                    src={brand.image}
-                    alt={`${brand.name} showcase`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <div className="lg:col-span-6">
+                <ImageReveal
+                  src={brand.image}
+                  alt={`${brand.name} showcase`}
+                  className="aspect-[16/10] bg-ekson-surface"
+                  loading="eager"
+                />
               </div>
             </div>
 
             <div className="mt-16 pt-8 border-t border-ekson-border flex flex-wrap gap-x-8 gap-y-3" aria-label="Switch customized solution">
-              {SOLUTIONS.map((s) => (
-                <Link
-                  key={s.slug}
-                  to={`/solutions/${s.slug}`}
-                  className={`text-sm font-bold pb-1 border-b-2 transition-colors ${
-                    s.slug === brand.slug
-                      ? 'border-ekson-blue text-ekson-navy'
-                      : 'border-transparent text-ekson-muted hover:text-ekson-navy'
-                  }`}
-                >
-                  {s.name}
-                </Link>
-              ))}
+              {SOLUTIONS.map((s) => {
+                const NavIcon = SOLUTION_ICONS[s.slug] || Sparkles;
+                return (
+                  <Link
+                    key={s.slug}
+                    to={`/solutions/${s.slug}`}
+                    className={`inline-flex items-center gap-2 text-sm font-bold pb-1.5 border-b-2 transition-colors ${
+                      s.slug === brand.slug
+                        ? 'border-ekson-blue text-ekson-navy'
+                        : 'border-transparent text-ekson-muted hover:text-ekson-navy'
+                    }`}
+                  >
+                    <NavIcon className="w-3.5 h-3.5" />
+                    {s.name}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

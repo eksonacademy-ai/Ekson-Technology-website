@@ -1,34 +1,29 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight, Clock, BookOpen, Calendar, Globe2, Compass } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
-import StoryArc from '../components/StoryArc';
 import Modal from '../components/Modal';
 import Newsletter from '../components/Newsletter';
 import { BLOG_POSTS } from '../data/eksonData';
-import { useGsapScroll } from '../hooks/useGsapScroll';
 
 const FILTERS = [
-  { id: 'all', label: 'All Articles (8)' },
-  { id: 'visit', label: 'Official Visits (4)' },
-  { id: 'seo', label: 'Industry Guides (4)' }
+  { id: 'all', label: 'All Articles (8)', icon: BookOpen },
+  { id: 'visit', label: 'Official Visits (4)', icon: Globe2 },
+  { id: 'seo', label: 'Industry Guides (4)', icon: Compass }
 ];
 
 export default function BlogPage() {
-  const pageRef = useRef(null);
   const [filter, setFilter] = useState('all');
   const [selectedPost, setSelectedPost] = useState(null);
-
-  useGsapScroll(pageRef, []);
 
   const visible =
     filter === 'all' ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.type === filter);
 
   return (
     <PageTransition>
-      <div ref={pageRef}>
+      <div>
         <section className="ekson-corner-accent bg-ekson-surface border-b border-ekson-border py-16 md:py-22">
           <div className="mx-auto max-w-7xl px-6 relative z-10">
             <div className="flex items-center gap-2 text-xs font-medium text-ekson-muted mb-5">
@@ -38,20 +33,30 @@ export default function BlogPage() {
               <span>/</span>
               <span className="text-ekson-navy">Blog &amp; Insights</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-4">
-              Insights, Official Visits &amp; Guides
-            </h1>
-            <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-start gap-4 mb-4"
+            >
+              <span className="hidden sm:inline-flex w-12 h-12 shrink-0 bg-ekson-navy text-ekson-cyan items-center justify-center mt-1">
+                <BookOpen className="w-6 h-6 stroke-[1.8]" />
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy">
+                Insights, Official Visits &amp; Guides
+              </h1>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed"
+            >
               Field notes from international delegation visits alongside engineering guides on VR
               safety, motion platforms, and enterprise readiness.
-            </p>
+            </motion.p>
           </div>
         </section>
-
-        <StoryArc
-          challenge="Decision-makers evaluating XR training face noisy vendor claims, unclear hardware specs, and sparse real-world proof from actual regional deployments."
-          solution="EKSON publishes transparent visit documentation and engineering guides grounded in hands-on collaborations with universities, clinicians, and industrial partners."
-        />
 
         <section className="py-24 bg-white">
           <div className="mx-auto max-w-7xl px-6">
@@ -60,14 +65,16 @@ export default function BlogPage() {
                 <Tabs.List aria-label="Filter articles" className="flex flex-wrap gap-x-8 gap-y-2">
                   {FILTERS.map((f) => {
                     const active = filter === f.id;
+                    const FilterIcon = f.icon;
                     return (
                       <Tabs.Trigger
                         key={f.id}
                         value={f.id}
-                        className={`relative pb-4 text-sm font-bold tracking-tight cursor-pointer transition-colors focus:outline-none ${
+                        className={`relative inline-flex items-center gap-2 pb-4 text-sm font-bold tracking-tight cursor-pointer transition-colors focus:outline-none ${
                           active ? 'text-ekson-navy' : 'text-ekson-muted hover:text-ekson-navy'
                         }`}
                       >
+                        <FilterIcon className={`w-4 h-4 ${active ? 'text-ekson-blue' : 'text-ekson-muted'}`} />
                         {f.label}
                         {active && (
                           <motion.span
@@ -84,12 +91,14 @@ export default function BlogPage() {
             </Tabs.Root>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-              {visible.map((post) => (
+              {visible.map((post, idx) => (
                 <motion.article
                   layout
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.5, delay: (idx % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   key={post.id}
                   className="group flex flex-col pb-6 border-b border-ekson-border hover:border-ekson-blue transition-colors"
                 >
@@ -98,18 +107,21 @@ export default function BlogPage() {
                       src={post.image}
                       alt={post.title}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.06] transition-transform duration-700"
                     />
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-ekson-muted mb-2.5">
-                    <time>{post.date}</time>
+                  <div className="flex items-center gap-3 text-xs text-ekson-muted mb-2.5">
+                    <time className="inline-flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-ekson-blue" />
+                      {post.date}
+                    </time>
                     <span>&middot;</span>
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
+                      <Clock className="w-3.5 h-3.5 text-ekson-blue" />
                       {post.readTime}
                     </span>
                   </div>
-                  <h2 className="text-lg font-bold text-ekson-navy leading-snug mb-2.5">
+                  <h2 className="text-lg font-bold text-ekson-navy leading-snug mb-2.5 group-hover:text-ekson-blue transition-colors">
                     {post.title}
                   </h2>
                   <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-5">
@@ -120,6 +132,7 @@ export default function BlogPage() {
                     onClick={() => setSelectedPost(post)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-navy hover:text-ekson-blue cursor-pointer transition-colors"
                   >
+                    <BookOpen className="w-3.5 h-3.5 text-ekson-blue" />
                     <span>Read Article</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </button>

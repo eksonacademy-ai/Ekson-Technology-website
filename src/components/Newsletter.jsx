@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { ArrowRight, Mail } from 'lucide-react';
+import { Reveal } from './MotionPrimitives';
 import MagneticButton from './MagneticButton';
 import { FORMS_CONFIG } from '../data/eksonData';
 
@@ -76,19 +77,22 @@ export default function Newsletter() {
   return (
     <section className="py-20 bg-ekson-surface border-t border-ekson-border" id="newsletter">
       <div className="mx-auto max-w-7xl px-6">
-        <div
-          data-gsap="fade-up"
-          className="ekson-brand-ribbon bg-ekson-navy text-white p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
-        >
-          <div className="relative z-10 lg:col-span-6">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight mb-3">
-              Subscribe to EKSON News
-            </h2>
-            <p className="text-sm md:text-base text-white/75 max-w-lg leading-relaxed">
-              Simulation launches, official visits, and event invitations delivered directly to your
-              inbox.
-            </p>
-          </div>
+        <Reveal>
+          <div className="ekson-brand-ribbon bg-ekson-navy text-white p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="relative z-10 lg:col-span-6">
+              <div className="flex items-start gap-4 mb-3">
+                <span className="hidden sm:inline-flex w-11 h-11 shrink-0 bg-ekson-cyan/15 border border-ekson-cyan/40 text-ekson-cyan items-center justify-center mt-0.5">
+                  <Mail className="w-5 h-5 stroke-[1.8]" />
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight">
+                  Subscribe to EKSON News
+                </h2>
+              </div>
+              <p className="text-sm md:text-base text-white/75 max-w-lg leading-relaxed">
+                Simulation launches, official visits, and event invitations delivered directly to your
+                inbox.
+              </p>
+            </div>
 
           <form onSubmit={handleSubmit} className="relative z-10 lg:col-span-6 space-y-4" noValidate>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Newsletter topics">
@@ -154,7 +158,8 @@ export default function Newsletter() {
               </a>
             )}
           </form>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
