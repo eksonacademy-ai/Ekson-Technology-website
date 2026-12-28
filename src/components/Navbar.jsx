@@ -251,10 +251,10 @@ export default function Navbar() {
           />
 
           <NavDropdown
-            label="Industries"
+            label="Use Cases"
             active={pathname.startsWith('/industries')}
             pathname={pathname}
-            allLabel="View All Industries"
+            allLabel="View All Use Cases"
             allTo="/industries"
             items={INDUSTRIES.map((i) => ({
               to: `/industries/${i.slug}`,
@@ -367,7 +367,7 @@ export default function Navbar() {
                   to="/industries"
                   className="text-xs font-bold uppercase tracking-widest text-ekson-blue block mb-2"
                 >
-                  Industries
+                  Use Cases
                 </Link>
                 <div className="grid grid-cols-2 gap-1.5">
                   {INDUSTRIES.map((i) => {
