@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Toaster } from 'sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import IntroStory from './components/IntroStory';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -21,9 +22,32 @@ import ContactPage from './pages/ContactPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const INTRO_STORAGE_KEY = 'ekson_intro_seen_v1';
+
 export default function App() {
   const location = useLocation();
   const lenisRef = useRef(null);
+  const [introOpen, setIntroOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const isHome = !window.location.hash || window.location.hash === '#/' || window.location.hash === '#';
+    try {
+      return isHome && !sessionStorage.getItem(INTRO_STORAGE_KEY);
+    } catch {
+      return isHome;
+    }
+  });
+
+  const handleCloseIntro = () => {
+    try {
+      sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    setIntroOpen(false);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    }
+  };
 
   // Initialize Lenis smooth scrolling synchronized with GSAP ScrollTrigger
   useEffect(() => {
@@ -47,6 +71,14 @@ export default function App() {
       lenisRef.current = null;
     };
   }, []);
+
+  // Pause Lenis scrolling while the full-screen intro story is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (introOpen) lenis.stop();
+    else lenis.start();
+  }, [introOpen]);
 
   // Update document title on route change
   useEffect(() => {
@@ -110,7 +142,8 @@ export default function App() {
           </Routes>
         </AnimatePresence>
       </main>
-      <Footer />
+      <Footer onReplayIntro={() => setIntroOpen(true)} />
+      <IntroStory isOpen={introOpen} onComplete={handleCloseIntro} />
       <Toaster
         position="bottom-right"
         toastOptions={{

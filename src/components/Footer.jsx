@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight, Play } from 'lucide-react';
 import { SERVICES, INDUSTRIES, SOLUTIONS } from '../data/eksonData';
 import { asset } from '../utils/asset';
 
-export default function Footer() {
+export default function Footer({ onReplayIntro }) {
   return (
     <footer className="ekson-brand-ribbon bg-ekson-navy text-white border-t border-white/10">
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-16">
@@ -148,7 +148,19 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/60">
           <span>&copy; 2026 EKSON Technology. All rights reserved. Founded 2018.</span>
-          <span className="tracking-[0.14em] uppercase">Innovation Builds Tomorrow</span>
+          <div className="flex flex-wrap items-center gap-5">
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ekson-cyan hover:text-white transition-colors cursor-pointer"
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>Replay Intro</span>
+              </button>
+            )}
+            <span className="tracking-[0.14em] uppercase">Innovation Builds Tomorrow</span>
+          </div>
         </div>
       </div>
     </footer>
