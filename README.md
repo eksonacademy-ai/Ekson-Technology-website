@@ -45,7 +45,7 @@ Static multi-page corporate website for **EKSON Technology** (technology arm of 
 
 ## Connect Live Email Delivery for Forms (Optional)
 
-Because GitHub Pages has no backend server, the **Newsletter** and **Contact** forms work safely out of the box using browser validation + `localStorage` / pre-filled `mailto:info@ekson.co` drafts.
+Because GitHub Pages has no backend server, the **Newsletter** and **Contact** forms work safely out of the box using browser validation + `localStorage` / pre-filled `mailto:info@eksontech.com` drafts.
 
 To receive submissions directly in your inbox without running a server:
 1. Create a free form at [formspree.io](https://formspree.io) (or Web3Forms).

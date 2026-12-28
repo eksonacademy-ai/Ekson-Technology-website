@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import StoryArc from '../components/StoryArc';
 import Newsletter from '../components/Newsletter';
 import { INDUSTRIES } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
@@ -31,6 +32,13 @@ export default function IndustriesPage() {
             </p>
           </div>
         </section>
+
+        <StoryArc
+          challenge="In safety-critical and technical sectors, novice errors carry human, clinical, and financial consequences—while physical training assets remain expensive, scarce, or unsafe to pull offline."
+          solution="EKSON builds domain-exact simulations tailored to each sector's real hazards, giving energy crews, clinicians, site engineers, and students unlimited repeatable practice."
+          metric="16"
+          metricLabel="documented Problem / Challenge / Solution case studies"
+        />
 
         <section className="py-24 bg-white">
           <div className="mx-auto max-w-7xl px-6">

@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Toaster } from 'sonner';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -110,6 +111,17 @@ export default function App() {
         </AnimatePresence>
       </main>
       <Footer />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+            borderRadius: '0px',
+            border: '1px solid #dce4e8',
+            color: '#183b48'
+          }
+        }}
+      />
     </div>
   );
 }

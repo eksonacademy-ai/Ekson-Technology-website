@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import StoryArc from '../components/StoryArc';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
 import Newsletter from '../components/Newsletter';
 import { SERVICES } from '../data/eksonData';
@@ -33,6 +34,13 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <StoryArc
+          challenge="Most organizations stitch together separate 3D agencies, imported hardware vendors, and disconnected spreadsheets—creating long delays, incompatible formats, and no single owner when systems need updates."
+          solution="EKSON owns every layer in-house: bespoke XR software, all-electric motion simulators, and the unified Training Management Platform that tracks readiness across every cohort and branch."
+          metric="3-in-1"
+          metricLabel="integrated content, hardware & analytics stack"
+        />
+
         <section className="py-24 bg-white">
           <div className="mx-auto max-w-7xl px-6">
             <div data-gsap="stagger-group" className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -52,9 +60,6 @@ export default function ServicesPage() {
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                     />
                   </div>
-                  <span className="text-[11px] font-bold tracking-[0.18em] text-ekson-blue mb-2">
-                    {svc.idx}
-                  </span>
                   <h2 className="text-2xl font-bold text-ekson-navy tracking-[-0.02em] mb-3">
                     {svc.title}
                   </h2>

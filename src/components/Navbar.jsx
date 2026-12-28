@@ -42,7 +42,7 @@ function NavDropdown({ label, active, items, allLabel, allTo, pathname }) {
         }}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-1 text-sm font-semibold tracking-tight py-2 cursor-pointer transition-colors whitespace-nowrap ${
+        className={`relative inline-flex items-center gap-1 text-sm font-semibold tracking-tight py-2 cursor-pointer transition-colors whitespace-nowrap ${
           active ? 'text-ekson-blue' : 'text-ekson-navy hover:text-ekson-blue'
         }`}
       >
@@ -50,6 +50,13 @@ function NavDropdown({ label, active, items, allLabel, allTo, pathname }) {
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />
+        {active && (
+          <motion.span
+            layoutId="nav-active-line"
+            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+            className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-ekson-cyan"
+          />
+        )}
       </button>
 
       <AnimatePresence>
@@ -122,7 +129,7 @@ export default function Navbar() {
   }, []);
 
   const navClass = ({ isActive }) =>
-    `text-sm font-semibold tracking-tight transition-colors whitespace-nowrap py-2 ${
+    `relative text-sm font-semibold tracking-tight transition-colors whitespace-nowrap py-2 ${
       isActive ? 'text-ekson-blue' : 'text-ekson-navy hover:text-ekson-blue'
     }`;
 
@@ -153,7 +160,18 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
           <NavLink to="/" end className={navClass}>
-            Home
+            {({ isActive }) => (
+              <>
+                Home
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-ekson-cyan"
+                  />
+                )}
+              </>
+            )}
           </NavLink>
 
           <NavDropdown
@@ -195,15 +213,26 @@ export default function Navbar() {
             }))}
           />
 
-          <NavLink to="/events" className={navClass}>
-            Events
-          </NavLink>
-          <NavLink to="/blog" className={navClass}>
-            Blog
-          </NavLink>
-          <NavLink to="/contact" className={navClass}>
-            Contact
-          </NavLink>
+          {[
+            { to: '/events', label: 'Events' },
+            { to: '/blog', label: 'Blog' },
+            { to: '/contact', label: 'Contact' }
+          ].map((item) => (
+            <NavLink key={item.to} to={item.to} className={navClass}>
+              {({ isActive }) => (
+                <>
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-line"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-ekson-cyan"
+                    />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="flex items-center gap-3">

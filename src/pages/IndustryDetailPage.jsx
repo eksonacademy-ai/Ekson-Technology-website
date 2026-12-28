@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import StoryArc from '../components/StoryArc';
+import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { INDUSTRIES, SERVICES } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
@@ -23,7 +25,6 @@ export default function IndustryDetailPage() {
   return (
     <PageTransition key={industry.slug}>
       <div ref={pageRef}>
-        {/* Editorial Navy Hero */}
         <section className="ekson-brand-ribbon bg-ekson-navy text-white py-16 md:py-22">
           <div className="relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
@@ -84,43 +85,20 @@ export default function IndustryDetailPage() {
           </div>
         </section>
 
-        {/* Sector Context */}
-        <section className="py-16 bg-white border-b border-ekson-border">
-          <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div data-gsap="fade-up" className="lg:col-span-8">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                Sector Overview
-              </p>
-              <p className="text-lg md:text-xl text-ekson-navy leading-relaxed">
-                {industry.challenge}
-              </p>
-            </div>
-            <div data-gsap="fade-up" className="lg:col-span-4 lg:border-l lg:border-ekson-border lg:pl-10">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ekson-muted mb-2">
-                Primary Capability
-              </p>
-              <div className="text-lg font-bold text-ekson-navy mb-3">{recommended.title}</div>
-              <Link
-                to={`/services/${recommended.slug}`}
-                className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-blue"
-              >
-                Explore Service <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <StoryArc
+          challenge={industry.challenge}
+          solution={`Through ${recommended.title}, EKSON equips ${industry.shortTitle} teams to rehearse critical procedures safely, score every attempt objectively, and accelerate field readiness without interrupting live operations.`}
+        />
 
-        {/* Structured Case Studies: Problem → Challenge → Solution */}
+        {/* Structured Case Studies: Problem -> Challenge -> Solution */}
         <section className="py-24 bg-white">
           <div className="mx-auto max-w-7xl px-6">
-            <div data-gsap="fade-up" className="max-w-2xl mb-16">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                Applied Case Studies
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
-                Problem, Challenge &amp; Solution
-              </h2>
-            </div>
+            <h2
+              data-gsap="fade-up"
+              className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight mb-16"
+            >
+              Problem, Challenge &amp; Solution
+            </h2>
 
             <div className="space-y-24">
               {industry.useCases.map((uc, idx) => {
@@ -130,7 +108,6 @@ export default function IndustryDetailPage() {
                     key={uc.title}
                     className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-ekson-border last:border-b-0 last:pb-0"
                   >
-                    {/* Dedicated Supporting Image */}
                     <div
                       data-gsap="curtain"
                       className={`lg:col-span-6 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
@@ -145,17 +122,10 @@ export default function IndustryDetailPage() {
                       </div>
                     </div>
 
-                    {/* Problem / Challenge / Solution Editorial Column */}
                     <div
                       data-gsap="fade-up"
                       className={`lg:col-span-6 ${reverse ? 'lg:order-1' : 'lg:order-2'}`}
                     >
-                      <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-ekson-muted mb-3">
-                        <span className="text-ekson-blue">Case 0{idx + 1}</span>
-                        <span>&middot;</span>
-                        <span>{uc.tag}</span>
-                      </div>
-
                       <h3 className="text-2xl md:text-[1.75rem] font-bold text-ekson-navy tracking-[-0.02em] leading-snug mb-7">
                         {uc.title}
                       </h3>
@@ -199,7 +169,6 @@ export default function IndustryDetailPage() {
           </div>
         </section>
 
-        {/* Bottom CTA & Clean Industry Switcher */}
         <section className="py-16 bg-ekson-surface border-t border-ekson-border">
           <div className="mx-auto max-w-7xl px-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-ekson-border">
@@ -211,19 +180,18 @@ export default function IndustryDetailPage() {
                   Share your safety objectives and we will prepare a tailored pilot scope.
                 </p>
               </div>
-              <Link
-                to={`/contact?subject=${encodeURIComponent(industry.title + ' Use Case Demo')}`}
-                className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors shrink-0"
-              >
-                Request Industry Demo
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              <MagneticButton>
+                <Link
+                  to={`/contact?subject=${encodeURIComponent(industry.title + ' Use Case Demo')}`}
+                  className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors shrink-0"
+                >
+                  Request Industry Demo
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </MagneticButton>
             </div>
 
             <div className="pt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ekson-muted">
-                All Industries
-              </span>
               {INDUSTRIES.map((i) => (
                 <Link
                   key={i.slug}

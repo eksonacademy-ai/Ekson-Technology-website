@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Clock } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import StoryArc from '../components/StoryArc';
+import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { CLIENTS, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
 import { useGsapScroll } from '../hooks/useGsapScroll';
@@ -75,68 +77,74 @@ const CORE_SERVICES = [
 
 export default function HomePage() {
   const pageRef = useRef(null);
+  const heroRef = useRef(null);
   useGsapScroll(pageRef, []);
+
+  // Scroll-linked Hero depth choreography
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+  const heroImgY = useTransform(heroProgress, [0, 1], ['0%', '16%']);
+  const heroImgScale = useTransform(heroProgress, [0, 1], [1.02, 1.1]);
+  const heroTextY = useTransform(heroProgress, [0, 1], ['0%', '12%']);
+  const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.25]);
 
   return (
     <PageTransition>
       <div ref={pageRef}>
-        {/* Full-Bleed Editorial Hero */}
-        <section className="relative bg-ekson-navy text-white overflow-hidden">
-          <div className="absolute inset-0">
+        {/* Full-Bleed Scroll-Choreographed Hero */}
+        <section ref={heroRef} className="relative bg-ekson-navy text-white overflow-hidden">
+          <motion.div
+            style={{ y: heroImgY, scale: heroImgScale }}
+            className="absolute inset-0 will-change-transform"
+          >
             <img
-              data-gsap="parallax"
               src="./assets/ekson/services/hero-hv-tower-vr.jpg"
               alt="Electrical technician repairing a high-voltage transmission tower insulator while wearing a VR headset"
               className="w-full h-full object-cover object-[72%_20%] lg:object-[68%_18%]"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#0c2028]/95 via-[#183b48]/76 to-[#183b48]/18"
+              className="absolute inset-0 bg-gradient-to-r from-[#0c2028]/95 via-[#183b48]/74 to-[#183b48]/18"
               aria-hidden="true"
             />
             <div
               className="absolute inset-0 bg-gradient-to-t from-[#0c2028]/88 via-transparent to-[#0c2028]/25 lg:hidden"
               aria-hidden="true"
             />
-          </div>
+          </motion.div>
 
-          <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-12 lg:pt-28 lg:pb-16 min-h-[600px] lg:min-h-[700px] flex flex-col justify-between">
+          <motion.div
+            style={{ y: heroTextY, opacity: heroOpacity }}
+            className="relative z-10 mx-auto max-w-7xl px-6 pt-22 pb-14 lg:pt-30 lg:pb-16 min-h-[620px] lg:min-h-[720px] flex flex-col justify-between will-change-transform"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end my-auto">
               <div className="lg:col-span-7 max-w-2xl">
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-[11px] font-bold uppercase tracking-[0.24em] text-ekson-cyan mb-6 flex items-center gap-3"
-                >
-                  <span className="w-8 h-[1px] bg-ekson-cyan inline-block" aria-hidden="true" />
-                  Almotahida Group &middot; Immersive Simulation
-                </motion.p>
-
                 <div className="overflow-hidden">
                   <motion.h1
-                    initial={{ y: '100%', opacity: 0 }}
+                    initial={{ y: '105%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.72, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-4xl sm:text-5xl xl:text-[3.85rem] font-bold tracking-[-0.03em] leading-[1.06] text-white"
+                    transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-white"
                   >
                     Train for Extreme Risks
                   </motion.h1>
                 </div>
-                <div className="overflow-hidden mb-6">
+                <div className="overflow-hidden mb-7">
                   <motion.span
-                    initial={{ y: '100%', opacity: 0 }}
+                    initial={{ y: '105%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.72, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className="block text-4xl sm:text-5xl xl:text-[3.85rem] font-bold tracking-[-0.03em] leading-[1.06] text-ekson-cyan"
+                    transition={{ duration: 0.78, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="block text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-ekson-cyan"
                   >
                     Without Risking a Life
                   </motion.span>
                 </div>
 
                 <motion.p
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.24 }}
+                  transition={{ duration: 0.62, delay: 0.22 }}
                   className="text-base md:text-lg text-white/82 leading-relaxed max-w-xl mb-10"
                 >
                   Custom VR training for high-voltage, subsea, fire, and clinical teams—paired with
@@ -146,16 +154,18 @@ export default function HomePage() {
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.32 }}
+                  transition={{ duration: 0.55, delay: 0.3 }}
                   className="flex flex-wrap items-center gap-4"
                 >
-                  <Link
-                    to="/services/custom-vr"
-                    className="group inline-flex items-center gap-2.5 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
-                  >
-                    Explore VR Training
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                  <MagneticButton>
+                    <Link
+                      to="/services/custom-vr"
+                      className="group inline-flex items-center gap-2.5 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
+                    >
+                      Explore VR Training
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </MagneticButton>
                   <Link
                     to="/industries"
                     className="inline-flex items-center gap-2 border border-white/45 bg-[#0c2028]/35 backdrop-blur-sm text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ekson-navy transition-colors"
@@ -164,22 +174,6 @@ export default function HomePage() {
                   </Link>
                 </motion.div>
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.36 }}
-                className="lg:col-span-5 hidden lg:flex justify-end"
-              >
-                <div className="bg-[#0c2028]/72 backdrop-blur-md border-l-2 border-l-ekson-cyan px-5 py-4 max-w-xs">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-1">
-                    400kV Transmission Simulation
-                  </p>
-                  <p className="text-sm font-semibold text-white leading-snug">
-                    Insulator maintenance &amp; arc-flash clearance rehearsed before field deployment.
-                  </p>
-                </div>
-              </motion.div>
             </div>
 
             {/* Integrated animated KPI strip */}
@@ -206,16 +200,11 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         {/* Trusted By Logo-Only Slider */}
         <section className="py-9 bg-white border-b border-ekson-border" aria-label="Trusted by Clients">
-          <div className="mx-auto max-w-7xl px-6 mb-5 text-center">
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-ekson-muted">
-              Trusted By
-            </span>
-          </div>
           <div className="ekson-marquee-wrap ekson-marquee-mask overflow-hidden">
             <div className="ekson-marquee-track gap-14 md:gap-20">
               {[...CLIENTS, ...CLIENTS].map((client, idx) => (
@@ -234,24 +223,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Why EKSON — Clean Swiss Editorial Grid */}
+        {/* Opening Story Arc: Challenge -> With EKSON */}
+        <StoryArc
+          challenge="High-risk industries rely on live equipment shutdowns, passive slide decks, and scarce physical trainers—slowing workforce readiness while exposing crews to preventable danger."
+          solution="EKSON builds photorealistic VR environments, all-electric motion platforms, and unified assessment dashboards so every operator masters critical procedures safely before stepping on site."
+          metric="90%"
+          metricLabel="knowledge retention benchmark vs. static lectures"
+        />
+
+        {/* Why EKSON — Clean Swiss Grid */}
         <section className="py-24 bg-white border-b border-ekson-border" id="why-ekson">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
-              <div data-gsap="fade-up" className="lg:col-span-7">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                  Why EKSON Technology
-                </p>
-                <h2 className="text-3xl md:text-[2.6rem] font-bold tracking-[-0.028em] text-ekson-navy leading-[1.12]">
-                  Built in-house for measurable safety and operational impact.
-                </h2>
-              </div>
-              <div data-gsap="fade-up" className="lg:col-span-5">
-                <p className="text-base text-ekson-muted leading-relaxed">
-                  Since 2018, our software engineers, 3D artists, instructional designers, and motion
-                  hardware specialists have delivered simulation systems across MENA and the US.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
+              <h2
+                data-gsap="fade-up"
+                className="lg:col-span-7 text-3xl md:text-[2.6rem] font-bold tracking-[-0.028em] text-ekson-navy leading-[1.12]"
+              >
+                Built in-house for measurable safety and operational impact.
+              </h2>
+              <p data-gsap="fade-up" className="lg:col-span-5 text-base text-ekson-muted leading-relaxed">
+                Since 2018, our software engineers, 3D artists, instructional designers, and motion
+                hardware specialists have delivered simulation systems across MENA and the US.
+              </p>
             </div>
 
             <div data-gsap="line-reveal" className="h-[1px] bg-ekson-border mb-12" />
@@ -278,18 +271,14 @@ export default function HomePage() {
               className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-ekson-border"
             >
               <div data-gsap="stagger-item">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-2.5">
-                  Vision
-                </span>
+                <h3 className="text-sm font-bold text-ekson-blue mb-2">Vision</h3>
                 <p className="text-lg font-medium text-ekson-navy leading-relaxed">
                   To redefine how people learn, practice, and perform by making immersive technology
                   intuitive, inclusive, and impactful.
                 </p>
               </div>
               <div data-gsap="stagger-item">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue block mb-2.5">
-                  Mission
-                </span>
+                <h3 className="text-sm font-bold text-ekson-blue mb-2">Mission</h3>
                 <p className="text-lg font-medium text-ekson-navy leading-relaxed">
                   To innovate, educate, and empower through simulation that turns complex procedures
                   into memorable, repeatable readiness.
@@ -299,7 +288,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Extreme-Risk Training Scenarios — Clean Editorial 2x2 Showcase */}
+        {/* Extreme-Risk Training Scenarios */}
         <section
           className="py-24 bg-ekson-surface border-b border-ekson-border"
           id="extreme-risk-scenarios"
@@ -309,14 +298,9 @@ export default function HomePage() {
               data-gsap="fade-up"
               className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
             >
-              <div className="max-w-2xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                  High-Risk Operations
-                </p>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
-                  Rehearse Ultra-Hazardous Scenarios Safely in VR
-                </h2>
-              </div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-2xl">
+                Rehearse Ultra-Hazardous Scenarios Safely in VR
+              </h2>
               <Link
                 to="/contact?subject=Extreme-Risk%20VR%20Training%20Demo"
                 className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy shrink-0 pb-1"
@@ -340,10 +324,6 @@ export default function HomePage() {
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ekson-blue mb-2">
-                    <span>{sc.riskLevel}</span>
-                    <span className="text-ekson-muted">{sc.idx}</span>
-                  </div>
                   <h3 className="text-xl font-bold text-ekson-navy tracking-tight mb-2.5">
                     {sc.title}
                   </h3>
@@ -363,14 +343,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Motion Simulators Feature Band — Bright Studio Aesthetic */}
+        {/* Motion Simulators Feature Band */}
         <section className="py-24 bg-white border-b border-ekson-border">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div data-gsap="fade-up" className="lg:col-span-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                  Electric Motion Platforms
-                </p>
                 <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight mb-5">
                   Precision Simulators Built for Continuous Training
                 </h2>
@@ -378,7 +355,7 @@ export default function HomePage() {
                   From compact 2DOF classroom decks and 3DOF heavy-equipment tripods to four-seat
                   crew theaters—every platform runs on clean, maintenance-free electric actuators.
                 </p>
-                <div className="flex flex-wrap gap-3">
+                <MagneticButton>
                   <Link
                     to="/services/motion-simulators"
                     className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
@@ -386,7 +363,7 @@ export default function HomePage() {
                     Configure Simulators
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                </div>
+                </MagneticButton>
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -435,9 +412,6 @@ export default function HomePage() {
             </div>
 
             <div data-gsap="fade-up" className="lg:col-span-7 order-1 lg:order-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-3">
-                Training Bottlenecks
-              </p>
               <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight mb-4">
                 Compress Months of Complex Training Into Repeatable Mastery
               </h2>
@@ -464,13 +438,15 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <Link
-                to="/contact?subject=Complex%20Training%20Consultation"
-                className="group inline-flex items-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
-              >
-                Discuss Your Training Program
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              <MagneticButton>
+                <Link
+                  to="/contact?subject=Complex%20Training%20Consultation"
+                  className="group inline-flex items-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors"
+                >
+                  Discuss Your Training Program
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </MagneticButton>
             </div>
           </div>
         </section>
@@ -482,14 +458,9 @@ export default function HomePage() {
               data-gsap="fade-up"
               className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
             >
-              <div className="max-w-xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                  Core Capabilities
-                </p>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
-                  One Partner From 3D Content to Hardware
-                </h2>
-              </div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
+                One Partner From 3D Content to Hardware
+              </h2>
               <Link
                 to="/services"
                 className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1 shrink-0"
@@ -510,9 +481,6 @@ export default function HomePage() {
                       className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
                     />
                   </div>
-                  <span className="text-[11px] font-bold tracking-[0.18em] text-ekson-blue mb-2">
-                    {svc.idx}
-                  </span>
                   <h3 className="text-xl font-bold text-ekson-navy tracking-tight mb-2">
                     {svc.title}
                   </h3>
@@ -530,21 +498,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Industries We Serve — Balanced 2x2 Editorial Grid */}
+        {/* Industries We Serve */}
         <section className="py-24 bg-ekson-surface" id="industries">
           <div className="mx-auto max-w-7xl px-6">
             <div
               data-gsap="fade-up"
               className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
             >
-              <div className="max-w-xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-blue mb-3">
-                  Industries &amp; Case Studies
-                </p>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
-                  Applied Solutions Across Four Core Sectors
-                </h2>
-              </div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
+                Applied Solutions Across Four Core Sectors
+              </h2>
               <Link
                 to="/industries"
                 className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1 shrink-0"

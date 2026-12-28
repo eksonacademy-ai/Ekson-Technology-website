@@ -17,10 +17,7 @@ export default function Footer() {
                 className="h-10 w-auto object-contain"
               />
             </Link>
-            <div className="w-10 h-[1px] bg-ekson-cyan mb-4" aria-hidden="true" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-ekson-cyan mb-3">
-              Technology for a Smarter Future
-            </p>
+            <div className="w-10 h-[1px] bg-ekson-cyan mb-5" aria-hidden="true" />
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               Technology arm of Almotahida Group. Delivering custom VR solutions, motion simulators,
               and training platforms across MENA and the United States.
@@ -91,8 +88,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-ekson-cyan shrink-0" />
-                <a href="mailto:info@ekson.co" className="hover:text-white transition-colors">
-                  info@ekson.co
+                <a href="mailto:info@eksontech.com" className="hover:text-white transition-colors">
+                  info@eksontech.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

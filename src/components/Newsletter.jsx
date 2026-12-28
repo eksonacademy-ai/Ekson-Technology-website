@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, AlertCircle, Mail } from 'lucide-react';
+import { toast } from 'sonner';
+import { ArrowRight, Mail } from 'lucide-react';
+import MagneticButton from './MagneticButton';
 import { FORMS_CONFIG } from '../data/eksonData';
 
 const TOPICS = ['All Updates', 'VR & Simulators', 'Events & Visits', 'Customized Solutions'];
@@ -20,19 +22,19 @@ function readStored() {
 export default function Newsletter() {
   const [topic, setTopic] = useState('All Updates');
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState(null); // { ok, message, mailtoUrl }
+  const [mailtoUrl, setMailtoUrl] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const cleaned = email.trim().toLowerCase();
     if (!EMAIL_RE.test(cleaned)) {
-      setStatus({ ok: false, message: 'Please enter a valid email address.' });
+      toast.error('Please enter a valid email address.');
       return;
     }
 
     setLoading(true);
-    setStatus(null);
+    setMailtoUrl(null);
 
     try {
       if (FORMS_CONFIG.newsletterEndpoint) {
@@ -42,9 +44,9 @@ export default function Newsletter() {
           body: JSON.stringify({ email: cleaned, topic })
         });
         if (!res.ok) {
-          throw new Error(`Could not subscribe right now (${res.status}). Please try again.`);
+          throw new Error(`Could not subscribe right now (${res.status}).`);
         }
-        setStatus({ ok: true, message: 'Welcome to EKSON News! You are now subscribed.' });
+        toast.success('Subscribed to EKSON News.');
         setEmail('');
       } else {
         const list = readStored();
@@ -55,18 +57,17 @@ export default function Newsletter() {
         }
         const subject = encodeURIComponent(`EKSON News Subscription — ${topic}`);
         const body = encodeURIComponent(`Please add ${cleaned} to EKSON News (${topic}).`);
-        const mailtoUrl = `mailto:info@ekson.co?subject=${subject}&body=${body}`;
-        setStatus({
-          ok: true,
-          message: exists
-            ? 'Your email is already saved in this browser. Click below to email EKSON directly.'
-            : 'Saved locally! Click below to confirm your subscription by email with EKSON.',
-          mailtoUrl
-        });
+        const url = `mailto:info@eksontech.com?subject=${subject}&body=${body}`;
+        setMailtoUrl(url);
+        toast.success(
+          exists
+            ? 'Already saved in this browser — confirm by email below.'
+            : 'Saved! Click Email to Confirm to send to info@eksontech.com.'
+        );
         if (!exists) setEmail('');
       }
     } catch (err) {
-      setStatus({ ok: false, message: err.message });
+      toast.error(err.message);
     } finally {
       setLoading(false);
     }
@@ -80,15 +81,12 @@ export default function Newsletter() {
           className="ekson-brand-ribbon bg-ekson-navy text-white p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
           <div className="relative z-10 lg:col-span-6">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan block mb-3">
-              Easy-to-Use Subscription
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight mb-3">
               Subscribe to EKSON News
             </h2>
-            <p className="text-sm md:text-base text-white/70 max-w-lg leading-relaxed">
-              Immersive training insights, simulator launches, official delegation visits, and event
-              invitations—delivered directly to your inbox.
+            <p className="text-sm md:text-base text-white/75 max-w-lg leading-relaxed">
+              Simulation launches, official visits, and event invitations delivered directly to your
+              inbox.
             </p>
           </div>
 
@@ -101,13 +99,20 @@ export default function Newsletter() {
                     key={t}
                     type="button"
                     onClick={() => setTopic(t)}
-                    className={`relative px-3.5 py-1.5 text-xs font-bold tracking-wide transition-colors cursor-pointer border ${
+                    className={`relative px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-ekson-cyan border-ekson-cyan text-ekson-ink'
-                        : 'bg-transparent border-white/20 text-white/80 hover:border-white/50'
+                        ? 'text-ekson-ink border-ekson-cyan'
+                        : 'bg-transparent border-white/25 text-white/80 hover:border-white/60'
                     }`}
                   >
-                    {t}
+                    {active && (
+                      <motion.span
+                        layoutId="nl-topic-bg"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 bg-ekson-cyan"
+                      />
+                    )}
+                    <span className="relative z-10">{t}</span>
                   </button>
                 );
               })}
@@ -127,41 +132,26 @@ export default function Newsletter() {
                 autoComplete="email"
                 className="flex-1 bg-white text-ekson-ink placeholder:text-ekson-muted px-4 py-3.5 text-sm font-medium focus:outline-2 focus:outline-ekson-cyan"
               />
-              <motion.button
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={loading}
-                className="inline-flex items-center justify-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {loading ? 'Saving...' : 'Subscribe'}
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              <MagneticButton strength={0.18}>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ekson-cyan text-ekson-ink px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {loading ? 'Saving...' : 'Subscribe'}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </MagneticButton>
             </div>
 
-            {status && (
-              <div
-                role="status"
-                aria-live="polite"
-                className={`flex flex-wrap items-center gap-2 text-xs font-semibold ${
-                  status.ok ? 'text-emerald-300' : 'text-rose-300'
-                }`}
+            {mailtoUrl && (
+              <a
+                href={mailtoUrl}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold underline text-ekson-cyan hover:text-white"
               >
-                {status.ok ? (
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                ) : (
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                )}
-                <span>{status.message}</span>
-                {status.mailtoUrl && (
-                  <a
-                    href={status.mailtoUrl}
-                    className="inline-flex items-center gap-1 underline text-ekson-cyan hover:text-white ml-1"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    Email to Confirm
-                  </a>
-                )}
-              </div>
+                <Mail className="w-3.5 h-3.5" />
+                Email info@eksontech.com to Confirm
+              </a>
             )}
           </form>
         </div>
