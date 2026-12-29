@@ -24,12 +24,12 @@ export const SOLUTIONS = [
     logo: './assets/ekson/brands/careerx-logo.png',
     image: './assets/ekson/brands/careerx-showcase.jpg',
     shortParagraph:
-      'CareerX is EKSON’s AI-powered career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized AI career coaching into one unified environment for schools, universities, and educators.',
+      'CareerX is EKSON’s AI-powered career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized AI career coaching into one environment for schools, universities, and educators.',
     highlights: [
       '50+ interactive CTE simulation modules spanning 17 industry career clusters',
       '24/7 AI career coach informed by psychometric and skill-readiness data',
       'Live educator monitoring on VR headsets or zero-install WebXR browsers',
-      'Aligned with SOC 2 Type II, GDPR, ISO 10667, FERPA, and COPPA'
+      'Designed with data privacy and education security practices in mind'
     ],
     websiteUrl: 'https://uni.careerx.me',
     websiteLabel: 'Visit CareerX Website'
@@ -45,7 +45,7 @@ export const SOLUTIONS = [
     shortParagraph:
       'Powered by EKSON Technology, Xabilitys creates accessible VR, AI communication, and adaptive hardware solutions for People of Determination, combining real-time two-way AI Sign Avatars and wheelchair-accessible 2DOF/3DOF motion simulators to remove physical and communication barriers.',
     highlights: [
-      'Two-way AI Sign Avatar translating sign language, speech, and text in real time',
+      'Two-way AI Sign Avatar translating between sign language, speech, and text in real time',
       'Adaptive 2DOF and 3DOF wheelchair-accessible motion & off-road simulators',
       'Life-skills, social-skills, cognitive, and work-readiness VR experiences',
       'Hand-only and head-tracking controls with zero wheelchair transfer required'
@@ -67,7 +67,7 @@ export const SOLUTIONS = [
       'True-to-life 3D/VR recreation of residential and commercial properties',
       'Browser-based WebXR 360° walkthroughs with zero downloads or headsets needed',
       'Meta Quest VR headset support for true-scale architectural immersion',
-      'Multi-device compatibility across desktop, mobile, and showroom kiosks'
+      'Works on desktop, mobile, and showroom kiosks'
     ],
     websiteUrl: 'https://eksontech.com/spaces',
     websiteLabel: 'Visit EKSON Spaces Website'
@@ -81,22 +81,22 @@ export const SOLUTIONS = [
     logo: './assets/ekson/brands/guidesift-logo.svg',
     image: './assets/ekson/brands/guidesift-showcase.jpg',
     shortParagraph:
-      'GuideSift is EKSON’s smart procedural guidance and knowledge-filtering solution designed to help technicians, students, and enterprise teams sift through dense SOPs, manuals, and compliance checklists, delivering clear, step-by-step interactive guidance right at the point of execution.',
+      'GuideSift is EKSON’s smart procedural guidance and knowledge-filtering solution designed to help technicians, students, and enterprise teams navigate dense SOPs, manuals, and compliance checklists, delivering clear, step-by-step interactive guidance right at the point of execution.',
     highlights: [
       'Transforms lengthy technical manuals and SOPs into step-by-step guided workflows',
       'AI-assisted semantic search and contextual decision trees for field operators',
       'Direct integration with EKSON VR procedures and Training Management Platforms',
       'Cuts onboarding time and reduces procedural errors on complex equipment'
     ],
-    websiteUrl: '/contact?subject=GuideSift%20Customized%20Solution',
-    websiteLabel: 'Launch GuideSift Inquiry'
+    websiteUrl: '/contact?subject=GuideSift%20Solution',
+    websiteLabel: 'Inquire About GuideSift'
   },
   {
     slug: 'kubix',
     name: 'Kubix',
     shortDesc: 'Interactive Event & Venue Tech',
     category: 'Immersive Event & Venue Technology',
-    tagline: 'Make your exhibition booth and venue impossible to ignore.',
+    tagline: 'Make your exhibition booth or venue impossible to ignore.',
     logo: './assets/ekson/brands/kubix-logo.webp',
     logoWordmark: 'Kubix',
     image: './assets/ekson/brands/kubix-showcase.jpg',
@@ -131,7 +131,7 @@ export const SIMULATORS = [
     ],
     bullets: [
       'Modular aluminum extrusion chassis finished in marine navy and brushed steel',
-      'Industrial direct-drive steering, load-cell pedals, and adjustable harness seat',
+      'Industrial direct-drive steering, load-cell pedals, and an adjustable seat with harness',
       'Integrated motion telemetry recording, replay, and automated fault diagnostics'
     ]
   },
@@ -141,9 +141,9 @@ export const SIMULATORS = [
     title: 'Compact 2DOF Pitch & Roll Trainer',
     subtitle: 'Low-Profile Electric Deck · Classroom & Lab Footprint',
     description:
-      'Space-efficient dual-actuator training platform engineered for multi-unit classrooms, driver-safety labs, and mobile deployments. Silent electric servo gearboxes eliminate hydraulic fluid, leaks, and heavy indoor maintenance.',
+      'Space-efficient dual-actuator motion simulator engineered for multi-unit classrooms, driver-safety labs, and mobile deployments. Silent electric servo gearboxes eliminate hydraulic fluid, leaks, and heavy indoor maintenance.',
     image: './assets/ekson/simulators/ekson-2dof-platform.jpg',
-    alt: 'EKSON Compact 2DOF pitch and roll electric motion platform in bright engineering studio',
+    alt: 'EKSON Compact 2DOF pitch and roll electric motion simulator in bright engineering studio',
     specs: [
       { label: 'Degrees of Freedom', value: 'Two (2DOF)' },
       { label: 'Motion Axes', value: 'Pitch & Roll' },
@@ -159,12 +159,12 @@ export const SIMULATORS = [
   {
     id: 'industrial-3dof',
     tabLabel: 'Industrial 3DOF Tripod',
-    title: 'Industrial 3DOF Heavy-Duty Tripod Platform',
+    title: 'Industrial 3DOF Heavy-Duty Tripod Simulator',
     subtitle: 'Triangular Rotary Base · Crane, Aviation & Heavy Equipment',
     description:
-      'Built for demanding multi-shift centers needing vertical heave alongside pitch and roll. Its wide three-arm rotary-actuator base supports dual industrial joysticks, custom operator consoles, and standalone VR integration.',
+      'Built for busy multi-shift training centers that need vertical heave alongside pitch and roll. Its wide three-arm rotary-actuator base supports dual industrial joysticks, custom operator consoles, and standalone VR integration.',
     image: './assets/ekson/simulators/ekson-3dof-tripod.jpg',
-    alt: 'EKSON Industrial 3DOF tripod motion platform with dual joysticks and VR mount in sunlit showroom',
+    alt: 'EKSON Industrial 3DOF tripod motion simulator with dual joysticks and VR mount in sunlit showroom',
     specs: [
       { label: 'Degrees of Freedom', value: 'Three (3DOF)' },
       { label: 'Motion Axes', value: 'Heave, Pitch & Roll' },
@@ -183,7 +183,7 @@ export const SIMULATORS = [
     title: 'Multi-Seat Crew Simulation Theater',
     subtitle: 'Four-Seat Synchronized Cabin · Panoramic Projection Arc',
     description:
-      'Synchronized crew motion deck resting on heavy electric linear actuators facing a curved panoramic projection screen. Built for coordinated maritime bridge drills, emergency evacuation briefings, and group public activations.',
+      'Synchronized crew motion simulator resting on heavy electric linear actuators facing a curved panoramic projection screen. Built for coordinated maritime bridge drills, emergency evacuation briefings, and group public activations.',
     image: './assets/ekson/simulators/ekson-multi-crew.jpg',
     alt: 'EKSON Multi-seat crew motion simulator theater facing a curved panoramic display',
     specs: [
@@ -193,9 +193,9 @@ export const SIMULATORS = [
       { label: 'Boarding', value: 'Raised Plinth + Side Rails' }
     ],
     bullets: [
-      'Brushed aluminum handrails, restraint seats, and individual operator stations',
-      'Wrap-around visuals unify crew communication under shared scenarios',
-      'Centralized instructor console pauses, injects faults, and exports session logs'
+      'Brushed-aluminum handrails, seats with restraints, and individual operator stations',
+      'Wraparound visuals help the crew communicate within a shared scenario',
+      'A central instructor console can pause sessions, inject faults, and export session logs'
     ]
   }
 ];
@@ -205,8 +205,9 @@ export const EVENTS = [
     id: 'heliopolis-sporting-club',
     title: 'Heliopolis Sporting Club',
     category: 'Interactive Community Experience',
+    logo: './assets/ekson/events/logos/heliopolis.svg',
     summary:
-      'Created engaging entertainment and simulation experiences for families and club members through live interactive VR and motion simulator activations.',
+      'We created engaging entertainment and simulation experiences for families and club members through live interactive VR and motion simulator activations.',
     details:
       'EKSON Technology deployed live motion simulator stations at Heliopolis Sporting Club, giving families, youth, and club members hands-on access to immersive VR and dynamic motion rides in a safe, operator-guided environment.',
     coverImage: './assets/ekson/events/heliopolis-1.jpg',
@@ -220,8 +221,9 @@ export const EVENTS = [
     id: 'malvern-college',
     title: 'Malvern College Egypt',
     category: 'Educational Technology Event',
+    logo: './assets/ekson/events/logos/malvern.svg',
     summary:
-      'Showcased next-generation educational technology and STEM simulation solutions that enhanced student engagement through interactive VR and motion experiences.',
+      'We showcased next-generation educational technology and STEM simulation solutions that enhanced student engagement through interactive VR and motion experiences.',
     details:
       'Partnering with Malvern College for an immersive educational technology showcase, EKSON demonstrated how VR labs, career exploration modules, and interactive simulation tools transform classroom STEM concepts into memorable hands-on learning.',
     coverImage: './assets/ekson/events/malvern-1.jpg',
@@ -234,8 +236,9 @@ export const EVENTS = [
     id: 'cairo-university',
     title: 'Cairo University',
     category: 'Academic & Innovation Showcase',
+    logo: './assets/ekson/events/logos/cairo-university.svg',
     summary:
-      'Presented immersive XR technologies, engineering simulations, and interactive platforms that inspired students, faculty, and academic researchers.',
+      'We presented immersive XR technologies, engineering simulations, and interactive platforms that inspired students, faculty, and academic researchers.',
     details:
       'At Cairo University, EKSON Technology engaged engineering and technology students with live VR training workflows and hardware-integrated simulation demonstrations, strengthening industry-academia collaboration.',
     coverImage: './assets/ekson/events/cairo-1.jpg',
@@ -248,6 +251,7 @@ export const EVENTS = [
     id: 'premium-real-estate-expo',
     title: 'Premium Real Estate Expo',
     category: 'Interactive Real Estate Experience',
+    logo: './assets/ekson/events/logos/real-estate-expo.svg',
     summary:
       'Visitors explored architectural developments through immersive 360° VR tours and interactive 3D simulations powered by EKSON Spaces.',
     details:
@@ -263,10 +267,11 @@ export const EVENTS = [
     id: 'insomnia-egypt',
     title: 'Insomnia Egypt',
     category: 'Immersive Entertainment Activation',
+    logo: './assets/ekson/events/logos/insomnia.svg',
     summary:
-      'Delivered high-throughput VR gaming and motion simulation attractions that engaged thousands of visitors at Egypt’s flagship gaming festival.',
+      'We delivered high-throughput VR gaming and motion simulation attractions that engaged thousands of visitors at Egypt’s flagship gaming festival.',
     details:
-      'At Insomnia Egypt, EKSON Technology showcased high-durability motion simulator rigs and interactive VR gaming attractions built for continuous multi-day festival operation, high throughput, and realistic telemetry motion feedback.',
+      'At Insomnia Egypt, EKSON Technology showcased high-durability motion simulators and interactive VR gaming attractions built for continuous multi-day festival use with realistic, telemetry-driven motion feedback.',
     coverImage: './assets/ekson/events/insomnia-1.jpg',
     photos: [
       './assets/ekson/events/insomnia-1.jpg',
@@ -285,7 +290,7 @@ export const BLOG_POSTS = [
     readTime: '4 min read',
     title: 'EKSON Welcomes Sustainability Leaders to Drive AgriTech Innovation',
     excerpt:
-      'EKSON Technology welcomed Hanaa Helmy and Rania Hafez to explore how VR simulation, smart equipment operation, and digital learning accelerate sustainable agriculture.',
+      'EKSON Technology welcomed Hanaa Helmy and Rania Hafez to explore how VR simulation, smart equipment operation, and digital learning support sustainable agriculture.',
     image: './assets/ekson/blog/agritech.jpg',
     tags: ['AgriTech', 'Sustainability', 'Official Visit'],
     sections: [
@@ -329,7 +334,7 @@ export const BLOG_POSTS = [
         heading: 'Immersive Technology Transforming Surgical Education',
         paragraphs: [
           'During the visit, Prof. Mohamed Hagras explored EKSON’s immersive healthcare solutions combining Virtual Reality (VR), interactive 3D clinical environments, checklist-driven competency evaluation, and real-time performance analytics.',
-          'By integrating immersive simulation into surgical and medical programs, institutions speed up clinical skill development, standardize assessment quality, and improve patient safety.'
+          'By integrating immersive simulation into surgical and medical programs, institutions can speed up clinical skill development, standardize assessment, and improve patient safety.'
         ]
       }
     ]
@@ -341,7 +346,7 @@ export const BLOG_POSTS = [
     date: 'Jul 1, 2026',
     author: 'EKSON Team',
     readTime: '4 min read',
-    title: 'EKSON Technology Welcomes a 19-Member Medical Delegation to Explore Collaboration in Medical Training',
+    title: 'EKSON Welcomes a 19-Member Medical Delegation',
     excerpt:
       'A distinguished delegation of 19 healthcare professionals visited EKSON headquarters to evaluate VR clinical simulation and competency-tracked medical training.',
     image: './assets/ekson/blog/medical-delegation.jpg',
@@ -350,7 +355,7 @@ export const BLOG_POSTS = [
       {
         heading: 'Collaborative Innovation in Healthcare Education',
         paragraphs: [
-          'As part of our commitment to advancing medical training, EKSON Technology hosted a distinguished medical delegation of 19 healthcare professionals at our headquarters in Mokattam, Cairo.',
+          'As part of our commitment to advancing medical training, EKSON Technology hosted a distinguished medical delegation of 19 healthcare professionals at our headquarters in Cairo.',
           'Our engineering and instructional design teams demonstrated EKSON’s latest medical simulation platforms, VR procedural trainers, and structured clinical assessment workflows.'
         ]
       },
@@ -399,11 +404,11 @@ export const BLOG_POSTS = [
     date: 'Aug 12, 2026',
     author: 'EKSON Engineering & Learning Lab',
     readTime: '6 min read',
-    title: 'Why Immersive VR Safety Training Sticks: Retention, Safe Practice & Enterprise ROI',
+    title: 'Why Immersive VR Safety Training Sticks: Better Retention and Safer Practice',
     excerpt:
       'How custom VR simulations cut training downtime, eliminate live-equipment hazards, and boost procedural retention across oil & gas, construction, and manufacturing.',
     image: './assets/ekson/services/highrisk-vr.jpg',
-    tags: ['VR Safety Training', 'Enterprise ROI', 'High-Risk Jobs'],
+    tags: ['VR Safety Training', 'Industrial Safety', 'High-Risk Jobs'],
     sections: [
       {
         heading: 'The Limits of Slide-Based Safety Compliance',
@@ -437,13 +442,13 @@ export const BLOG_POSTS = [
         heading: 'Understanding Motion Degrees of Freedom (DOF)',
         paragraphs: [
           'A 2DOF motion simulator delivers pitch (braking/acceleration weight transfer) and roll (cornering tilt) on a compact footprint, ideal for entry-level driver training, rehabilitation clinics, and space-constrained venues.',
-          'A 3DOF motion platform adds vertical heave along the Z-axis, letting operators physically feel suspension impacts, road rumble, aircraft turbulence, and heavy-equipment bucket or crane drops synchronized directly to simulator telemetry.'
+          'A 3DOF motion simulator adds vertical heave along the Z-axis, letting operators physically feel suspension impacts, road rumble, aircraft turbulence, and heavy-equipment bucket or crane drops synchronized directly to simulator telemetry.'
         ]
       },
       {
         heading: 'Electro-Mechanical Reliability & Inclusive Access',
         paragraphs: [
-          'EKSON’s all-electric linear actuator platforms eliminate hydraulic leaks and heavy maintenance while supporting plug-and-play simulation compatibility, motion recording/replay, and step-free wheelchair-accessible decks.'
+          'EKSON’s all-electric linear actuator simulators eliminate hydraulic leaks and heavy maintenance while supporting plug-and-play simulation compatibility, motion recording/replay, and step-free wheelchair-accessible decks.'
         ]
       }
     ]
@@ -455,9 +460,9 @@ export const BLOG_POSTS = [
     date: 'Jul 29, 2026',
     author: 'EKSON Platform Team',
     readTime: '5 min read',
-    title: 'Solving Long & Complex Enterprise Training with a Unified VR Training Management Platform',
+    title: 'Simplifying Long, Complex Enterprise Training with a Unified VR Training Management Platform',
     excerpt:
-      'Why enterprises replace fragmented LMS tools and months-long shadowing with one Training Management Platform built for VR headsets, PDFs, and cohort analytics.',
+      'How enterprises connect or consolidate fragmented learning tools and months-long shadowing with one Training Management Platform built for VR headsets, PDFs, and cohort analytics.',
     image: './assets/ekson/services/complex-lab.jpg',
     tags: ['Training Management Platform', 'VR LMS', 'Complex Training'],
     sections: [
@@ -492,8 +497,8 @@ export const BLOG_POSTS = [
       {
         heading: 'Designing Without Transfers or Barriers',
         paragraphs: [
-          'Across the Middle East, millions of people with mobility and sensory disabilities are routinely excluded from motorsport, adventure tourism, and hands-on career training. Powered by EKSON, Xabilitys builds wheelchair-accessible motion platforms with roll-on ramps, chest/lap stabilization, and hand-only telemetry controls.',
-          'Users remain safely in their own wheelchair while experiencing realistic 2DOF or 3DOF motion across driving, off-road exploration, and heritage VR tours.'
+          'Across the Middle East, millions of people with mobility and sensory disabilities are routinely excluded from motorsport, adventure tourism, and hands-on career training. Powered by EKSON, Xabilitys builds wheelchair-accessible motion simulators with roll-on ramps, chest/lap stabilization, and hand-only telemetry controls.',
+          'Users remain safely in their own wheelchairs while experiencing realistic 2DOF or 3DOF motion across driving, off-road exploration, and heritage VR tours.'
         ]
       },
       {
@@ -546,7 +551,7 @@ export const SERVICES = [
       },
       {
         title: 'Headset & WebXR Delivery',
-        desc: 'Deployed on standalone VR headsets (Meta Quest / PICO), PC-VR labs, and zero-install browser WebXR.'
+        desc: 'Deployed on standalone VR headsets (Meta Quest / PICO), PC VR labs, and zero-install browser WebXR.'
       }
     ],
     workflow: [
@@ -563,12 +568,12 @@ export const SERVICES = [
     shortTitle: 'Motion Simulators',
     shortDesc: 'Cockpit, 2DOF, 3DOF & multi-seat',
     title: 'Motion Simulators',
-    tagline: 'Precision electric motion platforms engineered for continuous professional use.',
+    tagline: 'Precision electric motion simulators engineered for continuous professional use.',
     image: './assets/ekson/simulators/ekson-pro-cockpit.jpg',
     secondaryImage: './assets/ekson/simulators/ekson-3dof-tripod.jpg',
     tags: 'Physical Controls · Motion Feedback · Telemetry Sync',
     overview:
-      'EKSON designs and delivers high-durability cockpit, 2DOF, 3DOF tripod, and multi-seat crew electro-mechanical motion simulators synchronized frame-by-frame with VR and wide-FOV telemetry displays, supporting fleet driving, aviation, cranes, and heavy equipment training.',
+      'EKSON designs and delivers high-durability electromechanical motion simulators (cockpit, 2DOF, 3DOF tripod, and multi-seat), synchronized frame by frame with VR and wide-FOV telemetry displays, supporting fleet driving, aviation, cranes, and heavy equipment training.',
     capabilities: [
       {
         title: 'Electro-Mechanical Reliability',
@@ -598,15 +603,15 @@ export const SERVICES = [
   {
     slug: 'training-platform',
     idx: '03',
-    shortTitle: 'Digital Platforms',
+    shortTitle: 'Digital Learning Platforms',
     shortDesc: 'Web LMS, AI workflows & analytics',
-    title: 'Digital Platforms & Learning Software',
+    title: 'Digital Learning Platforms',
     tagline: 'Custom web portals, AI-assisted SOPs, LMS integration, and cohort analytics. No headset required.',
     image: './assets/ekson/services/svc-platform-studio.jpg',
     secondaryImage: './assets/ekson/services/complex-lab.jpg',
     tags: 'Web & Mobile Learning · AI Workflows · Analytics & LMS',
     overview:
-      'Replace fragmented LMS tools, static PDF folders, and manual spreadsheets with custom digital platforms engineered for modern teams, connecting browser-based courses, interactive SOP search, AI coaching, optional VR/360° modules, and automated competency rubrics in Arabic and English.',
+      'Connect or consolidate fragmented learning tools, static PDF folders, and manual spreadsheets with custom digital learning platforms engineered for modern teams, connecting browser-based courses, interactive SOP search, AI coaching, optional VR/360° modules, and automated competency rubrics in Arabic and English.',
     capabilities: [
       {
         title: 'Centralized Content Library',
@@ -639,7 +644,7 @@ export const EXTREME_RISK_SCENARIOS = [
   {
     id: 'hv-tower-vr',
     idx: '01',
-    riskLevel: 'Extreme · 400kV / Altitude',
+    riskLevel: 'Extreme · 400 kV / Altitude',
     title: 'High-Voltage Transmission Tower Maintenance',
     summary:
       'Technicians climb lattice towers and service ceramic insulators and live conductor clamps in VR, rehearsing arc-flash clearance, grounding, and fall-arrest discipline before leaving the ground.',
@@ -698,7 +703,7 @@ export const INDUSTRIES = [
       'Unplanned shutdowns, live electrical arc faults, subsea diving hazards, and remote offshore sites make traditional hands-on training expensive and dangerous. EKSON brings exact plant procedures and extreme emergencies into safe, repeatable VR and motion simulation labs.',
     metrics: [
       { value: 'Zero', label: 'Live-equipment exposure' },
-      { value: '90%', label: 'Retention benchmark' },
+      { value: 'Higher', label: 'Knowledge retention' },
       { value: '24/7', label: 'Repeatable offshore drills' }
     ],
     useCases: [
@@ -706,9 +711,9 @@ export const INDUSTRIES = [
         title: 'High-Voltage Tower & Substation Maintenance',
         tag: 'Custom XR & VR',
         image: './assets/ekson/services/hero-hv-tower-vr.jpg',
-        alt: 'Power-line engineer servicing a 400kV transmission tower insulator while wearing a VR headset',
+        alt: 'Power-line engineer servicing a 400 kV transmission tower insulator while wearing a VR headset',
         problem:
-          'A single lapse in grounding, clearance, or tie-off discipline on 400kV transmission towers can result in fatal arc-flash or fall incidents.',
+          'A single lapse in grounding, clearance, or tie-off discipline on 400 kV transmission towers can result in fatal arc-flash or fall incidents.',
         challenge:
           'De-energizing live feeders for trainee practice halts regional power delivery and limits hands-on attempts to rare scheduled outages.',
         solution:
@@ -759,16 +764,16 @@ export const INDUSTRIES = [
   },
   {
     slug: 'healthcare',
-    shortTitle: 'Healthcare & Medical',
+    shortTitle: 'Healthcare',
     shortDesc: 'Surgical, clinical & nursing VR',
-    title: 'Healthcare & Medical',
+    title: 'Healthcare',
     tagline: 'Bridge classroom theory and patient-safe clinical readiness through repeatable simulation.',
     heroImage: './assets/ekson/industries/health-surgical-vr.jpg',
     challenge:
-      'Limited operating-room hours, patient safety regulations, and inconsistent paper rubrics bottleneck clinical readiness for medical and nursing cohorts. EKSON pairs clean 3D clinical suites with standardized checklist analytics.',
+      'Limited operating-room hours, patient safety regulations, and inconsistent paper rubrics slow clinical readiness for medical and nursing cohorts. EKSON pairs clean 3D clinical suites with standardized checklist analytics.',
     metrics: [
       { value: '100%', label: 'Patient-safe practice attempts' },
-      { value: '1:1', label: 'Checklist-scored competency' },
+      { value: 'Scored', label: 'Checklist assessments' },
       { value: 'Unified', label: 'Simulation + LMS platform' }
     ],
     useCases: [
@@ -780,14 +785,14 @@ export const INDUSTRIES = [
         problem:
           'Residents often enter live operating rooms with limited muscle memory for instrument sequencing, sterile-field boundaries, and spatial anatomy.',
         challenge:
-          'Actual surgical suites cannot be paused for repeated novice walkthroughs, and cadaver or high-fidelity physical labs remain expensive and scarce.',
+          'Live operating rooms are rarely free for repeated novice walkthroughs, and cadaver or high-fidelity physical labs remain expensive and scarce.',
         solution:
           'Standalone VR operating rooms with live attending-physician screen mirroring let residents rehearse surgical prep, tool handoffs, and anatomical orientation without patient risk.',
         outcome: 'Builds procedural confidence and speeds readiness before live surgical rotations.'
       },
       {
         title: 'Nursing Clinical Placement Readiness',
-        tag: 'Training Platform',
+        tag: 'Digital Learning Platforms',
         image: './assets/ekson/industries/health-nursing-sim.jpg',
         alt: 'Nursing instructor reviewing digital checklist tablet beside student and patient simulator bed',
         problem:
@@ -804,7 +809,7 @@ export const INDUSTRIES = [
         image: './assets/ekson/industries/health-er-triage.jpg',
         alt: 'Emergency medical team wearing mixed-reality headsets practicing trauma triage in a clinical bay',
         problem:
-          'Under acute trauma emergencies, communication breakdowns between physicians and nurses cause delayed interventions more often than knowledge gaps.',
+          'During acute trauma emergencies, communication breakdowns between physicians and nurses can delay interventions.',
         challenge:
           'Coordinating multidisciplinary mock codes across active hospital schedules is logistically difficult and leaves limited time for structured debriefing.',
         solution:
@@ -813,7 +818,7 @@ export const INDUSTRIES = [
       },
       {
         title: 'Medical Device & Protocol Onboarding',
-        tag: 'Training Platform',
+        tag: 'Digital Learning Platforms',
         image: './assets/ekson/industries/health-device-vr.jpg',
         alt: 'Clinical biomedical engineer in VR headset practicing calibration on a medical imaging console',
         problem:
@@ -829,7 +834,7 @@ export const INDUSTRIES = [
   },
   {
     slug: 'construction',
-    shortTitle: 'Construction & Safety',
+    shortTitle: 'Construction & Infrastructure',
     shortDesc: 'Heights, blocked exits & cranes',
     title: 'Construction & Infrastructure',
     tagline: 'Prepare site crews for blocked-exit fires, working at height, and heavy lifts before mobilization.',
@@ -899,7 +904,7 @@ export const INDUSTRIES = [
   },
   {
     slug: 'education',
-    shortTitle: 'Education & CTE',
+    shortTitle: 'Education & Technical Training',
     shortDesc: 'Universities, colleges & STEM labs',
     title: 'Education & Technical Training',
     tagline: 'Equip universities and vocational institutes with hands-on VR labs, motion trainers, and live dashboards.',
@@ -920,22 +925,22 @@ export const INDUSTRIES = [
         problem:
           'Hands-on engineering, electrical, and industrial labs quickly bottleneck when dozens of students share only a handful of physical workbenches.',
         challenge:
-          'Multiplying physical machinery, consumables, and safety supervision across multiple campuses exceeds typical academic budgets.',
+          'Duplicating physical machinery, consumables, and safety supervision across multiple campuses exceeds typical academic budgets.',
         solution:
           'Interactive VR and WebXR lab environments allow every learner to inspect CAD assemblies, test procedures, and repeat experiments infinitely with zero consumable waste.',
-        outcome: 'Expands practical lab throughput without multiplying hardware footprints.'
+        outcome: 'Expands practical lab throughput without adding equipment or floor space.'
       },
       {
         title: 'Compact Driving & Applied Physics Trainers',
         tag: 'Motion Simulators',
         image: './assets/ekson/simulators/ekson-2dof-platform.jpg',
-        alt: 'Compact 2DOF electric pitch and roll motion platform inside a sunlit classroom lab',
+        alt: 'Compact 2DOF electric pitch and roll motion simulator inside a sunlit classroom lab',
         problem:
           'Students learning road safety, vehicle dynamics, or mechatronic control systems struggle to connect abstract equations to real physical forces.',
         challenge:
-          'Traditional full-size simulators require dedicated halls, high power draws, and ongoing hydraulic maintenance unsuitable for academic rooms.',
+          'Traditional full-size simulators need dedicated halls, a heavy power supply, and ongoing hydraulic maintenance, which makes them unsuitable for classrooms.',
         solution:
-          'Compact single-phase electric 2DOF platforms fit standard classroom bays, delivering safe pitch-and-roll feedback synchronized directly to VR or desk monitors.',
+          'Compact single-phase electric 2DOF simulators fit standard classroom bays, delivering safe pitch-and-roll feedback synchronized directly to VR or desk monitors.',
         outcome: 'Turns theoretical coursework into tangible, memorable physical experimentation.'
       },
       {
@@ -944,7 +949,7 @@ export const INDUSTRIES = [
         image: './assets/ekson/industries/edu-robotics-vr.jpg',
         alt: 'Technical engineering student wearing a mixed-reality headset inspecting an articulated industrial robotic arm',
         problem:
-          'Students entering automated manufacturing rarely get safe, individual hours to calibrate industrial robotic arms before graduation.',
+          'Students entering automated manufacturing rarely get enough safe, one-on-one practice calibrating industrial robotic arms before graduation.',
         challenge:
           'Multi-axis industrial robots carry high purchase costs, maintenance overhead, and strict collision safety rules in shared student labs.',
         solution:
@@ -953,7 +958,7 @@ export const INDUSTRIES = [
       },
       {
         title: 'Live Educator & Cohort Analytics',
-        tag: 'Training Platform',
+        tag: 'Digital Learning Platforms',
         image: './assets/ekson/services/svc-platform-studio.jpg',
         alt: 'Educator monitoring VR headset sessions and cohort competency scores on a unified dashboard',
         problem:

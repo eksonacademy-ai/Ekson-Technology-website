@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Gauge, Headset, LayoutDashboard } from 'lucide-react';
+import { ArrowRight, Gauge, RectangleGoggles, LayoutDashboard } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PlatformPreview from '../components/PlatformPreview';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
@@ -9,7 +9,7 @@ import { HoverCard, ImageReveal, Reveal } from '../components/MotionPrimitives';
 import { SERVICES } from '../data/eksonData';
 
 const SERVICE_ICONS = {
-  'custom-vr': Headset,
+  'custom-vr': RectangleGoggles,
   'motion-simulators': Gauge,
   'training-platform': LayoutDashboard
 };
@@ -28,11 +28,11 @@ export default function ServicesPage() {
           </div>
           <Reveal>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-4">
-              Digital Solutions, Custom XR &amp; Motion Platforms
+              Digital Learning Platforms, Custom XR &amp; VR &amp; Motion Simulators
             </h1>
             <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
               From browser-based learning hubs and AI workflows to high-risk VR simulations and
-              electric motion rigs, built in-house by one team.
+              electric motion simulators, built in-house by one team.
             </p>
           </Reveal>
         </div>
@@ -42,7 +42,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {SERVICES.map((svc, i) => {
-              const Icon = SERVICE_ICONS[svc.slug] || Headset;
+              const Icon = SERVICE_ICONS[svc.slug] || RectangleGoggles;
               return (
                 <HoverCard key={svc.slug} delay={i * 0.08} className="group flex flex-col">
                   <div className="relative mb-6">

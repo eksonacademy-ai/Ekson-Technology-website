@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { SERVICES, INDUSTRIES, SOLUTIONS } from '../data/eksonData';
 import { asset } from '../utils/asset';
 
@@ -19,8 +19,8 @@ export default function Footer() {
             </Link>
             <div className="w-10 h-[1px] bg-ekson-cyan mb-5" aria-hidden="true" />
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              Technology arm of Almotahida Group. Building digital training platforms, AI workflows,
-              custom VR simulations, and electric motion simulators across MENA and the United States.
+              Technology arm of Almotahida Group. Building digital learning platforms, AI workflows,
+              custom XR &amp; VR simulations, and electric motion simulators across MENA and the United States.
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link to="/solutions" className="hover:text-ekson-cyan transition-colors">
-                  Customized Solutions
+                  Solutions
                 </Link>
               </li>
               <li>
@@ -91,12 +91,6 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-white/78">
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-ekson-cyan shrink-0" />
-                <a href="tel:+201015614440" className="hover:text-white transition-colors">
-                  +20 101 561 4440
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-ekson-cyan shrink-0" />
                 <a href="mailto:info@eksontech.com" className="hover:text-white transition-colors">
                   info@eksontech.com
@@ -104,7 +98,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-ekson-cyan shrink-0 mt-0.5" />
-                <span>Mokattam, Cairo, Egypt</span>
+                <span>Cairo, Egypt</span>
               </li>
               <li className="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider">
                 <a

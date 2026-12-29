@@ -33,7 +33,7 @@ export default function SolutionDetailPage() {
   const Icon = SOLUTION_ICONS[brand.slug] || PanelsTopLeft;
 
   useEffect(() => {
-    document.title = `${brand.name} | Customized Solutions | EKSON Technology`;
+    document.title = `${brand.name} | EKSON Technology`;
   }, [brand.name]);
 
   return (
@@ -47,7 +47,7 @@ export default function SolutionDetailPage() {
               </Link>
               <span>/</span>
               <Link to="/solutions" className="hover:text-ekson-blue transition-colors">
-                Customized Solutions
+                Solutions
               </Link>
               <span>/</span>
               <span className="text-ekson-navy">{brand.name}</span>
@@ -148,7 +148,7 @@ export default function SolutionDetailPage() {
               </div>
             </div>
 
-            <div className="mt-16 pt-8 border-t border-ekson-border flex flex-wrap gap-x-8 gap-y-3" aria-label="Switch customized solution">
+            <div className="mt-16 pt-8 border-t border-ekson-border flex flex-wrap gap-x-8 gap-y-3" aria-label="Switch solution">
               {SOLUTIONS.map((s) => {
                 const NavIcon = SOLUTION_ICONS[s.slug] || PanelsTopLeft;
                 return (

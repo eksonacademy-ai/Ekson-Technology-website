@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
-import { Phone, Mail, Globe, MapPin, Clock, Send, Copy, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Mail, Globe, MapPin, Clock, Send, Copy, MessageSquare, CheckCircle2 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import { Reveal } from '../components/MotionPrimitives';
 import MagneticButton from '../components/MagneticButton';
@@ -109,7 +109,7 @@ export default function ContactPage() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed"
             >
-              Share your training objectives, hazard scenario, simulator requirement, or partnership
+              Share your training objectives, risk scenario, simulator requirements, or partnership
               inquiry directly with our engineering team.
             </motion.p>
           </div>
@@ -120,7 +120,6 @@ export default function ContactPage() {
             <Reveal direction="right" className="lg:col-span-5">
               <aside className="divide-y divide-ekson-border border-y border-ekson-border">
                 {[
-                  { icon: Phone, label: 'Phone', val: '+20 101 561 4440', href: 'tel:+201015614440' },
                   { icon: Mail, label: 'Email', val: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
                   {
                     icon: Globe,
@@ -129,7 +128,7 @@ export default function ContactPage() {
                     href: 'https://eksontech.com',
                     ext: true
                   },
-                  { icon: MapPin, label: 'Head Office', val: 'Mokattam, Cairo, Egypt' },
+                  { icon: MapPin, label: 'Head Office', val: 'Cairo, Egypt' },
                   { icon: Clock, label: 'Working Hours', val: 'Sunday – Thursday: 9:00 AM – 6:00 PM' }
                 ].map(({ icon: Icon, label, val, href, ext }) => (
                   <div key={label} className="py-6 flex items-start gap-4 group">
@@ -159,7 +158,7 @@ export default function ContactPage() {
 
               <div className="mt-8 p-6 bg-ekson-surface border border-ekson-border">
                 <h2 className="text-sm font-bold text-ekson-navy mb-3.5">
-                  What happens on your 30-minute call
+                  What Happens During Your 30-Minute Call
                 </h2>
                 <ul className="space-y-2.5 text-sm text-ekson-muted">
                   {[
@@ -231,7 +230,7 @@ export default function ContactPage() {
                   type="text"
                   value={form.subject}
                   onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-                  placeholder="Custom VR, Motion Simulator, Platform, or Customized Solution"
+                  placeholder="Custom XR & VR, Motion Simulator, Platform, or Solution"
                   className="w-full border border-ekson-border bg-ekson-surface px-4 py-3 text-sm text-ekson-navy focus:bg-white focus:outline-2 focus:outline-ekson-blue"
                 />
               </div>
@@ -249,7 +248,7 @@ export default function ContactPage() {
                   required
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  placeholder="Tell us about your team, training scenario, or hardware specs..."
+                  placeholder="Tell us about your team, training scenario, or hardware requirements..."
                   className="w-full border border-ekson-border bg-ekson-surface px-4 py-3 text-sm text-ekson-navy focus:bg-white focus:outline-2 focus:outline-ekson-blue"
                 />
               </div>
@@ -261,7 +260,7 @@ export default function ContactPage() {
                     disabled={loading}
                     className="inline-flex items-center justify-center gap-2 bg-ekson-navy text-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors cursor-pointer disabled:opacity-60"
                   >
-                    {loading ? 'Preparing...' : 'Send Inquiry'}
+                    {loading ? 'Preparing...' : FORMS_CONFIG.contactEndpoint ? 'Send Inquiry' : 'Prepare Email'}
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </MagneticButton>

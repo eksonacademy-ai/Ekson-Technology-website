@@ -10,7 +10,7 @@ import {
   FileText,
   Gauge,
   Globe,
-  Headset,
+  RectangleGoggles,
   Laptop,
   Layers,
   LayoutDashboard,
@@ -27,8 +27,8 @@ import { Reveal } from './MotionPrimitives';
 const CHANNELS = [
   { icon: Globe, label: 'Web & Browser', desc: 'Zero-install access' },
   { icon: Smartphone, label: 'Mobile & Tablet', desc: 'On-the-go micro-learning' },
-  { icon: Headset, label: 'VR / AR Headsets', desc: 'Full 6DoF immersion' },
-  { icon: Gauge, label: 'Motion Platforms', desc: 'Synchronized 2DOF/3DOF' }
+  { icon: RectangleGoggles, label: 'VR / AR Headsets', desc: 'Full 6DoF immersion' },
+  { icon: Gauge, label: 'Motion Simulators', desc: 'Synchronized 2DOF/3DOF' }
 ];
 
 const MODULES = [
@@ -40,12 +40,12 @@ const MODULES = [
     summary:
       'Not every training goal needs a headset. Launch browser-based learning portals, searchable SOP assistants, Arabic/English assessments, and interactive 3D walkthroughs on any laptop or tablet.',
     route: '/services/training-platform',
-    cta: 'Explore Digital Platforms'
+    cta: 'Explore Platforms'
   },
   {
     id: 'vr',
     label: 'VR Control Room',
-    icon: Headset,
+    icon: RectangleGoggles,
     headline: 'Live Instructor Oversight Across Active Headsets',
     summary:
       'Launch scenarios remotely, watch trainee status in real time, trigger unexpected faults mid-drill, and score every emergency decision against standardized safety checklists.',
@@ -88,7 +88,7 @@ export default function PlatformPreview() {
             to="/solutions"
             className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1 shrink-0"
           >
-            See Customized Brands
+            View All Solutions
             <ArrowRight className="w-4 h-4" />
           </Link>
         </Reveal>
@@ -270,7 +270,7 @@ export default function PlatformPreview() {
 
                         <div className="space-y-2.5">
                           {[
-                            { bay: 'Station 01', scenario: '400kV Live-Line Maintenance', step: 'LOTO Verification', status: 'Passed', tone: 'text-emerald-300' },
+                            { bay: 'Station 01', scenario: '400 kV Live-Line Maintenance', step: 'LOTO Verification', status: 'Passed', tone: 'text-emerald-300' },
                             { bay: 'Station 02', scenario: 'Fire & Blocked-Exit Drill', step: 'Smoke Route Decision', status: 'In Progress', tone: 'text-ekson-cyan' },
                             { bay: 'Station 03', scenario: 'Confined-Space Rescue', step: 'Gas Detection Check', status: 'Fault Injected', tone: 'text-amber-300' },
                             { bay: 'Station 04', scenario: 'Subsea Welding Safety', step: 'Checklist Review', status: 'Ready', tone: 'text-white/60' }
@@ -324,7 +324,7 @@ export default function PlatformPreview() {
                             </span>
                             <div>
                               <div className="text-sm font-bold text-white">Actuator &amp; Cueing Telemetry</div>
-                              <div className="text-[11px] text-white/55">2DOF / 3DOF electric servo deck</div>
+                              <div className="text-[11px] text-white/55">2DOF / 3DOF electric motion simulator</div>
                             </div>
                           </div>
                           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 border border-white/10 text-[11px] text-white font-semibold">

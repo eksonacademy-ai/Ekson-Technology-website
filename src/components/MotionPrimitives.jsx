@@ -5,7 +5,7 @@ import {
   Waves,
   Flame,
   ShieldAlert,
-  Headset,
+  RectangleGoggles,
   Gauge,
   LayoutDashboard,
   Globe,
@@ -152,15 +152,15 @@ export function AnimatedCounter({ target, suffix = '', prefix = '', className = 
 const TICKER_ITEMS = [
   { icon: Globe, label: 'Web & Browser Platforms' },
   { icon: BrainCircuit, label: 'AI Coaching & SOPs' },
-  { icon: LayoutDashboard, label: 'Digital Training LMS' },
+  { icon: LayoutDashboard, label: 'Digital Learning Platforms' },
   { icon: Layers, label: 'SCORM / xAPI / SSO Ready' },
   { icon: Languages, label: 'Bilingual EN / AR' },
-  { icon: Headset, label: 'Custom XR & WebXR' },
-  { icon: Zap, label: '400kV Live-Line VR' },
+  { icon: RectangleGoggles, label: 'Custom XR & WebXR' },
+  { icon: Zap, label: '400 kV Live-Line VR' },
   { icon: Waves, label: 'Subsea Welding Sim' },
   { icon: Flame, label: 'Fire & Blocked-Exit Drills' },
   { icon: ShieldAlert, label: 'Confined-Space Safety' },
-  { icon: Gauge, label: '2DOF & 3DOF Motion Rigs' }
+  { icon: Gauge, label: '2DOF & 3DOF Motion Simulators' }
 ];
 
 /**

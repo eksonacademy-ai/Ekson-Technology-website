@@ -34,7 +34,7 @@ export default function SolutionsPage() {
                 Home
               </Link>
               <span>/</span>
-              <span className="text-ekson-navy">Customized Solutions</span>
+              <span className="text-ekson-navy">Solutions</span>
             </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -46,7 +46,7 @@ export default function SolutionsPage() {
                 <Layers className="w-6 h-6 stroke-[1.8]" />
               </span>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy">
-                Customized Solutions &amp; Specialized Brands
+                Our Specialized Solutions
               </h1>
             </motion.div>
             <motion.p
@@ -137,7 +137,7 @@ export default function SolutionsPage() {
                 Need one of these platforms customized with your branding, curriculum, or workflows?
               </p>
               <Link
-                to="/contact?subject=Customized%20Solution%20Deployment"
+                to="/contact?subject=Solution%20Deployment"
                 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ekson-navy hover:text-ekson-blue transition-colors"
               >
                 Discuss a Deployment

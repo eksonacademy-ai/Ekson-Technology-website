@@ -58,21 +58,34 @@ export default function EventsPage() {
                   delay={(idx % 3) * 0.08}
                   className="group flex flex-col pb-6 border-b border-ekson-border hover:border-ekson-blue transition-colors"
                 >
-                  <div className="relative aspect-[16/10] bg-ekson-navy overflow-hidden mb-5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEvent(ev)}
+                    aria-label={`Open photo gallery for ${ev.title}`}
+                    className={`relative w-full aspect-[16/10] border border-ekson-border overflow-hidden mb-5 flex items-center justify-center p-5 cursor-pointer group-hover:border-ekson-blue transition-colors ${
+                      ev.id === 'insomnia-egypt' ? 'bg-[#0B1320]' : 'bg-white'
+                    }`}
+                  >
                     <img
-                      src={ev.coverImage}
-                      alt={`${ev.title}: ${ev.category}`}
+                      src={ev.logo}
+                      alt={`${ev.title} logo`}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.06] transition-transform duration-700"
+                      className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-500"
                     />
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-ekson-navy/90 text-white text-[11px] font-semibold px-2.5 py-1">
                       <Images className="w-3.5 h-3.5 text-ekson-cyan" />
                       {ev.photos.length}
                     </span>
-                  </div>
-                  <h2 className="text-xl font-bold text-ekson-navy tracking-tight mb-2 group-hover:text-ekson-blue transition-colors">
-                    {ev.title}
-                  </h2>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEvent(ev)}
+                    className="text-left cursor-pointer"
+                  >
+                    <h2 className="text-xl font-bold text-ekson-navy tracking-tight mb-2 group-hover:text-ekson-blue transition-colors">
+                      {ev.title}
+                    </h2>
+                  </button>
                   <p className="text-sm text-ekson-muted leading-relaxed flex-1 mb-5">
                     {ev.summary}
                   </p>

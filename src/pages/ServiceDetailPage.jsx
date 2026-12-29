@@ -9,7 +9,7 @@ import {
   Gauge,
   GraduationCap,
   HardHat,
-  Headset,
+  RectangleGoggles,
   HeartPulse,
   LayoutDashboard,
   Rocket,
@@ -23,12 +23,13 @@ import PageTransition from '../components/PageTransition';
 import MagneticButton from '../components/MagneticButton';
 import PlatformPreview from '../components/PlatformPreview';
 import SimulatorConfigurator from '../components/SimulatorConfigurator';
+import FirefightingSlider from '../components/FirefightingSlider';
 import Newsletter from '../components/Newsletter';
 import { HoverCard, ImageReveal, Reveal } from '../components/MotionPrimitives';
 import { SERVICES, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
 
 const SERVICE_ICONS = {
-  'custom-vr': Headset,
+  'custom-vr': RectangleGoggles,
   'motion-simulators': Gauge,
   'training-platform': LayoutDashboard
 };
@@ -52,7 +53,7 @@ const SCENARIO_ICONS = {
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const service = SERVICES.find((s) => s.slug === slug) || SERVICES[0];
-  const HeroIcon = SERVICE_ICONS[service.slug] || Headset;
+  const HeroIcon = SERVICE_ICONS[service.slug] || RectangleGoggles;
 
   useEffect(() => {
     document.title = `${service.title} | EKSON Technology`;
@@ -189,6 +190,7 @@ export default function ServiceDetailPage() {
       {service.slug === 'motion-simulators' && <SimulatorConfigurator />}
 
       {service.slug === 'custom-vr' && (
+        <>
         <section className="ekson-brand-ribbon py-24 bg-ekson-navy text-white">
           <div className="relative z-10 mx-auto max-w-7xl px-6">
             <Reveal className="max-w-2xl mb-14">
@@ -225,7 +227,7 @@ export default function ServiceDetailPage() {
                       to={`/industries/${sc.industrySlug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-cyan hover:text-white transition-colors"
                     >
-                      See Industry Case Studies <ArrowRight className="w-3.5 h-3.5" />
+                      View Use Cases <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </Reveal>
                 );
@@ -233,48 +235,108 @@ export default function ServiceDetailPage() {
             </div>
           </div>
         </section>
+        <FirefightingSlider />
+        </>
       )}
 
-      {/* Related Industries */}
+      {/* Confirmed Heavy Machinery Simulators (motion-simulators) OR Related Use Cases */}
       <section className="py-22 bg-white">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-ekson-navy tracking-[-0.02em]">
-              Where {service.shortTitle} Delivers Impact
-            </h2>
-            <Link
-              to="/industries"
-              className="ekson-link-line text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1"
-            >
-              All Industries &rarr;
-            </Link>
-          </div>
+          {service.slug === 'motion-simulators' ? (
+            <>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div className="max-w-2xl">
+                  <h2 className="text-2xl md:text-3xl font-bold text-ekson-navy tracking-[-0.02em] mb-2">
+                    Heavy Machinery Simulators
+                  </h2>
+                  <p className="text-sm md:text-base text-ekson-muted leading-relaxed">
+                    Train operators on tower cranes and heavy trucks with realistic controls and
+                    motion before they step into a live cab.
+                  </p>
+                </div>
+                <Link
+                  to="/contact?subject=Heavy%20Machinery%20Simulator%20Inquiry"
+                  className="ekson-link-line text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1 shrink-0"
+                >
+                  Book a Demo &rarr;
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    title: 'Tower Crane Simulator',
+                    desc: 'Practice load handling, swing control, wind response, and blind lifts using dual joysticks.',
+                    image: './assets/ekson/industries/const-crane-sim.jpg',
+                    alt: 'Tower-crane operator inside an industrial dual-joystick simulator cabin',
+                    to: '/industries/construction'
+                  },
+                  {
+                    title: 'Heavy Truck Simulator',
+                    desc: 'Train defensive driving, braking, and load stability on oilfield and haul roads.',
+                    image: './assets/ekson/industries/oilgas-fleet-sim.jpg',
+                    alt: 'Operator driving inside a heavy truck motion simulator facing desert oilfield roads',
+                    to: '/industries/oil-gas'
+                  }
+                ].map((machine, i) => (
+                  <HoverCard key={machine.title} delay={i * 0.08}>
+                    <Link to={machine.to} className="group flex flex-col">
+                      <ImageReveal
+                        src={machine.image}
+                        alt={machine.alt}
+                        className="aspect-[16/10] mb-4"
+                        imgClassName="group-hover:scale-105"
+                      />
+                      <h3 className="text-lg font-bold text-ekson-navy mb-1.5">{machine.title}</h3>
+                      <p className="text-sm text-ekson-muted mb-3">{machine.desc}</p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-blue">
+                        View Use Cases <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </Link>
+                  </HoverCard>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <h2 className="text-2xl md:text-3xl font-bold text-ekson-navy tracking-[-0.02em]">
+                  Where {service.shortTitle} {service.slug === 'custom-vr' ? 'Delivers' : 'Deliver'} Impact
+                </h2>
+                <Link
+                  to="/industries"
+                  className="ekson-link-line text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1"
+                >
+                  All Use Cases &rarr;
+                </Link>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {related.map((ind, i) => {
-              const Icon = INDUSTRY_ICONS[ind.slug] || ShieldAlert;
-              return (
-                <HoverCard key={ind.slug} delay={i * 0.08}>
-                  <Link to={`/industries/${ind.slug}`} className="group flex flex-col">
-                    <ImageReveal
-                      src={ind.heroImage}
-                      alt={ind.title}
-                      className="aspect-[16/10] mb-4"
-                      imgClassName="group-hover:scale-105"
-                    />
-                    <div className="flex items-center gap-2.5 mb-1.5">
-                      <Icon className="w-4 h-4 text-ekson-blue shrink-0" />
-                      <h3 className="text-lg font-bold text-ekson-navy">{ind.title}</h3>
-                    </div>
-                    <p className="text-sm text-ekson-muted mb-3">{ind.tagline}</p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-blue">
-                      Explore Case Studies <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </Link>
-                </HoverCard>
-              );
-            })}
-          </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {related.map((ind, i) => {
+                  const Icon = INDUSTRY_ICONS[ind.slug] || ShieldAlert;
+                  return (
+                    <HoverCard key={ind.slug} delay={i * 0.08}>
+                      <Link to={`/industries/${ind.slug}`} className="group flex flex-col">
+                        <ImageReveal
+                          src={ind.heroImage}
+                          alt={ind.title}
+                          className="aspect-[16/10] mb-4"
+                          imgClassName="group-hover:scale-105"
+                        />
+                        <div className="flex items-center gap-2.5 mb-1.5">
+                          <Icon className="w-4 h-4 text-ekson-blue shrink-0" />
+                          <h3 className="text-lg font-bold text-ekson-navy">{ind.title}</h3>
+                        </div>
+                        <p className="text-sm text-ekson-muted mb-3">{ind.tagline}</p>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-blue">
+                          View Use Cases <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </Link>
+                    </HoverCard>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <div className="mt-14 pt-8 border-t border-ekson-border flex flex-wrap gap-x-8 gap-y-3">
             {SERVICES.map((s) => (

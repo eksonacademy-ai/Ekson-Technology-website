@@ -16,7 +16,7 @@ import {
   Gauge,
   GraduationCap,
   HardHat,
-  Headset,
+  RectangleGoggles,
   HeartPulse,
   Layers,
   LayoutDashboard,
@@ -30,6 +30,7 @@ import MagneticButton from '../components/MagneticButton';
 import ProgramWorkflow from '../components/ProgramWorkflow';
 import PlatformPreview from '../components/PlatformPreview';
 import EnterpriseReadiness from '../components/EnterpriseReadiness';
+import FirefightingSlider from '../components/FirefightingSlider';
 import FaqSection from '../components/FaqSection';
 import Newsletter from '../components/Newsletter';
 import {
@@ -45,13 +46,13 @@ import { CLIENTS, INDUSTRIES, SOLUTIONS, EXTREME_RISK_SCENARIOS } from '../data/
 const WHY_PILLARS = [
   {
     icon: Award,
-    title: 'Up to 90% Retention',
+    title: 'Higher Knowledge Retention',
     desc: 'Interactive digital workflows and simulation deliver higher knowledge retention than passive slide decks or static manuals.'
   },
   {
     icon: Layers,
     title: 'In-House Engineering',
-    desc: 'Web platforms, AI tools, 3D engineering, VR software, and electric motion rigs built and supported by one team.'
+    desc: 'Web platforms, AI tools, 3D development, VR software, and electric motion simulators, all built and supported by one team.'
   },
   {
     icon: BrainCircuit,
@@ -60,7 +61,7 @@ const WHY_PILLARS = [
   },
   {
     icon: BadgeCheck,
-    title: 'Standards Compliant',
+    title: 'Standards-Aligned',
     desc: 'Industrial, electrical, and clinical procedures aligned to international safety protocols and audit-ready checklists.'
   }
 ];
@@ -75,7 +76,7 @@ const SCENARIO_ICONS = {
 const COMPLEX_BOTTLENECKS = [
   {
     before: 'Months-long waitlists for live aircraft, surgical suites, or heavy machinery stall cohorts.',
-    after: 'On-demand web, VR, and electric motion rigs enable 24/7 repeatable practice with zero downtime.'
+    after: 'On-demand web, VR, and electric motion simulators enable 24/7 repeatable practice with zero downtime.'
   },
   {
     before: 'Dense 300-page SOP manuals fail to build muscle memory for cascading multi-step faults.',
@@ -83,7 +84,7 @@ const COMPLEX_BOTTLENECKS = [
   },
   {
     before: 'Fragmented PDFs, paper rubrics, and spreadsheets obscure true readiness across branches.',
-    after: 'One Digital Platform unifies web modules, VR media, checklists, and live cohort analytics.'
+    after: 'One Digital Learning Platform unifies web modules, VR media, checklists, and live cohort analytics.'
   },
   {
     before: 'Multi-site teams receive uneven coaching and inconsistent pass/fail evaluations.',
@@ -95,13 +96,13 @@ const CORE_SERVICES = [
   {
     slug: 'training-platform',
     icon: LayoutDashboard,
-    title: 'Digital Platforms & Learning Software',
+    title: 'Digital Learning Platforms',
     desc: 'Custom web portals, AI knowledge tools, interactive checklists, WebXR modules, and LMS-ready analytics.',
     img: './assets/ekson/services/svc-platform-studio.jpg'
   },
   {
     slug: 'custom-vr',
-    icon: Headset,
+    icon: RectangleGoggles,
     title: 'Custom XR & VR Development',
     desc: 'Custom VR, AR, and MR simulations replicating high-voltage, subsea, fire, and clinical environments.',
     img: './assets/ekson/services/hero-hv-tower-vr.jpg'
@@ -110,7 +111,7 @@ const CORE_SERVICES = [
     slug: 'motion-simulators',
     icon: Gauge,
     title: 'Motion Simulators',
-    desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and multi-seat crew platforms engineered for daily duty.',
+    desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and multi-seat crew motion simulators engineered for daily duty.',
     img: './assets/ekson/simulators/ekson-pro-cockpit.jpg'
   }
 ];
@@ -200,7 +201,7 @@ export default function HomePage() {
                 className="text-base md:text-lg text-white/82 leading-relaxed max-w-xl mb-10"
               >
                 Web training platforms, AI workflows, custom VR safety simulations, and electric
-                motion systems, engineered in-house for high-impact learning and operations.
+                motion simulators, all engineered in-house for high-impact learning and operations.
               </motion.p>
 
               <motion.div
@@ -224,7 +225,7 @@ export default function HomePage() {
                   to="/contact?subject=Live%20Demo%20Request"
                   className="inline-flex items-center gap-2 border border-white/45 bg-[#0c2028]/35 backdrop-blur-sm text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ekson-navy transition-colors"
                 >
-                  Book a Live Demo
+                  Book a Demo
                 </Link>
               </motion.div>
             </div>
@@ -235,9 +236,9 @@ export default function HomePage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 flex-1">
               {[
                 { target: 25, suffix: '+', label: 'Enterprise Clients' },
-                { target: 250, suffix: '+', label: 'Programs Delivered' },
+                { target: 250, suffix: '+', label: 'Training Programs Delivered' },
                 { target: 100, suffix: 'k+', label: 'Engineering Hours' },
-                { target: 2018, suffix: '', label: 'Cairo & United States' }
+                { target: 2018, suffix: '', label: 'Founded in Cairo' }
               ].map((m) => (
                 <div key={m.label}>
                   <div className="text-2xl md:text-3xl font-bold tracking-tight text-white">
@@ -287,7 +288,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
             <Reveal className="lg:col-span-7">
               <h2 className="text-3xl md:text-[2.6rem] font-bold tracking-[-0.028em] text-ekson-navy leading-[1.12]">
-                Built in-house for measurable safety and operational impact.
+                Built In-House for Measurable Safety and Operational Impact
               </h2>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-5">
@@ -324,8 +325,8 @@ export default function HomePage() {
               <div className="relative z-10">
                 <h3 className="text-base font-bold text-ekson-cyan mb-2">Vision</h3>
                 <p className="text-base text-white/90 leading-relaxed">
-                  To change how people learn, practice, and perform by making digital and immersive
-                  technology clear, accessible, and practical.
+                  To be a leading technology partner in immersive learning, transforming how people
+                  learn, train, and perform through accessible and practical innovation.
                 </p>
               </div>
             </HoverCard>
@@ -336,8 +337,9 @@ export default function HomePage() {
               <div>
                 <h3 className="text-base font-bold text-cyan-200 mb-2">Mission</h3>
                 <p className="text-base text-white/90 leading-relaxed">
-                  To build reliable digital platforms and simulations that turn complex procedures
-                  into repeatable field readiness.
+                  To design and deliver reliable digital platforms, immersive simulations, and
+                  motion systems that help organizations build safer, more capable, and job-ready
+                  teams.
                 </p>
               </div>
             </HoverCard>
@@ -363,7 +365,7 @@ export default function HomePage() {
               to="/contact?subject=Extreme-Risk%20VR%20Training%20Demo"
               className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy shrink-0 pb-1"
             >
-              Book a Safety Demo
+              Book a Demo
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </Reveal>
@@ -394,7 +396,7 @@ export default function HomePage() {
                     to={`/industries/${sc.industrySlug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ekson-navy group-hover:text-ekson-blue transition-colors"
                   >
-                    <span>Explore Case Study</span>
+                    <span>View Use Cases</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </Reveal>
@@ -403,6 +405,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FirefightingSlider />
 
       {/* Motion Simulators Feature Band */}
       <section className="py-24 bg-white border-b border-ekson-border">
@@ -413,18 +417,18 @@ export default function HomePage() {
                 <Gauge className="w-6 h-6 stroke-[1.8]" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight mb-5">
-                Precision Simulators Built for Continuous Training
+                Heavy Machinery Simulators Built for Real-World Training
               </h2>
               <p className="text-base text-ekson-muted leading-relaxed mb-8">
-                From compact 2DOF classroom decks and 3DOF heavy-equipment tripods to four-seat crew
-                theaters. Every platform runs on clean, maintenance-free electric actuators.
+                From compact 2DOF classroom trainers and 3DOF heavy-equipment tripods to four-seat
+                crew theaters, every platform runs on clean, low-maintenance electric actuators.
               </p>
               <MagneticButton>
                 <Link
                   to="/services/motion-simulators"
                   className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors"
                 >
-                  Configure Simulators
+                  View Simulators
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </MagneticButton>
@@ -542,7 +546,7 @@ export default function HomePage() {
 
           <Reveal className="mt-14 pt-8 border-t border-ekson-border flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-ekson-muted">
-              Customized Digital Brands
+              Solutions
             </span>
             <div className="flex flex-wrap gap-3">
               {SOLUTIONS.map((sol) => (
@@ -565,13 +569,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
-              Applied Solutions Across Four Core Sectors
+              Use Cases Across Four Core Sectors
             </h2>
             <Link
               to="/industries"
               className="ekson-link-line inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ekson-navy pb-1 shrink-0"
             >
-              All Industries
+              All Use Cases
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </Reveal>
@@ -598,7 +602,7 @@ export default function HomePage() {
                         </h3>
                       </div>
                       <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ekson-blue shrink-0">
-                        {ind.useCases.length} Case Studies
+                        {ind.useCases.length} Use Cases
                       </span>
                     </div>
                     <p className="text-sm text-ekson-muted leading-relaxed mt-3">{ind.tagline}</p>

@@ -38,7 +38,7 @@ const READINESS_ITEMS = [
   {
     icon: Cpu,
     title: 'Hardware-Agnostic Delivery',
-    desc: 'Works across standard web browsers, mobile/tablet, Meta Quest, PICO, PC-VR, and motion decks.'
+    desc: 'Works across standard web browsers, mobile devices, tablets, Meta Quest, PICO, PC VR, and motion simulators.'
   },
   {
     icon: Wrench,
@@ -51,23 +51,23 @@ const FIELD_PROOF = [
   {
     icon: Globe2,
     title: 'Official Delegation Visits',
-    desc: 'Read documented visits with universities, institutions, and enterprise partners reviewing EKSON systems.',
+    desc: 'Read documented visits with universities, institutions, and enterprise partners reviewing EKSON solutions.',
     to: '/blog',
     cta: 'Read Visit Reports'
   },
   {
     icon: CalendarDays,
     title: 'Live Expos & Activations',
-    desc: 'Browse multi-photo galleries from AccessAbilities Expo Dubai, ATM Dubai, Cairo University, and more.',
+    desc: 'Browse photo galleries from Cairo University, Malvern College Egypt, Insomnia Egypt, and more.',
     to: '/events',
     cta: 'Explore Event Galleries'
   },
   {
     icon: BookOpen,
-    title: '16 Applied Case Studies',
-    desc: 'Inspect structured Problem / Challenge / Solution breakdowns across Oil & Gas, Healthcare, Construction, and Education.',
+    title: '16 Use Cases',
+    desc: 'Inspect structured Problem, Challenge, and Solution breakdowns across Oil & Gas, Healthcare, Construction, and Education.',
     to: '/industries',
-    cta: 'View Case Studies'
+    cta: 'View Use Cases'
   }
 ];
 
@@ -114,15 +114,15 @@ export default function EnterpriseReadiness() {
                 See Our Work in the Field
               </h3>
               <p className="text-sm text-white/75 max-w-xl">
-                Explore real event deployments, documented delegation visits, and sector case
-                studies, or request a live walkthrough tailored to your workflow.
+                Explore real event deployments, documented delegation visits, and sector use cases,
+                or request a live walkthrough tailored to your workflow.
               </p>
             </div>
             <Link
-              to="/contact?subject=Pilot%20Walkthrough%20Request"
+              to="/contact?subject=Demo%20Request"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ekson-cyan hover:text-white transition-colors shrink-0"
             >
-              Request a Live Demo
+              Book a Demo
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

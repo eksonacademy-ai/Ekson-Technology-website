@@ -6,7 +6,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Headset,
+  RectangleGoggles,
   Gauge,
   LayoutDashboard,
   Droplets,
@@ -23,7 +23,7 @@ import { SERVICES, INDUSTRIES, SOLUTIONS } from '../data/eksonData';
 import { asset } from '../utils/asset';
 
 const SERVICE_ICONS = {
-  'custom-vr': Headset,
+  'custom-vr': RectangleGoggles,
   'motion-simulators': Gauge,
   'training-platform': LayoutDashboard
 };
@@ -391,7 +391,7 @@ export default function Navbar() {
                   to="/solutions"
                   className="text-xs font-bold uppercase tracking-widest text-ekson-blue block mb-2"
                 >
-                  Customized Solutions
+                  Solutions
                 </Link>
                 <div className="grid grid-cols-2 gap-1.5">
                   {SOLUTIONS.map((sol) => {

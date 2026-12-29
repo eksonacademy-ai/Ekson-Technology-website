@@ -30,7 +30,7 @@ export default function IndustryDetailPage() {
   const HeroIcon = INDUSTRY_ICONS[industry.slug] || HardHat;
 
   useEffect(() => {
-    document.title = `${industry.title} | Industries | EKSON Technology`;
+    document.title = `${industry.title} | EKSON Technology`;
   }, [industry.title]);
 
   return (
@@ -44,7 +44,7 @@ export default function IndustryDetailPage() {
               </Link>
               <span>/</span>
               <Link to="/industries" className="hover:text-white transition-colors">
-                Industries
+                Use Cases
               </Link>
               <span>/</span>
               <span className="text-white">{industry.shortTitle}</span>
@@ -183,7 +183,7 @@ export default function IndustryDetailPage() {
                 to={`/contact?subject=${encodeURIComponent(industry.title + ' Use Case Demo')}`}
                 className="group inline-flex items-center gap-2 bg-ekson-navy text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-ekson-blue transition-colors shrink-0"
               >
-                Request Industry Demo
+                Book a Demo
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </MagneticButton>

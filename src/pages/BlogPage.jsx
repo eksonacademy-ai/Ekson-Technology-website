@@ -43,7 +43,7 @@ export default function BlogPage() {
                 <BookOpen className="w-6 h-6 stroke-[1.8]" />
               </span>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy">
-                Insights, Official Visits &amp; Guides
+                Blog &amp; Insights
               </h1>
             </motion.div>
             <motion.p
@@ -53,7 +53,7 @@ export default function BlogPage() {
               className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed"
             >
               Field notes from international delegation visits alongside engineering guides on VR
-              safety, motion platforms, and enterprise readiness.
+              safety, motion simulators, and enterprise readiness.
             </motion.p>
           </div>
         </section>

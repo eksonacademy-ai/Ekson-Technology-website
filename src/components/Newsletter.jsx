@@ -6,7 +6,7 @@ import { Reveal } from './MotionPrimitives';
 import MagneticButton from './MagneticButton';
 import { FORMS_CONFIG } from '../data/eksonData';
 
-const TOPICS = ['All Updates', 'VR & Simulators', 'Events & Visits', 'Customized Solutions'];
+const TOPICS = ['All Updates', 'VR & Simulators', 'Events & Visits', 'Solutions'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const STORAGE_KEY = 'ekson_newsletter_subscribers';
 
@@ -60,11 +60,7 @@ export default function Newsletter() {
         const body = encodeURIComponent(`Please add ${cleaned} to EKSON News (${topic}).`);
         const url = `mailto:info@eksontech.com?subject=${subject}&body=${body}`;
         setMailtoUrl(url);
-        toast.success(
-          exists
-            ? 'Already saved in this browser. Confirm by email below.'
-            : 'Saved! Click Email to Confirm to send to info@eksontech.com.'
-        );
+        toast.success('Almost done. Send the confirmation email to complete your subscription.');
         if (!exists) setEmail('');
       }
     } catch (err) {

@@ -30,7 +30,7 @@ export default function SimulatorConfigurator() {
               <Gauge className="w-5 h-5 stroke-[1.8]" />
             </span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight">
-              Engineered Electric Motion Platforms
+              Engineered Electric Motion Simulators
             </h2>
           </div>
           <p className="text-sm text-ekson-muted max-w-md leading-relaxed">

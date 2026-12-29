@@ -51,11 +51,11 @@ export default function App() {
   // Update document title on route change
   useEffect(() => {
     const titles = {
-      '/': 'EKSON Technology | Custom VR, Motion Simulators & Training Platform',
+      '/': 'EKSON Technology | Custom XR & VR, Motion Simulators & Digital Learning Platforms',
       '/about': 'About Us | EKSON Technology',
-      '/services': 'Services & Motion Simulators | EKSON Technology',
-      '/industries': 'Industries & Use Cases | EKSON Technology',
-      '/solutions': 'Customized Solutions | EKSON Technology',
+      '/services': 'Services | EKSON Technology',
+      '/industries': 'Use Cases | EKSON Technology',
+      '/solutions': 'Solutions | EKSON Technology',
       '/events': 'Events & Live Activations | EKSON Technology',
       '/blog': 'Blog & Insights | EKSON Technology',
       '/contact': 'Contact Us | EKSON Technology'

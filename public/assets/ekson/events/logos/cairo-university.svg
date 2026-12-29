@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="Cairo University">
+  <rect width="360" height="180" fill="#FFFFFF"/>
+  <g transform="translate(180,68)">
+    <circle r="38" fill="#183B48"/>
+    <circle r="32" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+    <path d="M-16 14 H16 V4 C16-10 8-18 0-24 C-8-18 -16-10 -16 4 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="-22" y1="14" x2="22" y2="14" stroke="#D4AF37" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="4" fill="#D4AF37"/>
+  </g>
+  <text x="180" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#183B48" letter-spacing="2">CAIRO UNIVERSITY</text>
+  <text x="180" y="156" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#64748B" letter-spacing="2.8">EST. 1908 · EGYPT</text>
+</svg>

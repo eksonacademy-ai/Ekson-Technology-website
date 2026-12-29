@@ -22,14 +22,14 @@ export default function IndustriesPage() {
               Home
             </Link>
             <span>/</span>
-            <span className="text-ekson-navy">Industries</span>
+            <span className="text-ekson-navy">Use Cases</span>
           </div>
           <Reveal>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.028em] text-ekson-navy mb-4">
-              Industries &amp; Applied Case Studies
+              Use Cases by Industry
             </h1>
             <p className="text-base md:text-lg text-ekson-muted max-w-2xl leading-relaxed">
-              Structured Problem, Challenge, and Solution case studies across oil &amp; gas,
+              Structured Problem, Challenge, and Solution use cases across oil &amp; gas,
               healthcare, construction, and technical education, backed by dedicated simulation labs.
             </p>
           </Reveal>
@@ -60,7 +60,7 @@ export default function IndustriesPage() {
                         </h2>
                       </div>
                       <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ekson-blue shrink-0">
-                        {ind.useCases.length} Case Studies
+                        {ind.useCases.length} Use Cases
                       </span>
                     </div>
                     <p className="text-sm text-ekson-muted leading-relaxed mt-3 mb-4 flex-1">

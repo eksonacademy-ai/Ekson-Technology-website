@@ -12,12 +12,11 @@ import {
   Flag,
   Gauge,
   Globe2,
-  Headset,
+  RectangleGoggles,
   LayoutDashboard,
   Lightbulb,
   Mail,
   MapPin,
-  Phone,
   Rocket,
   ShieldCheck,
   PanelsTopLeft,
@@ -38,7 +37,7 @@ import { CLIENTS, COLLABORATORS } from '../data/eksonData';
 
 const STATS = [
   { icon: Users, target: 25, suffix: '+', label: 'Enterprise Clients' },
-  { icon: CheckCircle2, target: 250, suffix: '+', label: 'Trainings Delivered' },
+  { icon: CheckCircle2, target: 250, suffix: '+', label: 'Training Programs Delivered' },
   { icon: Clock, target: 100, suffix: 'k+', label: 'Engineering Hours' },
   { icon: Calendar, target: 2018, suffix: '', label: 'Founded in Cairo' }
 ];
@@ -48,19 +47,19 @@ const TIMELINE = [
     year: '2018',
     icon: Flag,
     title: 'Founded Under Almotahida Group',
-    desc: 'Established in Mokattam, Cairo as the dedicated technology arm focused on interactive learning and 3D simulation.'
+    desc: 'Established in Cairo as the dedicated technology arm focused on interactive learning and 3D simulation.'
   },
   {
     year: '2020',
-    icon: Headset,
+    icon: RectangleGoggles,
     title: 'Enterprise XR & Medical Expansion',
-    desc: 'Scaled custom VR, AR, and MR training across university labs, healthcare suites, and industrial safety workflows.'
+    desc: 'Expanded custom VR, AR, and MR training to university labs, healthcare suites, and industrial safety workflows.'
   },
   {
     year: '2022',
     icon: Gauge,
     title: 'Motion Hardware & Accessibility R&D',
-    desc: 'Introduced electric 2DOF and 3DOF motion platforms alongside inclusive simulation and AI Sign Avatar initiatives.'
+    desc: 'Introduced electric 2DOF and 3DOF motion simulators alongside inclusive simulation and AI Sign Avatar initiatives.'
   },
   {
     year: '2024',
@@ -72,7 +71,7 @@ const TIMELINE = [
     year: '2026',
     icon: Rocket,
     title: 'Extreme-Risk & Integrated Simulation',
-    desc: 'Delivering unified VR environments, electric motion systems, and assessment platforms for critical industries worldwide.'
+    desc: 'Now delivering unified VR environments, electric motion simulators, and assessment platforms for critical industries worldwide.'
   }
 ];
 
@@ -80,7 +79,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Safety Without Compromise',
-    desc: 'Every high-risk procedure is rehearsed where mistakes teach instead of harm.'
+    desc: 'Every high-risk procedure is rehearsed where mistakes teach rather than cause harm.'
   },
   {
     icon: Lightbulb,
@@ -95,15 +94,15 @@ const VALUES = [
   {
     icon: Award,
     title: 'Built Under One Roof',
-    desc: 'Strategy, 3D modeling, simulation code, hardware commissioning, and LMS analytics live with one engineering team.'
+    desc: 'Strategy, 3D modeling, simulation code, hardware commissioning, and LMS analytics are all handled by one engineering team.'
   }
 ];
 
 const IN_HOUSE = [
-  { icon: Headset, title: 'Custom XR & VR Studio', desc: '1:1 CAD/BIM twins, interactive SOP physics, and WebXR delivery.', to: '/services/custom-vr' },
+  { icon: RectangleGoggles, title: 'Custom XR & VR Studio', desc: '1:1 CAD/BIM twins, interactive SOP physics, and WebXR delivery.', to: '/services/custom-vr' },
   { icon: Gauge, title: 'Motion Systems Engineering', desc: 'All-electric 2DOF, 3DOF tripod, cockpit, and crew platforms.', to: '/services/motion-simulators' },
-  { icon: LayoutDashboard, title: 'Digital Platforms & Analytics', desc: 'Unified web/VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
-  { icon: PanelsTopLeft, title: 'Vertical Brand Solutions', desc: 'Ready-made vertical platforms customized to launch quickly.', to: '/solutions' }
+  { icon: LayoutDashboard, title: 'Digital Learning Platforms', desc: 'Unified web/VR content hub, digital checklists, and readiness tracking.', to: '/services/training-platform' },
+  { icon: PanelsTopLeft, title: 'Solutions', desc: 'Ready-made specialized platforms tailored to launch quickly.', to: '/solutions' }
 ];
 
 export default function AboutPage() {
@@ -143,7 +142,7 @@ export default function AboutPage() {
               className="text-base md:text-lg text-white/80 leading-relaxed max-w-xl mb-9"
             >
               EKSON Technology is the technology arm of Almotahida Group. Founded in Cairo in 2018,
-              we design and build custom VR simulations, electric motion platforms, and unified
+              we design and build custom VR simulations, electric motion simulators, and unified
               training software for organizations across MENA and the United States.
             </motion.p>
             <motion.div
@@ -165,7 +164,7 @@ export default function AboutPage() {
                 to="/contact"
                 className="inline-flex items-center gap-2 border border-white/40 text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-ekson-navy transition-colors"
               >
-                Meet Our Team
+                Contact Our Team
               </Link>
             </motion.div>
           </div>
@@ -218,12 +217,12 @@ export default function AboutPage() {
               One Multidisciplinary Team, From Concept to Commissioning
             </h2>
             <p className="text-base text-ekson-muted leading-relaxed mb-5">
-              Training field and technical operators should never depend on scattered subcontractors. Inside
+              Operator training should never depend on scattered subcontractors. At
               EKSON, software engineers, 3D environment artists, instructional designers, AI
               specialists, and electro-mechanical technicians work side by side.
             </p>
             <p className="text-base text-ekson-muted leading-relaxed mb-8">
-              Whether recreating a 400kV transmission tower, a surgical operating room, or a
+              Whether recreating a 400 kV transmission tower, a surgical operating room, or a
               four-seat motion simulation theater, we build reliable systems engineered for daily
               multi-shift use.
             </p>
@@ -234,7 +233,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center gap-3 text-sm font-semibold text-ekson-navy">
                 <MapPin className="w-4 h-4 text-ekson-blue shrink-0" />
-                <span>Mokattam, Cairo &amp; US Operations</span>
+                <span>Cairo &amp; US Operations</span>
               </div>
             </div>
           </Reveal>
@@ -291,8 +290,8 @@ export default function AboutPage() {
                 </div>
                 <h2 className="text-2xl font-bold mb-3">Our Vision</h2>
                 <p className="text-base text-white/85 leading-relaxed">
-                  To change how people learn, practice, and perform by making digital and immersive
-                  technology clear, accessible, and practical.
+                  To be a leading technology partner in immersive learning, transforming how people
+                  learn, train, and perform through accessible and practical innovation.
                 </p>
               </div>
             </HoverCard>
@@ -303,8 +302,9 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
               <p className="text-base text-white/90 leading-relaxed">
-                To build reliable digital platforms and simulations that turn complex procedures
-                into repeatable field readiness.
+                To design and deliver reliable digital platforms, immersive simulations, and
+                motion systems that help organizations build safer, more capable, and job-ready
+                teams.
               </p>
             </HoverCard>
           </div>
@@ -401,11 +401,8 @@ export default function AboutPage() {
               <a href="mailto:info@eksontech.com" className="inline-flex items-center gap-2 hover:text-ekson-blue transition-colors">
                 <Mail className="w-4 h-4 text-ekson-blue" /> info@eksontech.com
               </a>
-              <a href="tel:+201015614440" className="inline-flex items-center gap-2 hover:text-ekson-blue transition-colors">
-                <Phone className="w-4 h-4 text-ekson-blue" /> +20 101 561 4440
-              </a>
               <span className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-ekson-blue" /> Mokattam, Cairo, Egypt
+                <MapPin className="w-4 h-4 text-ekson-blue" /> Cairo, Egypt
               </span>
             </div>
           </Reveal>
