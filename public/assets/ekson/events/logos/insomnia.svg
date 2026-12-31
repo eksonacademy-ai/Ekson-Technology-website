@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="Insomnia Egypt">
-  <rect width="360" height="180" fill="#0B1320"/>
-  <g transform="translate(180,82)">
-    <path d="M-112 -22 L-92 -22 L-100 18 L-120 18 Z" fill="#31B0D7"/>
-    <text x="8" y="12" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" letter-spacing="4">INSOMNIA</text>
-    <text x="8" y="38" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#31B0D7" letter-spacing="7">EGYPT GAMING FESTIVAL</text>
-  </g>
-</svg>

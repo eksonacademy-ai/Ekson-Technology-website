@@ -36,7 +36,7 @@ const INDUSTRY_ICONS = {
 };
 
 const SOLUTION_ICONS = {
-  careerx: Briefcase,
+  'ekson-hub': Briefcase,
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,

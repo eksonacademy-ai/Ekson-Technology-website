@@ -16,23 +16,23 @@ export const CLIENTS = [
 
 export const SOLUTIONS = [
   {
-    slug: 'careerx',
-    name: 'CareerX',
+    slug: 'ekson-hub',
+    name: 'EKSON Hub',
     shortDesc: 'AI Career & CTE VR Platform',
     category: 'Career & Technical Education (CTE)',
     tagline: 'Explore careers. Build real-world skills.',
-    logo: './assets/ekson/brands/careerx-logo.png',
-    image: './assets/ekson/brands/careerx-showcase.jpg',
+    logo: './assets/ekson/brands/ekson-hub-logo.svg',
+    image: './assets/ekson/brands/ekson-hub-showcase.jpg',
     shortParagraph:
-      'CareerX is EKSON’s AI-powered career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized AI career coaching into one environment for schools, universities, and educators.',
+      'EKSON Hub is EKSON’s AI-powered career development and technical education platform that brings immersive VR/WebXR career exploration, hands-on simulation across 50+ modules and 17 career clusters, and 24/7 personalized AI career coaching into one environment for schools, universities, and educators.',
     highlights: [
       '50+ interactive CTE simulation modules spanning 17 industry career clusters',
       '24/7 AI career coach informed by psychometric and skill-readiness data',
       'Live educator monitoring on VR headsets or zero-install WebXR browsers',
       'Designed with data privacy and education security practices in mind'
     ],
-    websiteUrl: 'https://uni.careerx.me',
-    websiteLabel: 'Visit CareerX Website'
+    websiteUrl: '/contact?subject=EKSON%20Hub%20Solution',
+    websiteLabel: 'Inquire About EKSON Hub'
   },
   {
     slug: 'xabilitys',
@@ -205,7 +205,7 @@ export const EVENTS = [
     id: 'heliopolis-sporting-club',
     title: 'Heliopolis Sporting Club',
     category: 'Interactive Community Experience',
-    logo: './assets/ekson/events/logos/heliopolis.svg',
+    logo: './assets/ekson/events/logos/heliopolis.png',
     summary:
       'We created engaging entertainment and simulation experiences for families and club members through live interactive VR and motion simulator activations.',
     details:
@@ -221,7 +221,7 @@ export const EVENTS = [
     id: 'malvern-college',
     title: 'Malvern College Egypt',
     category: 'Educational Technology Event',
-    logo: './assets/ekson/events/logos/malvern.svg',
+    logo: './assets/ekson/events/logos/malvern.png',
     summary:
       'We showcased next-generation educational technology and STEM simulation solutions that enhanced student engagement through interactive VR and motion experiences.',
     details:
@@ -236,7 +236,7 @@ export const EVENTS = [
     id: 'cairo-university',
     title: 'Cairo University',
     category: 'Academic & Innovation Showcase',
-    logo: './assets/ekson/events/logos/cairo-university.svg',
+    logo: './assets/ekson/events/logos/cairo-university.png',
     summary:
       'We presented immersive XR technologies, engineering simulations, and interactive platforms that inspired students, faculty, and academic researchers.',
     details:
@@ -251,7 +251,7 @@ export const EVENTS = [
     id: 'premium-real-estate-expo',
     title: 'Premium Real Estate Expo',
     category: 'Interactive Real Estate Experience',
-    logo: './assets/ekson/events/logos/real-estate-expo.svg',
+    logo: './assets/ekson/events/logos/real-estate-expo.png',
     summary:
       'We demonstrated architectural developments through immersive 360° VR tours and interactive 3D simulations powered by EKSON Spaces.',
     details:
@@ -267,7 +267,7 @@ export const EVENTS = [
     id: 'insomnia-egypt',
     title: 'Insomnia Egypt',
     category: 'Immersive Entertainment Activation',
-    logo: './assets/ekson/events/logos/insomnia.svg',
+    logo: './assets/ekson/events/logos/insomnia.png',
     summary:
       'We delivered high-throughput VR gaming and motion simulation attractions that engaged thousands of visitors at Egypt’s flagship gaming festival.',
     details:

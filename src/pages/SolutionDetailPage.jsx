@@ -20,7 +20,7 @@ import { SOLUTIONS } from '../data/eksonData';
 import { setPageSeo } from '../utils/seo';
 
 const SOLUTION_ICONS = {
-  careerx: Briefcase,
+  'ekson-hub': Briefcase,
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,

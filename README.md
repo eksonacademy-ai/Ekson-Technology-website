@@ -39,7 +39,7 @@ Static multi-page corporate website for **EKSON Technology** (technology arm of 
 | `#/industries` | Industries directory showcasing four core sectors and use-case counts |
 | `#/industries/:slug` | Dedicated industry pages with unique imagery & structured Problem / Challenge / Solution case studies (`oil-gas`, `healthcare`, `construction`, `education`) |
 | `#/solutions` | Customized Solutions directory |
-| `#/solutions/:brand` | One-page brand definitions for `careerx`, `xabilitys`, `spaces`, `guidesift`, `kubix` |
+| `#/solutions/:brand` | One-page brand definitions for `ekson-hub`, `xabilitys`, `spaces`, `guidesift`, `kubix` |
 | `#/events` | Events & Live Activations with multi-photo gallery modal |
 | `#/blog` | Official delegation visits & Industry Guides with filters and reader modal |
 | `#/contact` | Contact details, inquiry form, and newsletter signup |

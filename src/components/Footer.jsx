@@ -20,7 +20,7 @@ export default function Footer() {
             <div className="w-10 h-[1px] bg-ekson-cyan mb-5" aria-hidden="true" />
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               Technology arm of Almotahida Group. Building digital learning platforms, AI workflows,
-              custom XR &amp; VR simulations, and electric motion simulators across MENA and the United States.
+              custom XR &amp; VR simulations, and electric motion simulators across the MENA region.
             </p>
           </div>
 

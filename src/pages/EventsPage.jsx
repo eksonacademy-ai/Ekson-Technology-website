@@ -62,9 +62,7 @@ export default function EventsPage() {
                     type="button"
                     onClick={() => setSelectedEvent(ev)}
                     aria-label={`Open photo gallery for ${ev.title}`}
-                    className={`relative w-full aspect-[16/10] border border-ekson-border overflow-hidden mb-5 flex items-center justify-center p-5 cursor-pointer group-hover:border-ekson-blue transition-colors ${
-                      ev.id === 'insomnia-egypt' ? 'bg-[#0B1320]' : 'bg-white'
-                    }`}
+                    className="relative w-full aspect-[16/10] bg-white border border-ekson-border overflow-hidden mb-5 flex items-center justify-center p-4 cursor-pointer group-hover:border-ekson-blue transition-colors" 
                   >
                     <img
                       src={ev.logo}

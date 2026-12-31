@@ -298,7 +298,7 @@ export default function HomePage() {
             <Reveal delay={0.1} className="lg:col-span-5">
               <p className="text-base text-ekson-muted leading-relaxed">
                 Since 2018, our software engineers, 3D artists, instructional designers, and motion
-                hardware specialists have delivered simulation systems across MENA and the US.
+                hardware specialists have delivered simulation systems across the MENA region.
               </p>
             </Reveal>
           </div>

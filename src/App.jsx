@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -58,7 +58,7 @@ export default function App() {
       },
       '/about': {
         title: 'About Us | EKSON Technology',
-        description: 'Founded in Cairo in 2018 under Almotahida Group, EKSON Technology builds VR simulations, electric motion simulators, and learning platforms for MENA and the US.'
+        description: 'Founded in Cairo in 2018 under Almotahida Group, EKSON Technology builds VR simulations, electric motion simulators, and learning platforms across the MENA region.'
       },
       '/services': {
         title: 'Services | EKSON Technology',
@@ -70,7 +70,7 @@ export default function App() {
       },
       '/solutions': {
         title: 'Solutions | EKSON Technology',
-        description: 'Discover EKSON specialized solutions: CareerX, Xabilitys, EKSON Spaces, GuideSift, and Kubix for education, accessibility, real estate, SOPs, and events.'
+        description: 'Discover EKSON specialized solutions: EKSON Hub, Xabilitys, EKSON Spaces, GuideSift, and Kubix for education, accessibility, real estate, SOPs, and events.'
       },
       '/events': {
         title: 'Events & Live Activations | EKSON Technology',
@@ -127,6 +127,7 @@ export default function App() {
             <Route path="/industries" element={<IndustriesPage />} />
             <Route path="/industries/:slug" element={<IndustryDetailPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
+            <Route path="/solutions/careerx" element={<Navigate to="/solutions/ekson-hub" replace />} />
             <Route path="/solutions/:brand" element={<SolutionDetailPage />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/blog" element={<BlogPage />} />

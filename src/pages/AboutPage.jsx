@@ -64,8 +64,8 @@ const TIMELINE = [
   {
     year: '2024',
     icon: Globe2,
-    title: 'Specialized Product Ecosystem & US Reach',
-    desc: 'Expanded vertical platforms (CareerX, Xabilitys, EKSON Spaces, GuideSift, and Kubix) across MENA and the United States.'
+    title: 'Specialized Product Ecosystem & MENA Growth',
+    desc: 'Expanded specialized solutions (EKSON Hub, Xabilitys, EKSON Spaces, GuideSift, and Kubix) across the MENA region.'
   },
   {
     year: '2026',
@@ -143,7 +143,7 @@ export default function AboutPage() {
             >
               EKSON Technology is the technology arm of Almotahida Group. Founded in Cairo in 2018,
               we design and build custom VR simulations, electric motion simulators, and unified
-              training software for organizations across MENA and the United States.
+              training software for organizations across the MENA region.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -233,7 +233,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-center gap-3 text-sm font-semibold text-ekson-navy">
                 <MapPin className="w-4 h-4 text-ekson-blue shrink-0" />
-                <span>Cairo &amp; US Operations</span>
+                <span>Cairo, Egypt · MENA Operations</span>
               </div>
             </div>
           </Reveal>

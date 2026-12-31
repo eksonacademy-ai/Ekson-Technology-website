@@ -16,7 +16,7 @@ import Newsletter from '../components/Newsletter';
 import { SOLUTIONS } from '../data/eksonData';
 
 const SOLUTION_ICONS = {
-  careerx: Briefcase,
+  'ekson-hub': Briefcase,
   xabilitys: Accessibility,
   spaces: Building2,
   guidesift: BookOpenCheck,

@@ -40,7 +40,7 @@ const FAQS = [
     id: 'ready-vs-custom',
     category: 'immersive',
     q: 'Should we choose one of your ready-made solutions or custom development?',
-    a: 'If your goal matches one of our existing products (CareerX for career exploration, Xabilitys for inclusive XR and sign language AI, EKSON Spaces for 1:1 property WebXR/VR, GuideSift for guided SOPs, or Kubix for interactive events), we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
+    a: 'If your goal matches one of our existing products (EKSON Hub for career exploration, Xabilitys for inclusive XR and sign language AI, EKSON Spaces for 1:1 property WebXR/VR, GuideSift for guided SOPs, or Kubix for interactive events), we can customize and launch it faster. For unique procedures, proprietary equipment, or specialized workflows, our studio builds custom software and 3D twins from scratch.'
   },
   {
     id: 'simulator-space',
