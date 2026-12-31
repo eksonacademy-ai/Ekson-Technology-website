@@ -17,6 +17,7 @@ import { Reveal, ImageReveal } from '../components/MotionPrimitives';
 import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { SOLUTIONS } from '../data/eksonData';
+import { setPageSeo } from '../utils/seo';
 
 const SOLUTION_ICONS = {
   careerx: Briefcase,
@@ -33,8 +34,11 @@ export default function SolutionDetailPage() {
   const Icon = SOLUTION_ICONS[brand.slug] || PanelsTopLeft;
 
   useEffect(() => {
-    document.title = `${brand.name} | EKSON Technology`;
-  }, [brand.name]);
+    setPageSeo({
+      title: `${brand.name} | EKSON Technology`,
+      description: `${brand.tagline} ${brand.shortParagraph}`
+    });
+  }, [brand.name, brand.tagline, brand.shortParagraph]);
 
   return (
     <PageTransition key={brand.slug}>

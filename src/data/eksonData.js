@@ -253,7 +253,7 @@ export const EVENTS = [
     category: 'Interactive Real Estate Experience',
     logo: './assets/ekson/events/logos/real-estate-expo.svg',
     summary:
-      'Visitors explored architectural developments through immersive 360° VR tours and interactive 3D simulations powered by EKSON Spaces.',
+      'We demonstrated architectural developments through immersive 360° VR tours and interactive 3D simulations powered by EKSON Spaces.',
     details:
       'Demonstrating EKSON Spaces on the exhibition floor, prospective property buyers walked through furnished apartments and villas at true 1:1 scale before construction completion, with simultaneous browser-ready 360° walkthroughs for remote investors.',
     coverImage: './assets/ekson/events/realestate-1.jpg',
@@ -467,7 +467,7 @@ export const BLOG_POSTS = [
     tags: ['Training Management Platform', 'VR LMS', 'Complex Training'],
     sections: [
       {
-        heading: 'Eliminating Multi-Month Onboarding & Multi-Tool Fragmentation',
+        heading: 'Shortening Long Onboarding and Consolidating Fragmented Tools',
         paragraphs: [
           'Complex industrial and clinical programs often stretch across months because trainees must wait for physical equipment availability, live instructors, and separate assessment spreadsheets.',
           'EKSON’s Training Management Platform unifies 360° VR video libraries, interactive 3D modules, reference PDFs, trainer-led live sessions, and trainee competency dashboards inside one browser-accessible system.'
@@ -820,7 +820,7 @@ export const INDUSTRIES = [
         title: 'Medical Device & Protocol Onboarding',
         tag: 'Digital Learning Platforms',
         image: './assets/ekson/industries/health-device-vr.jpg',
-        alt: 'Clinical biomedical engineer in VR headset practicing calibration on a medical imaging console',
+        alt: 'Clinician wearing a VR headset beside an MRI suite while a physician reviews a tablet checklist',
         problem:
           'Rolling out updated imaging or life-support devices across hospital wings leaves staff relying on brief vendor demonstrations that fade quickly.',
         challenge:
@@ -864,13 +864,13 @@ export const INDUSTRIES = [
         title: 'Working at Height & Harness Compliance',
         tag: 'Custom XR & VR',
         image: './assets/ekson/industries/const-height-vr.jpg',
-        alt: 'Construction technician wearing fall-arrest harness and VR headset inspecting scaffolding tie-offs',
+        alt: 'Construction worker wearing a fall-arrest harness and VR headset on an indoor steel safety platform with supervisor',
         problem:
           'Falls from scaffolding and steel decks remain the leading cause of severe injuries and fatalities across infrastructure and commercial builds.',
         challenge:
           'Classroom slide briefings fail to trigger authentic height perception or catch habitual shortcuts like improper lanyard anchoring.',
         solution:
-          'VR scaffolding and high-rise steel scenarios paired with physical harness checks force trainees to inspect tie-off points and lock carabiners correctly under instructor tracking.',
+          'VR scaffolding and high-rise steel scenarios paired with supervised physical harness checks train crews to inspect tie-off points and lock carabiners correctly under instructor tracking.',
         outcome: 'Reinforces instinct-level fall-protection compliance from day one on site.'
       },
       {
@@ -890,7 +890,7 @@ export const INDUSTRIES = [
         title: 'Pre-Construction BIM Hazard Walkthroughs',
         tag: 'Custom XR & VR',
         image: './assets/ekson/services/complex-lab.jpg',
-        alt: 'Safety supervisors reviewing multi-user VR jobsite hazard simulations together',
+        alt: 'Safety supervisors monitoring multi-user VR jobsite hazard simulations from a control desk',
         problem:
           'Spatial clashes, cramped maintenance shafts, and unsafe egress routes often go unnoticed in flat 2D blueprints until concrete is already poured.',
         challenge:

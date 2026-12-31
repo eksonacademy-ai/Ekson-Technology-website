@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eksonacademy-ai.github.io/Ekson-Technology-website/sitemap.xml

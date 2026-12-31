@@ -18,6 +18,7 @@ import SolutionDetailPage from './pages/SolutionDetailPage';
 import EventsPage from './pages/EventsPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
+import { setPageSeo } from './utils/seo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,20 +49,44 @@ export default function App() {
     };
   }, []);
 
-  // Update document title on route change
+  // Update document title and meta tags on route change
   useEffect(() => {
-    const titles = {
-      '/': 'EKSON Technology | Custom XR & VR, Motion Simulators & Digital Learning Platforms',
-      '/about': 'About Us | EKSON Technology',
-      '/services': 'Services | EKSON Technology',
-      '/industries': 'Use Cases | EKSON Technology',
-      '/solutions': 'Solutions | EKSON Technology',
-      '/events': 'Events & Live Activations | EKSON Technology',
-      '/blog': 'Blog & Insights | EKSON Technology',
-      '/contact': 'Contact Us | EKSON Technology'
+    const routeMeta = {
+      '/': {
+        title: 'EKSON Technology | XR Training, Simulators & Learning Platforms',
+        description: 'Custom XR & VR training, electric 2DOF/3DOF motion simulators, and bilingual EN/AR Digital Learning Platforms engineered in-house by EKSON Technology.'
+      },
+      '/about': {
+        title: 'About Us | EKSON Technology',
+        description: 'Founded in Cairo in 2018 under Almotahida Group, EKSON Technology builds VR simulations, electric motion simulators, and learning platforms for MENA and the US.'
+      },
+      '/services': {
+        title: 'Services | EKSON Technology',
+        description: 'Explore EKSON Technology services: Digital Learning Platforms, Custom XR & VR development, and all-electric 2DOF, 3DOF, cockpit, and multi-seat motion simulators.'
+      },
+      '/industries': {
+        title: 'Use Cases | EKSON Technology',
+        description: 'Structured Problem, Challenge, and Solution use cases across Oil & Gas, Healthcare, Construction & Infrastructure, and Education & Technical Training.'
+      },
+      '/solutions': {
+        title: 'Solutions | EKSON Technology',
+        description: 'Discover EKSON specialized solutions: CareerX, Xabilitys, EKSON Spaces, GuideSift, and Kubix for education, accessibility, real estate, SOPs, and events.'
+      },
+      '/events': {
+        title: 'Events & Live Activations | EKSON Technology',
+        description: 'Browse photo galleries from EKSON Technology showcases at Cairo University, Malvern College Egypt, Heliopolis Sporting Club, Insomnia Egypt, and expos.'
+      },
+      '/blog': {
+        title: 'Blog & Insights | EKSON Technology',
+        description: 'Read official delegation visit reports and engineering guides on VR safety training, 2DOF vs. 3DOF motion simulators, LMS platforms, and inclusive XR.'
+      },
+      '/contact': {
+        title: 'Contact Us | EKSON Technology',
+        description: 'Book a 30-minute demo with EKSON Technology at info@eksontech.com to scope custom XR & VR training, electric motion simulators, or Digital Learning Platforms.'
+      }
     };
-    if (titles[location.pathname]) {
-      document.title = titles[location.pathname];
+    if (routeMeta[location.pathname]) {
+      setPageSeo(routeMeta[location.pathname]);
     }
   }, [location.pathname]);
 

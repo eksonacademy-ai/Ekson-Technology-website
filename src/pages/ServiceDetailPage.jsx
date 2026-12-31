@@ -27,6 +27,7 @@ import FirefightingSlider from '../components/FirefightingSlider';
 import Newsletter from '../components/Newsletter';
 import { HoverCard, ImageReveal, Reveal } from '../components/MotionPrimitives';
 import { SERVICES, INDUSTRIES, EXTREME_RISK_SCENARIOS } from '../data/eksonData';
+import { setPageSeo } from '../utils/seo';
 
 const SERVICE_ICONS = {
   'custom-vr': RectangleGoggles,
@@ -56,8 +57,11 @@ export default function ServiceDetailPage() {
   const HeroIcon = SERVICE_ICONS[service.slug] || RectangleGoggles;
 
   useEffect(() => {
-    document.title = `${service.title} | EKSON Technology`;
-  }, [service.title]);
+    setPageSeo({
+      title: `${service.title} | EKSON Technology`,
+      description: `${service.tagline} ${service.overview}`
+    });
+  }, [service.title, service.tagline, service.overview]);
 
   const related = INDUSTRIES.filter((i) => service.relatedIndustries.includes(i.slug));
 

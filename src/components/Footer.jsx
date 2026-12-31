@@ -25,9 +25,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
               Company &amp; Services
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-white/78">
               <li>
                 <Link to="/about" className="hover:text-ekson-cyan transition-colors">
@@ -68,9 +68,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
               Use Cases
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-white/78">
               {INDUSTRIES.map((ind) => (
                 <li key={ind.slug}>
@@ -86,9 +86,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ekson-cyan mb-4">
               Connect
-            </h4>
+            </p>
             <ul className="space-y-3 text-sm text-white/78">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-ekson-cyan shrink-0" />

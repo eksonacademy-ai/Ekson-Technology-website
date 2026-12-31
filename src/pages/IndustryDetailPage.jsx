@@ -16,6 +16,7 @@ import MagneticButton from '../components/MagneticButton';
 import Newsletter from '../components/Newsletter';
 import { ImageReveal, Reveal } from '../components/MotionPrimitives';
 import { INDUSTRIES } from '../data/eksonData';
+import { setPageSeo } from '../utils/seo';
 
 const INDUSTRY_ICONS = {
   'oil-gas': Droplets,
@@ -30,8 +31,11 @@ export default function IndustryDetailPage() {
   const HeroIcon = INDUSTRY_ICONS[industry.slug] || HardHat;
 
   useEffect(() => {
-    document.title = `${industry.title} | EKSON Technology`;
-  }, [industry.title]);
+    setPageSeo({
+      title: `${industry.title} Use Cases | EKSON Technology`,
+      description: `${industry.tagline} Structured Problem, Challenge, and Solution use cases from EKSON Technology.`
+    });
+  }, [industry.title, industry.tagline]);
 
   return (
     <PageTransition key={industry.slug}>

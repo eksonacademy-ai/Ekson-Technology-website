@@ -105,7 +105,7 @@ const CORE_SERVICES = [
     icon: RectangleGoggles,
     title: 'Custom XR & VR Development',
     desc: 'Custom VR, AR, and MR simulations replicating high-voltage, subsea, fire, and clinical environments.',
-    img: './assets/ekson/services/hero-hv-tower-vr.jpg'
+    img: './assets/ekson/industries/edu-robotics-vr.jpg'
   },
   {
     slug: 'motion-simulators',
@@ -155,6 +155,8 @@ export default function HomePage() {
           <img
             src="./assets/ekson/services/hero-hv-tower-vr.jpg"
             alt="Electrical technician repairing a high-voltage transmission tower insulator while wearing a VR headset"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-[72%_20%] lg:object-[68%_18%] ekson-ken-burns"
           />
           <div
@@ -173,26 +175,28 @@ export default function HomePage() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end my-auto">
             <div className="lg:col-span-8 max-w-2xl">
-              <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ y: '105%', opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-white"
-                >
-                  Digital Solutions &amp;
-                </motion.h1>
-              </div>
-              <div className="overflow-hidden mb-7">
-                <motion.span
-                  initial={{ y: '105%', opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.78, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04] text-ekson-cyan"
-                >
-                  Real-World Simulation
-                </motion.span>
-              </div>
+              <h1 className="mb-7 text-4xl sm:text-5xl xl:text-[4rem] font-bold tracking-[-0.032em] leading-[1.04]">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '105%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+                    className="block text-white"
+                  >
+                    Digital Solutions &amp;
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '105%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.78, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    className="block text-ekson-cyan"
+                  >
+                    Real-World Simulation
+                  </motion.span>
+                </span>
+              </h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 18 }}
@@ -359,7 +363,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-2xl">
-              Rehearse Ultra-Hazardous Scenarios Safely in VR
+              Rehearse High-Risk Scenarios Safely in VR
             </h2>
             <Link
               to="/contact?subject=Extreme-Risk%20VR%20Training%20Demo"
@@ -420,8 +424,8 @@ export default function HomePage() {
                 Heavy Machinery Simulators Built for Real-World Training
               </h2>
               <p className="text-base text-ekson-muted leading-relaxed mb-8">
-                From compact 2DOF classroom trainers and 3DOF heavy-equipment tripods to four-seat
-                crew theaters, every platform runs on clean, low-maintenance electric actuators.
+                From dual-joystick tower crane cabs and heavy oilfield truck simulators to 3DOF
+                tripod trainers, every unit runs on clean, low-maintenance electric actuators.
               </p>
               <MagneticButton>
                 <Link
@@ -436,20 +440,20 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
               <ImageReveal
-                src="./assets/ekson/simulators/ekson-pro-cockpit.jpg"
-                alt="EKSON Apex full-motion simulator cockpit"
+                src="./assets/ekson/industries/const-crane-sim.jpg"
+                alt="Tower crane operator training inside a dual-joystick simulator cabin overlooking high-rise construction"
                 className="sm:col-span-2 aspect-[16/9] border border-ekson-border bg-ekson-surface"
                 imgClassName="hover:scale-105"
               />
               <ImageReveal
-                src="./assets/ekson/simulators/ekson-3dof-tripod.jpg"
-                alt="EKSON Industrial 3DOF tripod motion simulator"
+                src="./assets/ekson/industries/oilgas-fleet-sim.jpg"
+                alt="Driver training inside a heavy oilfield truck motion simulator facing desert haul roads"
                 className="aspect-[16/10] border border-ekson-border bg-ekson-surface"
                 imgClassName="hover:scale-105"
               />
               <ImageReveal
-                src="./assets/ekson/simulators/ekson-multi-crew.jpg"
-                alt="EKSON Multi-seat crew simulation theater"
+                src="./assets/ekson/simulators/ekson-3dof-tripod.jpg"
+                alt="EKSON Industrial 3DOF tripod motion simulator with dual joysticks and VR mount"
                 className="aspect-[16/10] border border-ekson-border bg-ekson-surface"
                 imgClassName="hover:scale-105"
               />
@@ -511,7 +515,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] text-ekson-navy leading-tight max-w-xl">
-              One Partner From Digital Software to Hardware
+              One Engineering Team From Software to Simulators
             </h2>
             <Link
               to="/services"

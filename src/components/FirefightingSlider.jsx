@@ -3,65 +3,116 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BellRing,
+  Building2,
+  ClipboardCheck,
   DoorOpen,
   Flame,
+  Gauge,
   MoveHorizontal,
-  RectangleGoggles,
-  ShieldAlert
+  ShieldAlert,
+  Wrench
 } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { asset } from '../utils/asset';
 
-const ACTION_STEPS = [
+const SCENARIOS = [
   {
-    id: '1',
-    icon: ShieldAlert,
-    title: 'Assess Blocked Exit',
-    desc: 'Detect heat, smoke, and fallen ductwork blocking the primary exit before committing.',
-    x: '27%',
-    y: '46%',
-    tone: 'border-orange-400 text-orange-300 bg-[#1a0b04]/85'
+    id: 'fire',
+    tabLabel: 'Fire & Blocked Exit',
+    tabIcon: Flame,
+    realLabel: 'Real Situation: Blocked-Exit Fire',
+    officeLabel: 'Clean Office Room: Safe VR Training',
+    realImage: 'assets/ekson/services/danger-fire-blocked-exit.jpg',
+    realAlt:
+      'Industrial technician wearing protective gear and SCBA mask inside a burning corridor where flames and fallen ductwork block the exit',
+    officeImage: 'assets/ekson/services/highrisk-vr.jpg',
+    officeAlt:
+      'Safety trainee calmly practicing industrial emergency response in a VR headset inside a bright, clean office training room',
+    summary:
+      'Experience smoke stress, heat hazards, and blocked escape routes without risking a single injury, all while standing inside a bright, air-conditioned office room.',
+    steps: [
+      {
+        num: '01',
+        icon: ShieldAlert,
+        title: 'Assess Blocked Exit',
+        desc: 'Identify flames, smoke density, and fallen ductwork before committing to a route.'
+      },
+      {
+        num: '02',
+        icon: Flame,
+        title: 'Verify Extinguisher Access',
+        desc: 'Check extinguisher class and reach only if the fire remains small and passable.'
+      },
+      {
+        num: '03',
+        icon: BellRing,
+        title: 'Trigger Alarm & Radio',
+        desc: 'Activate the manual call point and report the blocked corridor to site control.'
+      },
+      {
+        num: '04',
+        icon: DoorOpen,
+        title: 'Use Alternate Safe Exit',
+        desc: 'Check door temperature and exit calmly through the pressurized side escape door.'
+      }
+    ]
   },
   {
-    id: '2',
-    icon: Flame,
-    title: 'Locate Extinguisher',
-    desc: 'Verify extinguisher class and reach only if the fire stays small and passable.',
-    x: '44%',
-    y: '48%',
-    tone: 'border-ekson-cyan text-ekson-cyan bg-[#041520]/85'
-  },
-  {
-    id: '3',
-    icon: BellRing,
-    title: 'Trigger Alarm & Radio',
-    desc: 'Pull the manual call point and report the blocked corridor to site control.',
-    x: '89%',
-    y: '46%',
-    tone: 'border-ekson-cyan text-ekson-cyan bg-[#041520]/85'
-  },
-  {
-    id: '4',
-    icon: DoorOpen,
-    title: 'Use Alternate Safe Exit',
-    desc: 'Check door temperature and move calmly through the pressurized side escape route.',
-    x: '78%',
-    y: '66%',
-    tone: 'border-emerald-400 text-emerald-300 bg-[#041c14]/85'
+    id: 'machinery',
+    tabLabel: 'Complex Machinery & Valves',
+    tabIcon: Wrench,
+    realLabel: 'Real Situation: Complex Vessel Valves',
+    officeLabel: 'Clean Office Room: Guided VR & LMS',
+    realImage: 'assets/ekson/services/danger-confined-space.jpg',
+    realAlt:
+      'Technician with respirator and multi-gas detector inspecting complicated pipe valves inside a dark confined steel chemical tank',
+    officeImage: 'assets/ekson/services/svc-platform-studio.jpg',
+    officeAlt:
+      'Instructor monitoring trainees wearing VR headsets in a bright, clean modern office while tracking competency scores on a desktop dashboard',
+    summary:
+      'Train operators on cramped chemical tanks, complex valve manifolds, and lockout procedures from a clean office desk and VR lab before entering live industrial sites.',
+    steps: [
+      {
+        num: '01',
+        icon: Gauge,
+        title: 'Verify Gas & Pressure',
+        desc: 'Read virtual multi-gas detectors and pressure gauges before entering any vessel.'
+      },
+      {
+        num: '02',
+        icon: Wrench,
+        title: 'Isolate Valve Manifold',
+        desc: 'Execute lock-out/tag-out sequences across complicated pipes in the exact order.'
+      },
+      {
+        num: '03',
+        icon: ClipboardCheck,
+        title: 'Follow Guided SOP',
+        desc: 'Surface step-by-step checklists and fault alerts without stopping live equipment.'
+      },
+      {
+        num: '04',
+        icon: Building2,
+        title: 'Score & Debrief Safely',
+        desc: 'Instructors review attempt accuracy and readiness logs right from a clean office.'
+      }
+    ]
   }
 ];
 
 export default function FirefightingSlider() {
+  const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
   const [pos, setPos] = useState(50);
-  const [activeStep, setActiveStep] = useState('3');
   const frameRef = useRef(null);
   const draggingRef = useRef(false);
+
+  const scenario = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
 
   const updateFromClientX = (clientX) => {
     const rect = frameRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.max(4, Math.min(96, pct)));
+    setPos(Math.max(5, Math.min(95, pct)));
   };
 
   return (
@@ -70,24 +121,55 @@ export default function FirefightingSlider() {
       id="firefighting-slider"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.025em] leading-tight mb-3">
-              Real-World Fire Hazard vs. VR Trainee Action
+              From Real-World Danger to a Clean Office Room
             </h2>
             <p className="text-sm md:text-base text-white/75 leading-relaxed">
-              Drag the slider to compare a realistic blocked-exit emergency against the guided
-              decisions and cues trainees practice inside EKSON VR.
+              {scenario.summary}
             </p>
           </div>
           <Link
-            to="/contact?subject=Firefighting%20VR%20Demo"
+            to="/contact?subject=VR%20Safety%20Training%20Demo"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ekson-cyan hover:text-white transition-colors shrink-0"
           >
             Book a Demo
             <ArrowRight className="w-4 h-4" />
           </Link>
         </Reveal>
+
+        {/* Scenario Switcher */}
+        <div
+          className="flex flex-wrap gap-3 mb-6"
+          role="tablist"
+          aria-label="Choose real-world vs clean office comparison scenario"
+        >
+          {SCENARIOS.map((item) => {
+            const TabIcon = item.tabIcon;
+            const active = item.id === scenario.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setScenarioId(item.id);
+                  setPos(50);
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-ekson-cyan text-ekson-ink border-ekson-cyan'
+                    : 'bg-white/[0.04] text-white/80 border-white/20 hover:border-white/50 hover:text-white'
+                }`}
+              >
+                <TabIcon className="w-4 h-4" />
+                <span>{item.tabLabel}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Interactive Split Comparison Frame */}
         <div
@@ -109,62 +191,42 @@ export default function FirefightingSlider() {
           }}
           className="relative w-full aspect-[16/9] max-h-[600px] overflow-hidden border border-white/20 bg-[#020912] select-none touch-none cursor-ew-resize"
         >
-          {/* Base Right Layer: VR Digital Twin & Trainee Action HUD */}
+          {/* Base Right Layer: Clean Office / Safe VR Training Room */}
           <img
-            src={asset('assets/ekson/services/firefight-vr-view.jpg')}
-            alt="VR firefighting simulation wireframe view with guided trainee actions"
+            src={asset(scenario.officeImage)}
+            alt={scenario.officeAlt}
             draggable={false}
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
           />
 
-          {/* Interactive Action Hotspots visible on the VR side */}
-          <div className="absolute inset-0 pointer-events-none">
-            {ACTION_STEPS.map((st) => {
-              const selected = activeStep === st.id;
-              return (
-                <div
-                  key={st.id}
-                  style={{ left: st.x, top: st.y }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 hidden sm:flex items-center gap-2"
-                >
-                  <span
-                    className={`w-7 h-7 flex items-center justify-center text-[11px] font-bold border transition-transform ${
-                      st.tone
-                    } ${selected ? 'scale-115 shadow-[0_0_18px_rgba(49,176,215,0.65)]' : 'opacity-90'}`}
-                  >
-                    {st.id}
-                  </span>
-                  {selected && (
-                    <span className="whitespace-nowrap px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#020912]/90 border border-white/25 text-white shadow-lg">
-                      {st.title}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Clipped Left Layer: Realistic Hazard Photo */}
+          {/* Clipped Left Layer: Real Hazardous Situation */}
           <div
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
             className="absolute inset-0 pointer-events-none"
           >
             <img
-              src={asset('assets/ekson/services/danger-fire-blocked-exit.jpg')}
-              alt="Realistic industrial fire blocking the primary exit door"
+              src={asset(scenario.realImage)}
+              alt={scenario.realAlt}
               draggable={false}
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
           </div>
 
           {/* Side Labels */}
-          <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 bg-[#020912]/80 backdrop-blur-sm border border-white/20 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
-            <Flame className="w-3.5 h-3.5 text-orange-400" />
-            <span>Realistic Hazard</span>
+          <div className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 sm:gap-2 bg-[#0c2028]/85 backdrop-blur-sm border border-white/20 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white">
+            {(() => {
+              const RealIcon = scenario.tabIcon;
+              return <RealIcon className="w-3.5 h-3.5 text-orange-400 shrink-0" />;
+            })()}
+            <span className="sm:hidden">Real Situation</span>
+            <span className="hidden sm:inline">{scenario.realLabel}</span>
           </div>
-          <div className="pointer-events-none absolute top-4 right-4 inline-flex items-center gap-2 bg-[#020912]/80 backdrop-blur-sm border border-ekson-cyan/45 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ekson-cyan">
-            <RectangleGoggles className="w-3.5 h-3.5" />
-            <span>VR Trainee Action</span>
+          <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 inline-flex items-center gap-1.5 sm:gap-2 bg-[#0c2028]/85 backdrop-blur-sm border border-ekson-cyan/55 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-ekson-cyan">
+            <Building2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="sm:hidden">Clean Office</span>
+            <span className="hidden sm:inline">{scenario.officeLabel}</span>
           </div>
 
           {/* Drag Handle Divider */}
@@ -180,44 +242,32 @@ export default function FirefightingSlider() {
           {/* Accessible Range Input overlay for keyboard navigation */}
           <input
             type="range"
-            min={4}
-            max={96}
+            min={5}
+            max={95}
             value={Math.round(pos)}
             onChange={(e) => setPos(Number(e.target.value))}
-            aria-label="Compare realistic fire hazard with VR firefighting trainee actions"
+            aria-label={`Compare ${scenario.realLabel} with ${scenario.officeLabel}`}
             className="sr-only"
           />
         </div>
 
-        {/* Clickable Action Sequence Strip */}
+        {/* Guided Steps Below Frame (Never obscures either image) */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {ACTION_STEPS.map(({ id, icon: Icon, title, desc }) => {
-            const active = activeStep === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  setActiveStep(id);
-                  setPos(Number(id) <= 2 ? 22 : 34);
-                }}
-                className={`text-left p-4 border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-ekson-cyan/12 border-ekson-cyan text-white'
-                    : 'bg-white/[0.04] border-white/15 text-white/80 hover:border-white/40'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <span className="text-[11px] font-bold tabular-nums text-ekson-cyan">
-                    0{id}
-                  </span>
-                  <Icon className="w-4 h-4 text-ekson-cyan shrink-0" />
-                  <h3 className="text-sm font-bold text-white">{title}</h3>
-                </div>
-                <p className="text-xs text-white/70 leading-relaxed">{desc}</p>
-              </button>
-            );
-          })}
+          {scenario.steps.map(({ num, icon: Icon, title, desc }) => (
+            <div
+              key={num}
+              className="p-4 bg-white/[0.04] border border-white/15"
+            >
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <span className="text-[11px] font-bold tabular-nums text-ekson-cyan">
+                  {num}
+                </span>
+                <Icon className="w-4 h-4 text-ekson-cyan shrink-0" />
+                <h3 className="text-sm font-bold text-white">{title}</h3>
+              </div>
+              <p className="text-xs text-white/70 leading-relaxed">{desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
